@@ -7,7 +7,7 @@
 source ./define_colors.sh
 
 wheretorel="generated"
-whereto=`readlink -m "${wheretorel}"`
+whereto=$(readlink -m "${wheretorel}")
 mkdir -p "${whereto}"
 
 echo -e "${Y}make modules to ${wheretorel}${Z}"

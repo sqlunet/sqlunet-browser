@@ -16,7 +16,7 @@ if ! ../gradlew :browser${TAG}:bundleDebug ; then
     exit 1
 fi
 
-if ! java -jar ${BT} build-apks \
+if ! java -jar "${BT}" build-apks \
 	--bundle=${AAB} \
 	--output=${APKS} \
 	--overwrite \

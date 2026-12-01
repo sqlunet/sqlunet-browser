@@ -199,7 +199,7 @@ function touch_res(){
       if [ -e "${f}" ]; then
         touch "${f}"
       else
-         [ ! -z "${warnnotexists}" ] || echo -e "${R}${f} !EXIST${Z}"
+         [ -n "${warnnotexists}" ] || echo -e "${R}${f} !EXIST${Z}"
       fi
     done
   done
@@ -239,7 +239,7 @@ function touch_help(){
 
 function touch_asset_dir(){
  	local dir="$1"
-  for f in ${dirassets}/${dir}/*; do
+  for f in "${dirassets}/${dir}"/*; do
     touch "${f}"
   done
 }
@@ -253,7 +253,7 @@ function check(){
 DELAY=15
 function check_dir(){
 	local d=$1
-	d="$(readlink -m ${d})"
+	d=$(readlink -m "${d}")
 	echo -e "checking ${M}${d}${Z}"
 	pushd "${d}" > /dev/null
 
