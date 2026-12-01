@@ -33,7 +33,7 @@ wherefrom=$(readlink -m "${wherefrom}")
 echo -e "${C}${whereto}${Z}"
 whereto=$(readlink -m "${whereto}")
 
-mkdir -p ${whereto}
+mkdir -p "${whereto}"
 rm -f "${whereto}"/*.png
 
 utils="menu"
@@ -51,7 +51,7 @@ function svgs2pngs(){
 		png=${e}.png
 		svg=${from}/${e}.svg
 		echo -en "${C}icon${Z} ${M}${e}${Z}${K} -> ${png}${Z}"
-		$INKSCAPE --export-type="png" --export-filename="${to}/${png}" -${aspect} ${r} ${svg} > /dev/null # 2> /dev/null
+		$INKSCAPE --export-type="png" --export-filename="${to}/${png}" -"${aspect}" "${r}" "${svg}" > /dev/null # 2> /dev/null
                 if [ -e "${to}/${png}" ]; then
 			echo -e " ${GREEN} OK${Z}"
 		else
