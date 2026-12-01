@@ -13,6 +13,6 @@ java {
 
 dependencies {
 
-    implementation("org.xerial:sqlite-jdbc:3.53.4.0")
+    implementation("org.xerial:sqlite-jdbc:3.54.1.0")
     implementation(libs.annotation)
 }
