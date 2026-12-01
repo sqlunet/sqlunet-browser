@@ -22,6 +22,6 @@ echo -en "${Z}"
 
 for p in ${packages}; do
 	echo -e "${YELLOW}${p}${RESET}"
-	python2 googleplay_list.py ${p}
+	python googleplay_list.py "${p}"
 	echo
 done

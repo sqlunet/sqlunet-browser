@@ -27,5 +27,5 @@ source define_colors.sh
 
 for p in ${packages}; do
 	echo -e "${YELLOW}${p}${RESET}"
-	./googleplay_move.sh ${p} ${VERSION_CODE} ${TRACK} "${RELEASE_NAME}" "${RECENT_CHANGES}"
+	./googleplay_move.sh "${p}" "${VERSION_CODE}" "${TRACK}" "${RELEASE_NAME}" "${RECENT_CHANGES}"
 done

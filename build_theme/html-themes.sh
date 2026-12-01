@@ -19,9 +19,9 @@ tasks=(
 
 ./convert_all_gpa.sh
 
-all="$@"
+all="$*"
 if [ -z "$all" ]; then
-  all="${!tasks[@]}"
+  all="${!tasks[*]}"
   fi
 for m in ${all}; do
   d=${tasks[$m]}
@@ -33,10 +33,10 @@ for m in ${all}; do
   echo -e "${B}day ${K} $seedsDay${Z}"
   values=$(./run.sh -o map_day -f "$seedsDay")
   ./run.sh -o colors1_day -f "$seedsDay"
-  ./run.sh -o html $values > html/${m}-day.html
+  ./run.sh -o html "$values" > "html/${m}-day.html"
 
   echo -e "${B}night ${K} $seedsNight${Z}"
   values=$(./run.sh -o map_night -f "$seedsNight")
   ./run.sh -o colors1_night -f "$seedsNight"
-  ./run.sh -o html $values > html/${m}-night.html
+  ./run.sh -o html "$values" > "html/${m}-night.html"
 done

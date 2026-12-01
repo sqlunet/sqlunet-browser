@@ -6,7 +6,7 @@
 
 RELEASE_NAME="$1"
 if [ -z "${RELEASE_NAME}" ]; then
-	V=`./find-version.sh`
+	V=$(./find-version.sh)
 	RELEASE_NAME="I${V}"
 	echo "Version name ${RELEASE_NAME}"
 fi

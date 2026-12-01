@@ -4,7 +4,7 @@
 # Copyright (c) 2026. Bernard Bou
 #
 
-export scripts=`find . -mindepth 2 -not -path '*/artwork-relations/*' -not -path '*/reference/*' -name 'make-artwork.sh'`
+export scripts=$(find . -mindepth 2 -not -path '*/artwork-relations/*' -not -path '*/reference/*' -name 'make-artwork.sh')
 if [ "-echo" == "$1" ]; then
-  echo ${scripts}
+  echo "${scripts}"
 fi

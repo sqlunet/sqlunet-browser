@@ -7,16 +7,16 @@
 source ./define_colors.sh
 
 wherefrom="generated"
-wherefrom=`readlink -m "${wherefrom}"`
+wherefrom=$(readlink -m "${wherefrom}")
 wherefrom31="generated31"
-wherefrom31=`readlink -m "${wherefrom31}"`
+wherefrom31=$(readlink -m "${wherefrom31}")
 
 # X N
 
 tag=
 app=browser${tag}
 appdir="../../${app}/src/main/assets/reference"
-appdir=`readlink -m "${appdir}"`
+appdir=$(readlink -m "${appdir}")
 rm -fR "${appdir}"
 cp -RT "${wherefrom}" "${appdir}"
 rm -f ${appdir}/xnet-ewn.html
@@ -29,7 +29,7 @@ echo -e "copied to ${Y}${app}${Z} assets reference"
 tag=wn
 app=browser${tag}
 appdir="../../${app}/src/main/assets/reference"
-appdir=`readlink -m "${appdir}"`
+appdir=$(readlink -m "${appdir}")
 rm -fR "${appdir}"
 cp -RT "${wherefrom}" "${appdir}"
 rm -f ${appdir}/verbnet.html
@@ -56,7 +56,7 @@ echo -e "copied to ${Y}${app}${Z} assets reference"
 tag=ewn
 app=browser${tag}
 appdir="../../${app}/src/main/assets/reference"
-appdir=`readlink -m "${appdir}"`
+appdir=$(readlink -m "${appdir}")
 rm -fR "${appdir}"
 cp -RT "${wherefrom}"  "${appdir}"
 rm -f ${appdir}/verbnet.html
@@ -83,7 +83,7 @@ echo -e "copied to ${Y}${app}${Z} assets reference"
 tag=fn
 app=browser${tag}
 appdir="../../${app}/src/main/assets/reference"
-appdir=`readlink -m "${appdir}"`
+appdir=$(readlink -m "${appdir}")
 rm -fR "${appdir}"
 cp -RT "${wherefrom}"  "${appdir}"
 rm -fR ${appdir}/relations
@@ -114,7 +114,7 @@ echo -e "copied to ${Y}${app}${Z} assets reference"
 tag=vn
 app=browser${tag}
 appdir="../../${app}/src/main/assets/reference"
-appdir=`readlink -m "${appdir}"`
+appdir=$(readlink -m "${appdir}")
 rm -fR "${appdir}"
 cp -RT "${wherefrom}" "${appdir}"
 # cleanup xn,wn,ewn,fn,sn,pm
@@ -137,7 +137,7 @@ echo -e "copied to ${Y}${app}${Z} assets reference"
 tag=sn
 app=browser${tag}
 appdir="../../${app}/src/main/assets/reference"
-appdir=`readlink -m "${appdir}"`
+appdir=$(readlink -m "${appdir}")
 rm -fR "${appdir}"
 cp -RT "${wherefrom}"  "${appdir}"
 # clean up xn,wn,ewn,vn,pb,fn,pm

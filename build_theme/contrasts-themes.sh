@@ -19,9 +19,9 @@ tasks=(
 
 ./convert_all_gpa.sh
 
-all="$@"
+all="$*"
 if [ -z "$all" ]; then
-  all="${!tasks[@]}"
+  all="${!tasks[*]}"
   fi
 for m in ${all}; do
   d=${tasks[$m]}

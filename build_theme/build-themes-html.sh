@@ -17,8 +17,8 @@ sn
 
 ./convert_all_gpa.sh
 
-all="$@"
-if [ -z "$all"]; then
+all="$*"
+if [ -z "$all" ]; then
   all="${tasks}"
   fi
 for m in ${all}; do

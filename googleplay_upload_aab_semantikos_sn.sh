@@ -4,17 +4,9 @@
 # Copyright (c) 2026. Bernard Bou
 #
 
-R='\u001b[31m'
-G='\u001b[32m'
-Y='\u001b[33m'
-B='\u001b[34m'
-M='\u001b[35m'
-C='\u001b[36m'
-Z='\u001b[0m'
-
 RELEASE_NAME="$1"
 if [ -z "${RELEASE_NAME}" ]; then
-	V=`./find-version.sh`
+	V=$(./find-version.sh)
 	RELEASE_NAME="I${V}"
 	echo "Version name ${RELEASE_NAME}"
 fi
@@ -26,8 +18,10 @@ DIR=dist/releases
 PACKAGE=org.sqlunet.browser.sn
 AAB=browsersn
 
+source define_colors.sh
+
 echo -e "${Y}${PACKAGE}${Z}"
-python2 googleplay_upload_aab.py \
+python googleplay_upload_aab.py \
 	${PACKAGE} \
 	"${RELEASE_NAME}" \
 	"${RECENT_CHANGES}" \

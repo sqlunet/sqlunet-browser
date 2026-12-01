@@ -15,8 +15,8 @@ export M='\u001b[35m'
 export C='\u001b[36m'
 export Z='\u001b[0m'
 
-thisdir="`dirname $(readlink -m $0)`"
-thisdir="$(readlink -m ${thisdir})"
+thisdir=$(dirname "$(readlink -m $0)")
+thisdir="$(readlink -m "${thisdir}")"
 dirapp=..
 dirres=../src/main/res
 dirresources=../src/main/resources
@@ -67,7 +67,7 @@ function make_png(){
 	done
 }
 
-if [ ! -z "${DEBUG}" ]; then
+if [ -n "${DEBUG}" ]; then
   unset -f make_png
   function make_png(){
     local list="$1"
@@ -175,10 +175,10 @@ function make_app(){
 
 function emptydir(){
 	local d="$1"
-	rm ${d}/*
+	rm "${d}"/*
 }
 
-if [ ! -z "${DEBUG}" ]; then
+if [ -n "${DEBUG}" ]; then
   unset -f emptydir
   function emptydir(){
   	local d="$1"

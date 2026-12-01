@@ -6,19 +6,19 @@
 
 D="./output"
 Dcore="./output"
-echo $1 $2
-if [ ! -z "$1" ]; then
+echo "$1 $2"
+if [ -n "$1" ]; then
   D="$1"
   Dcore=$(readlink -f "${D}/../../../../core/src/main/res")
   fi
-if [ ! -z "$2" ]; then
+if [ -n "$2" ]; then
   seedsDay=$(readlink -f "$2")
   seedsDay="-f $2"
 else
         echo "Day seeds needed"
         exit 3
   fi
-if [ ! -z "$3" ]; then
+if [ -n "$3" ]; then
   seedsNight=$(readlink -f "$3")
   seedsNight="-f $3"
 else
@@ -56,5 +56,5 @@ mkdir -p "$D/values-night"
 ./run.sh -o theme_night > "$D/values-night/themes.xml"
 ./run.sh -o overlays_night > "$D/values-night/themes_overlays.xml"
 
-./run.sh -o colors    $seedsDay   -x > "$D/values/colors.xml"
-./run.sh -o colors -d $seedsNight -x > "$D/values-night/colors.xml"
+./run.sh -o colors    "$seedsDay"   -x > "$D/values/colors.xml"
+./run.sh -o colors -d "$seedsNight" -x > "$D/values-night/colors.xml"

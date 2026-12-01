@@ -36,11 +36,11 @@ echo "RECENT_CHANGES ${RECENT_CHANGES}"
 read -p "Are you sure? " -n 1 -r
 echo    # (optional) move to a new line
 if [[ $REPLY =~ ^[Yy]$ ]]; then
-	python2 googleplay_move.py \
-		${PACKAGE} \
-		${TRACK} \
+	python googleplay_move.py \
+		"${PACKAGE}" \
+		"${TRACK}" \
 		"${RELEASE_NAME}" \
 		"${RECENT_CHANGES}" \
-		${VERSION_CODE}
+		"${VERSION_CODE}"
 fi
 

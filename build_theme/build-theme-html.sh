@@ -10,7 +10,7 @@ if [ -z "$m" ]; then
         exit 1
 fi
 
-if [ ! -z "$2" ]; then
+if [ -n "$2" ]; then
   seedsDay=$(readlink -f "$2")
   seedsDay="-f $2"
 else
@@ -18,7 +18,7 @@ else
         exit 2
 fi
 
-if [ ! -z "$3" ]; then
+if [ -n "$3" ]; then
   seedsNight=$(readlink -f "$3")
   seedsNight="-f $3"
 else
