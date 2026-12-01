@@ -1,4 +1,4 @@
-#!/usr/bin/python2
+#!/usr/bin/env python3
 #
 # Copyright 2014 Google Inc. All Rights Reserved.
 #
@@ -18,46 +18,49 @@
 
 import argparse
 import sys
+
 from apiclient import sample_tools
 from oauth2client import client
 
-TRACK=u'alpha'
-VERSION_NAME=u'Anew'
-RECENT_CHANGES=u'Fixes and enhancements'
+TRACK = u'alpha'
+VERSION_NAME = u'Anew'
+RECENT_CHANGES = u'Fixes and enhancements'
 
 # Declare command-line flags.
-argparser = argparse.ArgumentParser(add_help=False)
-argparser.add_argument('package_name',
-                       help='The package name.')
-argparser.add_argument('track',
-                       default=TRACK,
-                       help='The track to move to. Can be alpha, beta, production or rollout')
-argparser.add_argument('release_name',
-                       default=VERSION_NAME,
-                       help='The release name.')
-argparser.add_argument('recent_changes', 
-                       default=RECENT_CHANGES,
-                       help='The recent changes.')
-argparser.add_argument('version_codes',
-                       nargs='*',
-                       help='The version codes of the APK files to move to the track.')
+arg_parser = argparse.ArgumentParser(add_help=False)
+arg_parser.add_argument('package_name',
+                        help='The package name.')
+arg_parser.add_argument('track',
+                        default=TRACK,
+                        help='The track to move to. Can be alpha, beta, production or rollout')
+arg_parser.add_argument('release_name',
+                        default=VERSION_NAME,
+                        help='The release name.')
+arg_parser.add_argument('recent_changes',
+                        default=RECENT_CHANGES,
+                        help='The recent changes.')
+arg_parser.add_argument('version_codes',
+                        nargs='*',
+                        help='The version codes of the APK files to move to the track.')
 
-def test(argv):
+
+def test():
     # Authenticate and construct service.
-    flags = argparser.parse_args()
+    flags = arg_parser.parse_args()
 
     # Process flags and read their values.
     package_name = flags.package_name
     release_name = flags.release_name
-    recent_changes=flags.recent_changes
+    recent_changes = flags.recent_changes
     track = flags.track
     version_codes = flags.version_codes
 
-    print 'PACKAGE        %s' % package_name
-    print 'RELEASE NAME   %s' % release_name
-    print 'RECENT CHANGES %s' % recent_changes
-    print 'TRACK          %s' % track
-    print 'CODES          %s' % version_codes
+    print('PACKAGE        %s' % package_name)
+    print('RELEASE NAME   %s' % release_name)
+    print('RECENT CHANGES %s' % recent_changes)
+    print('TRACK          %s' % track)
+    print('CODES          %s' % version_codes)
+
 
 def main(argv):
     # Authenticate and construct service.
@@ -66,23 +69,23 @@ def main(argv):
         'androidpublisher',
         'v3',
         __doc__,
-        __file__, parents=[argparser],
+        __file__, parents=[arg_parser],
         scope='https://www.googleapis.com/auth/androidpublisher')
 
     # Process flags and read their values.
     package_name = flags.package_name
-    release_name=flags.release_name
-    recent_changes=flags.recent_changes
+    release_name = flags.release_name
+    recent_changes = flags.recent_changes
     track = flags.track
     version_codes = flags.version_codes
-    print 'PACKAGE %s' % package_name
+    print('PACKAGE %s' % package_name)
 
     try:
         # get edit id
         edit_request = service.edits().insert(body={}, packageName=package_name)
         result = edit_request.execute()
         edit_id = result['id']
-        
+
         # update tracks
         track_response = service.edits().tracks().update(
             editId=edit_id,
@@ -96,16 +99,17 @@ def main(argv):
                     {u'language': 'en-GB', u'text': recent_changes},
                 ],
                 u'status': u'completed',
-            }]}).execute()    
-        print 'Track %s is set with releases: %s' % (
-            track_response['track'], str(track_response['releases']))
-    
+            }]}).execute()
+        print('Track %s is set with releases: %s' % (
+            track_response['track'], str(track_response['releases'])))
+
         commit_request = service.edits().commit(
             editId=edit_id, packageName=package_name).execute()
-        print 'Edit "%s" has been committed' % (commit_request['id'])
+        print('Edit "%s" has been committed' % (commit_request['id']))
 
     except client.AccessTokenRefreshError:
-        print ('The credentials have been revoked or expired, please re-run the application to re-authorize')
-    
+        print('The credentials have been revoked or expired, please re-run the application to re-authorize')
+
+
 if __name__ == '__main__':
     main(sys.argv)

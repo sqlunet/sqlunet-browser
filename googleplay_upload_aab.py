@@ -1,4 +1,4 @@
-#!/usr/bin/python2
+#!/usr/bin/env python3
 #
 # Copyright 2014 Google Inc. All Rights Reserved.
 #
@@ -15,29 +15,32 @@
 # limitations under the License.
 
 """Uploads an aab bundle to internal track and updates its listing properties."""
-"""Unknown field name: recentChanges"""
+
 import argparse
+import mimetypes
 import sys
+
 from apiclient import sample_tools
 from oauth2client import client
-import mimetypes
+
 mimetypes.add_type('application/octet-stream', '.aab')
 
 TRACK = 'internal'  # Can be 'internal', 'alpha', beta', 'production' or 'rollout'
-RECENT_CHANGES=u'Fixes and enhancements'
+RECENT_CHANGES = u'Fixes and enhancements'
 
 # Declare command-line flags.
-argparser = argparse.ArgumentParser(add_help=False)
-argparser.add_argument('package_name',
-                       help='The package name.')
-argparser.add_argument('release_name',
-                       help='The release name.')
-argparser.add_argument('recent_changes',
-                       help='The recent changes.')
-argparser.add_argument('aab_files',
-                       nargs='*',
-                       help='The path to the AAB files to upload.')
-argparser.add_argument('--draft', action='store_const', const=True, help='Draft.')
+arg_parser = argparse.ArgumentParser(add_help=False)
+arg_parser.add_argument('package_name',
+                        help='The package name.')
+arg_parser.add_argument('release_name',
+                        help='The release name.')
+arg_parser.add_argument('recent_changes',
+                        help='The recent changes.')
+arg_parser.add_argument('aab_files',
+                        nargs='*',
+                        help='The path to the AAB files to upload.')
+arg_parser.add_argument('--draft', action='store_const', const=True, help='Draft.')
+
 
 def main(argv):
     # Authenticate and construct service.
@@ -46,34 +49,34 @@ def main(argv):
         'androidpublisher',
         'v3',
         __doc__,
-        __file__, parents=[argparser],
+        __file__, parents=[arg_parser],
         scope='https://www.googleapis.com/auth/androidpublisher')
 
     # Process flags and read their values.
     package_name = flags.package_name
-    aab_files = flags.aab_files
+    files = flags.aab_files
     release_name = flags.release_name
     recent_changes = flags.recent_changes
     draft = flags.draft
-    print 'PACKAGE %s' % package_name
+    print('PACKAGE %s' % package_name)
 
     try:
         # get edit id
         edit_request = service.edits().insert(body={}, packageName=package_name)
         result = edit_request.execute()
         edit_id = result['id']
-    
+
         # upload
-        versionCodes=[]
-        for aab_file in aab_files:
-            print 'Uploading %s' % aab_file
-            aab_response = service.edits().bundles().upload(
+        version_codes = []
+        for file in files:
+            print('Uploading %s' % file)
+            response = service.edits().bundles().upload(
                 editId=edit_id,
                 packageName=package_name,
-                media_body=aab_file).execute()
-            versionCodes.append(aab_response['versionCode'])
-            print 'Version code %d has been uploaded' % aab_response['versionCode']
-    
+                media_body=file).execute()
+            version_codes.append(response['versionCode'])
+            print('Version code %d has been uploaded' % response['versionCode'])
+
         # update tracks
         track_response = service.edits().tracks().update(
             editId=edit_id,
@@ -81,23 +84,23 @@ def main(argv):
             track=TRACK,
             body={u'releases': [{
                 u'name': release_name,
-                u'versionCodes': versionCodes,
+                u'versionCodes': version_codes,
                 u'releaseNotes': [
-                    { u'language': 'en-US', u'text': recent_changes },
-                    { u'language': 'en-GB', u'text': recent_changes },
+                    {u'language': 'en-US', u'text': recent_changes},
+                    {u'language': 'en-GB', u'text': recent_changes},
                 ],
                 u'status': u'draft' if draft else u'completed',
             }]}).execute()
-        if not draft:        
-        	print 'Track %s is set with releases: %s' % (
-        	    track_response['track'], str(track_response['releases']))
-    
+        if not draft:
+            print('Track %s is set with releases: %s' % (track_response['track'], str(track_response['releases'])))
+
         commit_request = service.edits().commit(
             editId=edit_id, packageName=package_name).execute()
-        print 'Edit "%s" has been committed' % (commit_request['id'])
+        print('Edit "%s" has been committed' % (commit_request['id']))
 
     except client.AccessTokenRefreshError:
-        print ('The credentials have been revoked or expired, please re-run the application to re-authorize')
-    
+        print('The credentials have been revoked or expired, please re-run the application to re-authorize')
+
+
 if __name__ == '__main__':
     main(sys.argv)

@@ -1,4 +1,4 @@
-#!/usr/bin/python2
+#!/usr/bin/env python3
 #
 # Copyright 2014 Google Inc. All Rights Reserved.
 #
@@ -14,17 +14,19 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-""" Get properties."""
+"""Get properties."""
 
 import argparse
 import sys
+
 from apiclient import sample_tools
 from oauth2client import client
 
 # Declare command-line flags.
-argparser = argparse.ArgumentParser(add_help=False)
-argparser.add_argument('--verbose', action='store_const', const=True, help='Verbose.')
-argparser.add_argument('package_name', help='The package name.')
+argp_arser = argparse.ArgumentParser(add_help=False)
+argp_arser.add_argument('--verbose', action='store_const', const=True, help='Verbose.')
+argp_arser.add_argument('package_name', help='The package name.')
+
 
 def main(argv):
     # Authenticate and construct service.
@@ -33,16 +35,16 @@ def main(argv):
         'androidpublisher',
         'v3',
         __doc__,
-        __file__, parents=[argparser],
+        __file__, parents=[argp_arser],
         scope='https://www.googleapis.com/auth/androidpublisher')
 
     # Process flags and read their values.
     verbose = flags.verbose
     package_name = flags.package_name
-    print ('PACKAGE %s' % package_name)
+    print('PACKAGE %s' % package_name)
 
     try:
-        
+
         # get edit id
         edit_request = service.edits().insert(body={}, packageName=package_name)
         result = edit_request.execute()
@@ -57,11 +59,11 @@ def main(argv):
                 ).execute()
 
                 # iterate on apks
-                print ('APKs')
+                print('APKs')
                 for apk in apks_result['apks']:
-                    #print apk
-                    print ('versionCode: %s, binary.sha1: %s' % (
-                        apk['versionCode'], 
+                    # print apk
+                    print('versionCode: %s, binary.sha1: %s' % (
+                        apk['versionCode'],
                         apk['binary']['sha1']
                     ))
             except:
@@ -74,10 +76,10 @@ def main(argv):
             ).execute()
 
             # iterate on bundles
-            print ('BUNDLES')
+            print('BUNDLES')
             for bundle in bundles_result['bundles']:
-                #print bundle
-                print ( 'versionCode: %s, sha1: %s' % (
+                # print bundle
+                print('versionCode: %s, sha1: %s' % (
                     bundle['versionCode'],
                     bundle['sha1'],
                 ))
@@ -89,23 +91,24 @@ def main(argv):
         ).execute()
 
         # iterate on tracks
-        print ('TRACKS')
+        print('TRACKS')
         for track in tracks_result['tracks']:
-            if not track.has_key('releases'):
+            if 'releases' not in track:
                 continue
-            print( '%12s' % (
-                track['track'])
-            ),
+            print('{:<12},'.format(
+                track['track']), end=""
+            )
             # iterate on track releases
             for release in track['releases']:
-                print ( ' %8s, %10s, versionCodes: %s' % (
-                    release['name'], 
-                    release['status'], 
-                    map(str,release['versionCodes'])
-              ))
+                print(' {:<8}, {:<10}, versionCodes: {}'.format(
+                    release['name'],
+                    release['status'],
+                    list(map(str, release['versionCodes']))
+                ))
 
     except client.AccessTokenRefreshError:
-        print ('The credentials have been revoked or expired, please re-run the application to re-authorize')
-    
+        print('The credentials have been revoked or expired, please re-run the application to re-authorize')
+
+
 if __name__ == '__main__':
     main(sys.argv)
