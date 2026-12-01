@@ -7,7 +7,7 @@
 set -e
 
 source ./define_wordnet_relations.sh
-source ./define_colors.sh
+source define_colors.sh
 
 # sources
 wherefrom="xml"
@@ -25,7 +25,7 @@ echo -e "${C}${whereto}${Z}"
 
 # input
 in="${all_relations}"
-if [ ! -z "${wn31}" ]; then
+if [ -n "${wn31}" ]; then
 	in="${all_relations_wn31}"
 fi
 
@@ -36,34 +36,36 @@ xsl_selector="relations2selector.xsl"
 xsl_toc="relations2toc.xsl"
 
 # dirs
-wherefrom=`readlink -m "${wherefrom}"`
-whereto=`readlink -m "${whereto}"`
+wherefrom=$(readlink -m "${wherefrom}")
+whereto=$(readlink -m "${whereto}")
 mkdir -p "${whereto}"
 rm -f "${whereto}"/*.html
 rm -f "${whereto}"/*.css
 rm -f "${whereto}"/*.js
 
 # merge all *.xml files into all.xml
-echo '<?xml version="1.0" encoding="UTF-8"?>' > ${wherefrom}/all.xml 
-echo '<relations>' >> ${wherefrom}/all.xml
+{
+echo '<?xml version="1.0" encoding="UTF-8"?>'
+echo '<relations>'
+} > "${wherefrom}"/all.xml
 for i in $in; do
   xml="${i}.xml"
-  if [ ! -e ${wherefrom}/${xml} ]; then
+  if [ ! -e "${wherefrom}"/"${xml}" ]; then
     continue
   fi
-	grep -v '<\?xml.*'  ${wherefrom}/${xml}
-done >> ${wherefrom}/all.xml 
-echo '</relations>' >> ${wherefrom}/all.xml
+	grep -v '<\?xml.*'  "${wherefrom}"/"${xml}"
+done >> "${wherefrom}"/all.xml
+echo '</relations>' >> "${wherefrom}"/all.xml
 
 # transform all *.xml files into *.html
 for i in $in all; do
   xml="${i}.xml"
-  if [ ! -e ${wherefrom}/${xml} ]; then
+  if [ ! -e "${wherefrom}"/"${xml}" ]; then
     continue
   fi
 	outfile=${i}.html
 	echo -en "${C}xslt${Z} ${M}${xml}${K}-${xsl}-> ${outfile}${Z}"
-	if ! ./xsl-transform.sh ${wherefrom}/${xml} ${whereto}/${outfile} ${xsl} html; then
+	if ! ./xsl-transform.sh "${wherefrom}"/"${xml}" "${whereto}"/"${outfile}" ${xsl} html; then
 		echo -e "${R} FAIL ${xml}${Z}"
 	else
 	        echo -e "${G} OK${Z}"
@@ -72,7 +74,7 @@ done
 
 # index.html
 echo -en "${C}xslt${Z} ${M}all.xml${K} -${xsl}-> index.html${Z}"
-if ! ./xsl-transform.sh ${wherefrom}/all.xml ${whereto}/index.html ${xsl_index} html; then
+if ! ./xsl-transform.sh "${wherefrom}"/all.xml "${whereto}"/index.html ${xsl_index} html; then
 	echo -e "${R} FAIL ${xml}${Z}"
 else
         echo -e "${G} OK${Z}"
@@ -80,13 +82,14 @@ fi
 
 # selector.html
 echo -en "${C}xslt${Z} ${M}all.xml${K} --${xsl}-> selector.html${Z}"
-if ! ./xsl-transform.sh ${wherefrom}/all.xml ${whereto}/selector.html ${xsl_selector} html; then
+# shellcheck disable=SC2086
+if ! ./xsl-transform.sh "${wherefrom}"/all.xml ${whereto}/selector.html ${xsl_selector} html; then
 	echo -e "${R} FAIL ${xml}${Z}"
 else
         echo -e "${G} OK${Z}"
 fi
 echo -en "${C}xslt${Z} ${M}all.xml${K} -${xsl}-> toc.html${Z}"
-if ! ./xsl-transform.sh ${wherefrom}/all.xml ${whereto}/toc.html ${xsl_toc} html; then
+if ! ./xsl-transform.sh "${wherefrom}"/all.xml "${whereto}"/toc.html ${xsl_toc} html; then
 	echo -e "${R} FAIL ${xml}${Z}"
 else
         echo -e "${G} OK${Z}"
@@ -96,10 +99,10 @@ fi
 #sed "s/relations.js/relations_visibility.js/g" ${whereto}/index.html > ${whereto}/index_visibility.html
 
 # support css
-cp relations.css ${whereto}
+cp relations.css "${whereto}"
 
 # support css
-cp relations.js ${whereto}
+cp relations.js "${whereto}"
 #cp relations_visibility.js ${whereto}
 
 # support frames

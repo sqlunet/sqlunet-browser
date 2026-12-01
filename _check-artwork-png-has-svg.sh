@@ -7,8 +7,8 @@
 source define_colors.sh
 source find-script-artwork.sh
 
-thisdir="`dirname $(readlink -m $0)`"
-thisdir="$(readlink -m ${thisdir})"
+thisdir=$(dirname "$(readlink -m "$0")")
+thisdir=$(readlink -m "${thisdir}")
 
 dirapp=..
 dirres=../src/main/res/drawable-hdpi
@@ -20,10 +20,10 @@ subdirs="${dirapp} ${dirres} ${dirresources} ${dirassets} ${dirhelp} ${dirhelpen
 subdirs="${dirres}"
 
 # map scripts to their container dir
-dirs=`for s in ${scripts}; do echo $(readlink -m $(dirname $s)); done | sort -u`
+dirs=$(for s in ${scripts}; do readlink -m "$(dirname "$s")"; done | sort -u)
 
 for d in ${dirs}; do
-	pushd ${d} > /dev/null
+	pushd "${d}" > /dev/null || exit
 	echo -e "${Y}${d}${Z}"
 
 	#try
@@ -33,7 +33,7 @@ for d in ${dirs}; do
 		if [ ! -e "${r}" ]; then
 			continue
 		fi
-		pushd "${r}" > /dev/null
+		pushd "${r}" > /dev/null || exit
 		for i in *.png; do
 			f=$(basename "${i}")
 			b="${f%.*}"
@@ -46,8 +46,8 @@ for d in ${dirs}; do
 				echo -e "${svg} ${R}!EXISTS${Z}"
 			fi
 		done
-		popd > /dev/null
+		popd > /dev/null || exit
 	done
-	popd > /dev/null
+	popd > /dev/null || exit
 done
 

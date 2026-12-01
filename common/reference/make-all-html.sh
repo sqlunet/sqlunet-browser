@@ -5,7 +5,7 @@
 #
 
 whereto=$1
-whereto=`readlink -m "${whereto}"`
+whereto=$(readlink -m "${whereto}")
 
 mkdir -p "${whereto}"
 mkdir -p "${whereto}/relations"
@@ -13,4 +13,4 @@ mkdir -p "${whereto}/relations"
 for d in xnet wordnet verbnet propbank framenet bnc syntagnet; do
 	./make-html.sh $d "${whereto}"
 done
-cp style.css ${whereto}
+cp style.css "${whereto}"

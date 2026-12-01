@@ -24,7 +24,7 @@ findsrc(){
   if [ -z "${d}" ]; then
   	d=.
   fi
-  find ${d} -name '*.xsl' -path '*/src/main/*' -exec grep 'src=' {} \; | sed "s/['\"]/\"/g" | grep -Po 'src="\K[^"]*' | LC_COLLATE=C sort -u
+  find "${d}" -name '*.xsl' -path '*/src/main/*' -exec grep 'src=' {} \; | sed "s/['\"]/\"/g" | grep -Po 'src="\K[^"]*' | LC_COLLATE=C sort -u
 }
 
 findfileswithsrc(){
@@ -32,7 +32,7 @@ findfileswithsrc(){
   if [ -z "${d}" ]; then
   	d=.
   fi
-  find ${d} -name '*.xsl' -path '*/src/main/*' -exec grep -l 'src=' {} \;
+  find "${d}" -name '*.xsl' -path '*/src/main/*' -exec grep -l 'src=' {} \;
 }
 
 for a in "${!uses[@]}"; do
@@ -43,14 +43,14 @@ for a in "${!uses[@]}"; do
     echo -e "${M}module ${m}${Z}"
 	
     echo -e "${C}source files for ${m}${Z}"
-	while read f; do echo -e "${C}${f}${Z}"; done < <(findfileswithsrc ${m})
+	while read -r f; do echo -e "${C}${f}${Z}"; done < <(findfileswithsrc "${m}")
 
     echo -e "${B}use image files for ${m}${Z}"
-	while read f; do echo -e "${B}${f}${Z}"; done < <(findsrc ${m})
+	while read -r f; do echo -e "${B}${f}${Z}"; done < <(findsrc "${m}")
 
  	dir="${a}/src/main/assets"
 	echo -e "${G}scan ${dir}${Z}"
-	while read f; do [ -e "${dir}/${f}" ] || echo -e "${R}${dir}/${f} !EXISTS${Z}"; done < <(findsrc ${m})
+	while read -r f; do [ -e "${dir}/${f}" ] || echo -e "${R}${dir}/${f} !EXISTS${Z}"; done < <(findsrc "${m}")
   done
 
   echo
@@ -60,14 +60,14 @@ for m in ${libs}; do
   echo -e "${Y}module ${m}${Z}"
 	
   echo -e "${C}source files for ${m}${Z}"
-  while read f; do echo -e "${C}${f}${Z}"; done < <(findfileswithsrc ${m})
+  while read -r f; do echo -e "${C}${f}${Z}"; done < <(findfileswithsrc "${m}")
 
   echo -e "${B}use image files for ${m}${Z}"
-  while read f; do echo -e "${B}${f}${Z}"; done < <(findsrc ${m})
+  while read -r f; do echo -e "${B}${f}${Z}"; done < <(findsrc "${m}")
 
   dir="${m}/src/main/assets"
   echo -e "${G}scan ${dir}${Z}"
-  while read f; do [ -e "${dir}/${f}" ] || echo -e "${R}${dir}/${f} !EXISTS${Z}"; done < <(findsrc ${m})
+  while read -r f; do [ -e "${dir}/${f}" ] || echo -e "${R}${dir}/${f} !EXISTS${Z}"; done < <(findsrc "${m}")
 
 done
 

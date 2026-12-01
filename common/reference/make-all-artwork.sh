@@ -5,7 +5,7 @@
 #
 
 whereto=$1
-whereto=`readlink -m "${whereto}"`
+whereto=$(readlink -m "${whereto}")
 
 mkdir -p "${whereto}/images"
 mkdir -p "${whereto}/relations/images"

@@ -35,7 +35,7 @@ function make_png(){
 	local list="$1"
 	local r=$2
 	local aspect=$3
-	local d="$(readlink -m "$4")"
+	d="$(readlink -m "$4")"
 	local suffix="$5"
 	mkdir -p "${d}"
 	if [ "${aspect}" == "" ]; then
@@ -45,7 +45,7 @@ function make_png(){
 		svg="${thisdir}/${e}"
 		if [ -e "${svg}" ]; then
 			local png="${e%.svg}${suffix}.png"
-			echo -e -n "${M}$(basename ${svg})${Z} -> ${B}$(basename "${png}")${Z} @ ${C}${aspect}${r}${Z}"
+			echo -e -n "${M}$(basename "${svg}")${Z} -> ${B}$(basename "${png}")${Z} @ ${C}${aspect}${r}${Z}"
 			$INKSCAPE --export-type="png" --export-filename="${d}/${png}" "-${aspect}" "${r}" "${svg}" #> /dev/null # 2> /dev/null
 			if [ -e "${d}/${png}" ]; then
 				echo -e " ${G}OK${Z}"
@@ -85,14 +85,14 @@ function make_pngs(){
 	local r0=$2
 	local aspect=$3
 	local subdir=$4
-	make_seq $r0
+	make_seq "$r0"
 	declare -A res
 	local res=([mdpi]=$r0 [hdpi]=$r1 [xhdpi]=$r2 [xxhdpi]=$r3 [xxxhdpi]=$r4)
 	for k in "${!res[@]}"; do
 		local d="${dirres}/${subdir}-${k}"
-		mkdir -p ${d}
+		mkdir -p "${d}"
 		local r=${res[$k]}
-		make_png "$1" ${r} "${aspect}" "${d}"
+		make_png "$1" "${r}" "${aspect}" "${d}"
 	done
 }
 
@@ -101,7 +101,7 @@ function make_res(){
 	local list="$1"
 	local r0=$2
 	local aspect=$3
-	make_pngs "${list}" ${r0} "${aspect}" "drawable"
+	make_pngs "${list}" "${r0}" "${aspect}" "drawable"
 }
 
 function make_mipmap(){
@@ -109,7 +109,7 @@ function make_mipmap(){
 	local list="$1"
 	local r0=$2
 	local aspect=$3
-	make_pngs "${list}" ${r0} "${aspect}" "mipmap"
+	make_pngs "${list}" "${r0}" "${aspect}" "mipmap"
 }
 
 function make_clear_asset(){
@@ -119,7 +119,7 @@ function make_clear_asset(){
 	local dir=$3
 	local aspect=$4
 	emptydir "${dir}"
-	make_png "${list}" ${r0} "${aspect}" "${dir}"
+	make_png "${list}" "${r0}" "${aspect}" "${dir}"
 }
 
 function make_asset(){
@@ -128,7 +128,7 @@ function make_asset(){
 	local r0=$2
 	local dir=$3
 	local aspect=$4
-	make_png "${list}" ${r0} "${aspect}" "${dir}"
+	make_png "${list}" "${r0}" "${aspect}" "${dir}"
 }
 
 function make_icon(){
@@ -137,7 +137,7 @@ function make_icon(){
 	local r0=$2
 	local dir=$3
 	local aspect=$4
-	make_png "${list}" ${r0} "${aspect}" "${dir}"
+	make_png "${list}" "${r0}" "${aspect}" "${dir}"
 }
 
 function make_help(){
@@ -145,7 +145,7 @@ function make_help(){
 	local list="$1"
 	local r0=$2
 	local aspect=$3
-	make_png "${list}" ${r0} "${aspect}" "${dirhelp}"
+	make_png "${list}" "${r0}" "${aspect}" "${dirhelp}"
 }
 
 function make_helpen(){
@@ -153,7 +153,7 @@ function make_helpen(){
 	local list="$1"
 	local r0=$2
 	local aspect=$3
-	make_png "${list}" ${r0} "${aspect}" "${dirhelpen}"
+	make_png "${list}" "${r0}" "${aspect}" "${dirhelpen}"
 }
 
 function make_app(){
@@ -161,7 +161,7 @@ function make_app(){
 	local list="$1"
 	local r0=$2
 	local aspect=$3
-	make_png "${list}" ${r0} "${aspect}" "${dirapp}" -app
+	make_png "${list}" "${r0}" "${aspect}" "${dirapp}" -app
 }
 
 function emptydir(){

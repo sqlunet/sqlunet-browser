@@ -12,7 +12,7 @@ findsrc(){
   if [ -z "${d}" ]; then
   	d=.
   fi
-  find ${d} -name '*.html' -exec grep 'src=' {} \; | sed "s/['\"]/\"/g" | grep -Po 'src="\K[^"]*' | LC_COLLATE=C sort -u
+  find "${d}" -name '*.html' -exec grep 'src=' {} \; | sed "s/['\"]/\"/g" | grep -Po 'src="\K[^"]*' | LC_COLLATE=C sort -u
 }
 
 modules="browser browserewn browserwn browservn browsersn browserfn"
@@ -20,7 +20,7 @@ modules="browser browserewn browserwn browservn browsersn browserfn"
 for m in $modules; do
   dir="${m}/src/main/assets/help"
   echo -e "${M}${dir}${Z}"
-  pushd "${dir}" > /dev/null
-  while read f; do [ -e "${f}" ] || echo -e "${R}${f} !EXISTS${Z}"; done < <(findsrc)
-  popd > /dev/null
+  pushd "${dir}" > /dev/null || exit
+  while read -r f; do [ -e "${f}" ] || echo -e "${R}${f} !EXISTS${Z}"; done < <(findsrc "$@")
+  popd > /dev/null || exit
 done

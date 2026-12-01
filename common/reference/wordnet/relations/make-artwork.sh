@@ -29,9 +29,9 @@ wherefrom=${artworkdir}
 if [ -z "${whereto}" ]; then
 	whereto="${generateddir}${wn31}/${imagesdir}"
 fi
-wherefrom=`readlink -m "${wherefrom}"`
+wherefrom=$(readlink -m "${wherefrom}")
 echo -e "${C}${whereto}${Z}"
-whereto=`readlink -m "${whereto}"`
+whereto=$(readlink -m "${whereto}")
 
 mkdir -p ${whereto}
 rm -f "${whereto}"/*.png
@@ -45,7 +45,7 @@ function svgs2pngs(){
 	[ "$#" -eq 0 ] || shift
 	local to="$1"
 	[ "$#" -eq 0 ] || shift
-	local list="$@"
+	local list="$*"
 	local aspect=h
 	for e in ${list}; do
 		png=${e}.png

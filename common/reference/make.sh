@@ -19,9 +19,9 @@ echo -e "${Y}make modules to ${wheretorel}31${Z}"
 ./make-all-artwork.sh "${whereto}31"
 
 echo -e "${Y}make relations${Z}"
-pushd wordnet/relations > /dev/null
+pushd wordnet/relations > /dev/null || exit
 ./make.sh
-popd > /dev/null
+popd > /dev/null || exit
 
 echo  -e "${Y}copy relations to ${wheretorel}${Z}"
 cp -RT wordnet/relations/generated   "${whereto}/relations"

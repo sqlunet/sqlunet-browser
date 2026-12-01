@@ -28,7 +28,7 @@ for project in ${projects}; do
   echo '<resources xmlns:tools="http://schemas.android.com/tools">'
 } > "${towhere}"
 
-  ./_sizes.py "${fromwhere}" sqlunet${tag}.sqlite "db${tag}/sqlunet${tag}.db" "db${tag}/sqlunet${tag}.db.zip" 2> /dev/null >> "${towhere}"
+  ./_sizes.py "${fromwhere}" sqlunet"${tag}".sqlite "db${tag}/sqlunet${tag}.db" "db${tag}/sqlunet${tag}.db.zip" 2> /dev/null >> "${towhere}"
   #./_sizes.py "${where}" sqlunet${tag}.sqlite db${tag}/sqlunet${tag}.db db${tag}/sqlunet${tag}.db.zip words samples definitions 2> /dev/null >> "${towhere}"
 
   echo '</resources>' >> "${towhere}"

@@ -15,7 +15,7 @@ export domain="domain hasdomain domain_topic hasdomain_topic domain_region hasdo
 export role="role_agent role_bodypart role_bymeansof role_destination role_event role_instrument role_location role_material role_property role_result role_state role_undergoer role_uses role_vehicle"
 export collocation="collocation"
 
-obsoleted="synonym other domain_term hasdomain_term"
+# obsoleted="synonym other domain_term hasdomain_term"
 
 export all_relations_wn31="${core} ${verb} ${adj} ${deriv} ${both} ${domain}"
 export all_relations="${all_relations_wn31} ${collocation} ${role}"

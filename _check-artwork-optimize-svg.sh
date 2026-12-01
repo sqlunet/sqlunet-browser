@@ -6,7 +6,7 @@
 
 source define_colors.sh
 
-dirs="$@"
+dirs="$*"
 if [ -z "${dirs}" ]; then
     dirs=$(./find-artwork.sh)
 fi
@@ -18,11 +18,11 @@ function tidysvg(){
 }
 
 for d in ${dirs}; do
-	pushd ${d} > /dev/null
+	pushd "${d}" > /dev/null || exit
 	echo -e "${Y}${d}${Z}"
 	#find . -name "*.svg" -exec tidysvg {} \;
 	#find . -name "*.svg" | xargs tidysvg
-	while read f; do tidysvg "${f}"; done < <(find . -name "*.svg")
-	popd > /dev/null
+	while read-r f; do tidysvg "${f}"; done < <(find . -name "*.svg")
+	popd > /dev/null || exit
 done
 

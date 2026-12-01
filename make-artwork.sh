@@ -15,12 +15,12 @@ fi
 thisdir="$(dirname "$(readlink -m "$0")")"
 thisdir="$(readlink -m "${thisdir}")"
 
-if [ ! -z "${MAKE}" ]; then
+if [ -n "${MAKE}" ]; then
   echo "M A K I N G"
 	for s in ${scripts}; do
-		d=$(dirname $s)
+		d=$(dirname "$s")
 		echo -e "${Y}${d}${Z}"
-		pushd ${d} > /dev/null || exit
+		pushd "${d}" > /dev/null || exit
 		./make-artwork.sh
 		popd > /dev/null || exit
 	done
@@ -29,7 +29,7 @@ fi
 source ./lib-artwork.sh
 
 echo "C H E C K I N G"
-modules=$(for s in ${scripts}; do readlink -m "$(dirname $s)"/..; done | sort -u)
+modules=$(for s in ${scripts}; do readlink -m "$(dirname "$s")"/..; done | sort -u)
 for m in ${modules}; do
 	if [[ "${m}" =~ .*common/reference.* ]]; then
 		continue
@@ -40,8 +40,8 @@ for m in ${modules}; do
 		echo -e "${d} ${R}!EXISTS${Z}"
 		continue
 	fi
-	find ${d} -name 'selector*.png' -exec touch {} \;
-	find ${d} -name 'drawer*.png' -exec touch {} \;
-	check_dir ${d}
+	find "${d}" -name 'selector*.png' -exec touch {} \;
+	find "${d}" -name 'drawer*.png' -exec touch {} \;
+	check_dir "${d}"
 done
 

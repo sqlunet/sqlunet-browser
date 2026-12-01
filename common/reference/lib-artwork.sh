@@ -65,7 +65,7 @@ function make_pngs(){
 	local res=([mdpi]=$r0 [hdpi]=$r1 [xhdpi]=$r2 [xxhdpi]=$r3 [xxxhdpi]=$r4)
 	for k in "${!res[@]}"; do
 		local d="${dirres}/${subdir}-${k}"
-		mkdir -p ${d}
+		mkdir -p "${d}"
 		local r=${res[$k]}
 		make_png "$1" "${r}" "${aspect}" "${d}"
 	done
@@ -76,7 +76,7 @@ function make_res(){
 	local list="$1"
 	local r0=$2
 	local aspect=$3
-	make_pngs "${list}" ${r0} "${aspect}" "drawable"
+	make_pngs "${list}" "${r0}" "${aspect}" "drawable"
 }
 
 function make_mipmap(){
@@ -84,7 +84,7 @@ function make_mipmap(){
 	local list="$1"
 	local r0=$2
 	local aspect=$3
-	make_pngs "${list}" ${r0} "${aspect}" "mipmap"
+	make_pngs "${list}" "${r0}" "${aspect}" "mipmap"
 }
 
 function make_asset(){
@@ -92,7 +92,7 @@ function make_asset(){
 	local list="$1"
 	local r0=$2
 	local aspect=$3
-	make_png "${list}" ${r0} "${aspect}" "${dirassets}"
+	make_png "${list}" "${r0}" "${aspect}" "${dirassets}"
 }
 
 function make_icon(){
@@ -101,7 +101,7 @@ function make_icon(){
 	local r0=$2
 	local dir=$3
 	local aspect=$4
-	make_png "${list}" ${r0} "${aspect}" "${dir}"
+	make_png "${list}" "${r0}" "${aspect}" "${dir}"
 }
 
 function make_help(){
@@ -109,7 +109,7 @@ function make_help(){
 	local list="$1"
 	local r0=$2
 	local aspect=$3
-	make_png "${list}" ${r0} "${aspect}" "${dirhelp}"
+	make_png "${list}" "${r0}" "${aspect}" "${dirhelp}"
 }
 
 function make_helpen(){
@@ -117,7 +117,7 @@ function make_helpen(){
 	local list="$1"
 	local r0=$2
 	local aspect=$3
-	make_png "${list}" ${r0} "${aspect}" "${dirhelpen}"
+	make_png "${list}" "${r0}" "${aspect}" "${dirhelpen}"
 }
 
 function make_app(){
@@ -125,7 +125,7 @@ function make_app(){
 	local list="$1"
 	local r0=$2
 	local aspect=$3
-	make_png "${list}" ${r0} "${aspect}" "${dirapp}" -app
+	make_png "${list}" "${r0}" "${aspect}" "${dirapp}" -app
 }
 
 function check(){
@@ -135,7 +135,7 @@ function check(){
 
 function check_dir(){
 	local d=$1
-	d="$(readlink -m ${d})"
+	d="$(readlink -m "${d}")"
 	echo -e "${M}${d}${Z}"
 	pushd "${d}" > /dev/null || exit
 	echo -en "${R}"

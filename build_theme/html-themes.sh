@@ -6,8 +6,6 @@
 
 source define_colors.sh
 
-H=..
-
 declare -A tasks
 tasks=(
 [xn]=browser
@@ -24,9 +22,7 @@ if [ -z "$all" ]; then
   all="${!tasks[*]}"
   fi
 for m in ${all}; do
-  d=${tasks[$m]}
-  res=$H/$d/src/main/res
-  seedsDay=${m}-day.txt 
+  seedsDay=${m}-day.txt
   seedsNight=${m}-night.txt
   echo -e "${Y}${m}${Z}"
 
