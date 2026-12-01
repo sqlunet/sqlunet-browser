@@ -8,7 +8,7 @@
 
 function rungradle()
 {
-        export JAVA_HOME=/opt/java/java17
+        export JAVA_HOME=/mnt/data/devtools/jdk-17
         ./gradlew $@
 }
 
