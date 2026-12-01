@@ -7,9 +7,6 @@ plugins {
     alias(libs.plugins.navigationSafeargs) apply false
  }
 
-private val vCompileSdk by lazy { rootProject.extra["compileSdk"] as Int }
-private val vMinSdk by lazy { rootProject.extra["minSdk"] as Int }
-
 android {
 
     namespace = "org.sqlunet.browser.common"
