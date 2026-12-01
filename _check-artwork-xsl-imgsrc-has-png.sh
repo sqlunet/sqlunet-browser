@@ -35,7 +35,7 @@ findfileswithsrc(){
   find ${d} -name '*.xsl' -path '*/src/main/*' -exec grep -l 'src=' {} \;
 }
 
-for a in ${!uses[@]}; do
+for a in "${!uses[@]}"; do
   echo -e "${Y}app ${a}${Z}"
   modules=${uses[${a}]}
 

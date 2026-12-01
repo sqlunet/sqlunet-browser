@@ -63,7 +63,7 @@ function make_pngs(){
 	make_seq $r0
 	declare -A res
 	local res=([mdpi]=$r0 [hdpi]=$r1 [xhdpi]=$r2 [xxhdpi]=$r3 [xxxhdpi]=$r4)
-	for k in ${!res[@]}; do 
+	for k in "${!res[@]}"; do
 		local d="${dirres}/${subdir}-${k}"
 		mkdir -p ${d}
 		local r=${res[$k]}
