@@ -4,19 +4,10 @@
 # Copyright (c) 2026. Bernard Bou
 #
 
-DEBUG=true
-DEBUG=
+source ./define_colors.sh
 
-export R='\u001b[31m'
-export G='\u001b[32m'
-export Y='\u001b[33m'
-export B='\u001b[34m'
-export M='\u001b[35m'
-export C='\u001b[36m'
-export Z='\u001b[0m'
-
-thisdir=$(dirname "$(readlink -m $0)")
-thisdir="$(readlink -m "${thisdir}")"
+thisdir="$(dirname "$(readlink -m "$0")")"
+thisdir=$(readlink -m "${thisdir}")
 dirapp=..
 dirres=../src/main/res
 dirresources=../src/main/resources
@@ -44,9 +35,9 @@ function make_png(){
 	local list="$1"
 	local r=$2
 	local aspect=$3
-	local d="$(readlink -m $4)"
+	local d="$(readlink -m "$4")"
 	local suffix="$5"
-	mkdir -p ${d}
+	mkdir -p "${d}"
 	if [ "${aspect}" == "" ]; then
 		aspect=h
 	fi
@@ -73,7 +64,7 @@ if [ -n "${DEBUG}" ]; then
     local list="$1"
     local r=$2
     local aspect=$3
-    local d="$(readlink -m $4)"
+    d="$(readlink -m "$4")"
     local suffix="$5"
     for e in ${list}; do
       svg="${thisdir}/${e}"

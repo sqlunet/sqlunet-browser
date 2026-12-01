@@ -23,9 +23,10 @@ for project in ${projects}; do
 
   towhere=browser${suffix}/src/main/res/values/integer_sizes.xml
   >&2 echo -e "${G}${towhere}${Z}"
-
-  echo '<?xml version="1.0" encoding="utf-8"?>' > "${towhere}"
-  echo '<resources xmlns:tools="http://schemas.android.com/tools">' >> "${towhere}"
+{
+  echo '<?xml version="1.0" encoding="utf-8"?>'
+  echo '<resources xmlns:tools="http://schemas.android.com/tools">'
+} > "${towhere}"
 
   ./_sizes.py "${fromwhere}" sqlunet${tag}.sqlite "db${tag}/sqlunet${tag}.db" "db${tag}/sqlunet${tag}.db.zip" 2> /dev/null >> "${towhere}"
   #./_sizes.py "${where}" sqlunet${tag}.sqlite db${tag}/sqlunet${tag}.db db${tag}/sqlunet${tag}.db.zip words samples definitions 2> /dev/null >> "${towhere}"

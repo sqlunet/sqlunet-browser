@@ -19,9 +19,9 @@ appdir="../../${app}/src/main/assets/reference"
 appdir=$(readlink -m "${appdir}")
 rm -fR "${appdir}"
 cp -RT "${wherefrom}" "${appdir}"
-rm -f ${appdir}/xnet-ewn.html
-rm -f ${appdir}/xnet-vn.html
-rm -f ${appdir}/xnet-fn.html
+rm -f "${appdir}"/xnet-ewn.html
+rm -f "${appdir}"/xnet-vn.html
+rm -f "${appdir}"/xnet-fn.html
 echo -e "copied to ${Y}${app}${Z} assets reference"
 
 #W N
@@ -32,23 +32,23 @@ appdir="../../${app}/src/main/assets/reference"
 appdir=$(readlink -m "${appdir}")
 rm -fR "${appdir}"
 cp -RT "${wherefrom}" "${appdir}"
-rm -f ${appdir}/verbnet.html
-rm -f ${appdir}/propbank.html
-rm -f ${appdir}/framenet.html
-rm -f ${appdir}/syntagnet.html
-rm -f ${appdir}/xnet.html
-rm -f ${appdir}/xnet-vn.html
-rm -f ${appdir}/xnet-fn.html
-rm -f ${appdir}/xnet-sn.html
-rm -f ${appdir}/images/vn*.png
-rm -f ${appdir}/images/pb*.png
-rm -f ${appdir}/images/fn*.png
-rm -f ${appdir}/images/sn*.png
-rm -f ${appdir}/images/verbnet.png
-rm -f ${appdir}/images/propbank.png
-rm -f ${appdir}/images/framenet.png
-rm -f ${appdir}/images/syntagnet.png
-rm -f ${appdir}/images/predicatematrix.png
+rm -f "${appdir}"/verbnet.html
+rm -f "${appdir}"/propbank.html
+rm -f "${appdir}"/framenet.html
+rm -f "${appdir}"/syntagnet.html
+rm -f "${appdir}"/xnet.html
+rm -f "${appdir}"/xnet-vn.html
+rm -f "${appdir}"/xnet-fn.html
+rm -f "${appdir}"/xnet-sn.html
+rm -f "${appdir}"/images/vn*.png
+rm -f "${appdir}"/images/pb*.png
+rm -f "${appdir}"/images/fn*.png
+rm -f "${appdir}"/images/sn*.png
+rm -f "${appdir}"/images/verbnet.png
+rm -f "${appdir}"/images/propbank.png
+rm -f "${appdir}"/images/framenet.png
+rm -f "${appdir}"/images/syntagnet.png
+rm -f "${appdir}"/images/predicatematrix.png
 echo -e "copied to ${Y}${app}${Z} assets reference"
 
 #E W N

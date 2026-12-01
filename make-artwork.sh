@@ -12,24 +12,24 @@ if [ "$1" == "-C" ]; then
 	MAKE=
 fi
 
-thisdir="`dirname $(readlink -m $0)`"
-thisdir="$(readlink -m ${thisdir})"
+thisdir="$(dirname "$(readlink -m "$0")")"
+thisdir="$(readlink -m "${thisdir}")"
 
 if [ ! -z "${MAKE}" ]; then
   echo "M A K I N G"
 	for s in ${scripts}; do
-		d=`dirname $s`
+		d=$(dirname $s)
 		echo -e "${Y}${d}${Z}"
-		pushd ${d} > /dev/null
+		pushd ${d} > /dev/null || exit
 		./make-artwork.sh
-		popd > /dev/null
+		popd > /dev/null || exit
 	done
 fi
 
 source ./lib-artwork.sh
 
 echo "C H E C K I N G"
-modules=`for s in ${scripts}; do echo $(readlink -m $(dirname $s)/..); done | sort -u`
+modules=$(for s in ${scripts}; do readlink -m "$(dirname $s)"/..; done | sort -u)
 for m in ${modules}; do
 	if [[ "${m}" =~ .*common/reference.* ]]; then
 		continue

@@ -6,8 +6,8 @@
 
 source ./define_colors.sh
 
-thisdir="$(dirname "$(readlink -m $0)")"
-thisdir="$(readlink -m ${thisdir})"
+thisdir=$(dirname "$(readlink -m "$0")")
+thisdir=$(readlink -m "${thisdir}")
 dirapp=..
 dirres=../src/main/res
 dirresources=../src/main/resources
@@ -35,7 +35,7 @@ function make_png(){
 	local aspect=$3
 	local d="$4"
 	local suffix="$5"
-	mkdir -p ${d}
+	mkdir -p "${d}"
 	if [ "${aspect}" == "" ]; then
 		aspect=h
 	fi
@@ -43,7 +43,7 @@ function make_png(){
 		if [ -e "${svg}" ]; then
 			local png="${svg%.svg}${suffix}.png"
 			echo -e -n " ${B}${aspect}${r}${Z} ${M}${svg}${Z} ${K}-> ${png}${Z}"
-			$INKSCAPE --export-type="png" --export-filename="${d}/${png}" -${aspect} ${r} "${svg}" > /dev/null # 2> /dev/null
+			$INKSCAPE --export-type="png" --export-filename="${d}/${png}" -"${aspect}" "${r}" "${svg}" > /dev/null # 2> /dev/null
 			if [ -e "${d}/${png}" ]; then
 				echo -e " ${GREEN}OK${Z}"
 			else
@@ -60,14 +60,14 @@ function make_pngs(){
 	local r0=$2
 	local aspect=$3
 	local subdir=$4
-	make_seq $r0
+	make_seq "$r0"
 	declare -A res
 	local res=([mdpi]=$r0 [hdpi]=$r1 [xhdpi]=$r2 [xxhdpi]=$r3 [xxxhdpi]=$r4)
 	for k in "${!res[@]}"; do
 		local d="${dirres}/${subdir}-${k}"
 		mkdir -p ${d}
 		local r=${res[$k]}
-		make_png "$1" ${r} "${aspect}" "${d}"
+		make_png "$1" "${r}" "${aspect}" "${d}"
 	done
 }
 
