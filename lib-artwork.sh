@@ -54,8 +54,8 @@ function make_png(){
 		svg="${thisdir}/${e}"
 		if [ -e "${svg}" ]; then
 			local png="${e%.svg}${suffix}.png"
-			echo -e -n "${M}$(basename ${svg})${Z} -> ${B}$(basename ${png})${Z} @ ${C}${aspect}${r}${Z}"
-			$INKSCAPE --export-type="png" --export-filename=${d}/${png} -${aspect} ${r} ${svg} #> /dev/null # 2> /dev/null
+			echo -e -n "${M}$(basename ${svg})${Z} -> ${B}$(basename "${png}")${Z} @ ${C}${aspect}${r}${Z}"
+			$INKSCAPE --export-type="png" --export-filename="${d}/${png}" "-${aspect}" "${r}" "${svg}" #> /dev/null # 2> /dev/null
 			if [ -e "${d}/${png}" ]; then
 				echo -e " ${G}OK${Z}"
 			else
@@ -97,7 +97,7 @@ function make_pngs(){
 	make_seq $r0
 	declare -A res
 	local res=([mdpi]=$r0 [hdpi]=$r1 [xhdpi]=$r2 [xxhdpi]=$r3 [xxxhdpi]=$r4)
-	for k in ${!res[@]}; do 
+	for k in "${!res[@]}"; do
 		local d="${dirres}/${subdir}-${k}"
 		mkdir -p ${d}
 		local r=${res[$k]}
@@ -255,7 +255,7 @@ function check_dir(){
 	local d=$1
 	d=$(readlink -m "${d}")
 	echo -e "checking ${M}${d}${Z}"
-	pushd "${d}" > /dev/null
+	pushd "${d}" > /dev/null || exit
 
 	# resources
 	echo -en "${R}"
@@ -269,6 +269,6 @@ function check_dir(){
 		echo -en "${Z}"
 	fi
 
-	popd > /dev/null
+	popd > /dev/null || exit
 }
 

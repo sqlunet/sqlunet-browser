@@ -6,7 +6,7 @@
 
 source ./define_colors.sh
 
-thisdir="`dirname $(readlink -m $0)`"
+thisdir="$(dirname "$(readlink -m $0)")"
 thisdir="$(readlink -m ${thisdir})"
 dirapp=..
 dirres=../src/main/res
@@ -43,7 +43,7 @@ function make_png(){
 		if [ -e "${svg}" ]; then
 			local png="${svg%.svg}${suffix}.png"
 			echo -e -n " ${B}${aspect}${r}${Z} ${M}${svg}${Z} ${K}-> ${png}${Z}"
-			$INKSCAPE --export-type="png" --export-filename=${d}/${png} -${aspect} ${r} ${svg} > /dev/null # 2> /dev/null
+			$INKSCAPE --export-type="png" --export-filename="${d}/${png}" -${aspect} ${r} "${svg}" > /dev/null # 2> /dev/null
 			if [ -e "${d}/${png}" ]; then
 				echo -e " ${GREEN}OK${Z}"
 			else
@@ -137,10 +137,10 @@ function check_dir(){
 	local d=$1
 	d="$(readlink -m ${d})"
 	echo -e "${M}${d}${Z}"
-	pushd "${d}" > /dev/null
+	pushd "${d}" > /dev/null || exit
 	echo -en "${R}"
 	find -L . -name '*.png' -mmin +15
 	echo -en "${Z}"
-	popd > /dev/null
+	popd > /dev/null || exit
 }
 

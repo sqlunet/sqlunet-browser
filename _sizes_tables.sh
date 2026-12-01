@@ -16,10 +16,8 @@ for project in ${projects}; do
   >&2 echo -e "${M}${project}${Z}"
   if [ "${project}" == "top" ]; then
     tag=
-    suffix=
   else
     tag="-${project}"
-    suffix="${project}"
   fi
-  ./_sizes_tables.py "${fromwhere}" sqlunet${tag}.sqlite
+  ./_sizes_tables.py "${fromwhere}" "sqlunet${tag}.sqlite"
 done

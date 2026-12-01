@@ -9,7 +9,7 @@
 function rungradle()
 {
         export JAVA_HOME=/mnt/data/devtools/jdk-17
-        ./gradlew $@
+        ./gradlew "$@"
 }
 
 # start
@@ -34,7 +34,7 @@ if [[ "$1" == "--*" ]]; then
 fi
 
 echo "project=${which} args=$*"
-if rungradle ${which}bundleRelease $*; then
+if rungradle "${which}bundleRelease" "$@"; then
 	echo "success"
 else
 	echo "failed"
