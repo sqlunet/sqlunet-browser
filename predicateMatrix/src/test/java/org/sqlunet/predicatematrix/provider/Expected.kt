@@ -8,16 +8,16 @@ package org.sqlunet.predicatematrix.provider
  */
 object Expected {
 
-    fun expected(code: Int, @Suppress("UNUSED_PARAMETER") uriLast: String, projection0: Array<String>, selection0: String?, selectionArgs0: Array<String>?): PredicateMatrixControl.Result? {
+    fun expected(code: Int, uriLast: String, projection0: Array<String>, selection0: String?, selectionArgs0: Array<String>?): PredicateMatrixControl.Result? {
         val table: String
-        var projection = projection0
-        var selection = selection0
-        var selectionArgs = selectionArgs0
-        var groupBy: String? = null
+        val projection = projection0
+        val selection = selection0
+        val selectionArgs = selectionArgs0
+        val groupBy: String? = null
 
-        when (code) {
-            PredicateMatrixControl.PM -> table = Q.PM.TABLE
-            PredicateMatrixControl.PM_X -> table = Q.PM_X.TABLE
+        table = when (code) {
+            PredicateMatrixControl.PM -> Q.PM.TABLE
+            PredicateMatrixControl.PM_X -> Q.PM_X.TABLE
             else -> return null
         }
         return PredicateMatrixControl.Result(table, projection, selection, selectionArgs, groupBy)

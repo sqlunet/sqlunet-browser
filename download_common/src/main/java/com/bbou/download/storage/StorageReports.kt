@@ -428,8 +428,7 @@ object StorageReports {
     fun namesValuesToReportStyled(vararg directories: Pair<Array<out CharSequence>, Array<String>>): CharSequence {
         return SpannableStringBuilder()
             .apply {
-                for (namesValues in directories) {
-                    val names = namesValues.first
+                for ((names) in directories) {
                     for (name in names) {
                         append(name)
                         append('\n')

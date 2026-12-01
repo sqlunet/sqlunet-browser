@@ -92,7 +92,7 @@ class FnLexUnit private constructor(
                     if (result == null) {
                         result = ArrayList()
                     }
-                    result!!.add(FnLexUnit(luId, lexUnit, pos, definition, dictionary, incorporatedFe, frameId, frame, frameDefinition))
+                    result.add(FnLexUnit(luId, lexUnit, pos, definition, dictionary, incorporatedFe, frameId, frame, frameDefinition))
                 }
                 return Pair(wordId, result)
             }
@@ -124,7 +124,7 @@ class FnLexUnit private constructor(
                     if (result == null) {
                         result = ArrayList()
                     }
-                    result!!.add(FnLexUnit(luId, lexUnit, pos, definition, dictionary, incorporatedFe, frameId, frame, frameDefinition))
+                    result.add(FnLexUnit(luId, lexUnit, pos, definition, dictionary, incorporatedFe, frameId, frame, frameDefinition))
                 }
                 return Pair(fnWordId, result)
             }
@@ -155,7 +155,7 @@ class FnLexUnit private constructor(
                     if (result == null) {
                         result = ArrayList()
                     }
-                    result!!.add(FnLexUnit(luId, lexUnit, luPos, definition, dictionary, incorporatedFe, frameId, frame, frameDescription))
+                    result.add(FnLexUnit(luId, lexUnit, luPos, definition, dictionary, incorporatedFe, frameId, frame, frameDescription))
                 }
             }
             return result
@@ -186,7 +186,7 @@ class FnLexUnit private constructor(
                     if (result == null) {
                         result = ArrayList()
                     }
-                    result!!.add(FnLexUnit(luId, lexUnit, luPos, definition, dictionary, incorporatedFe, frameId, frame, frameDescription))
+                    result.add(FnLexUnit(luId, lexUnit, luPos, definition, dictionary, incorporatedFe, frameId, frame, frameDescription))
                 }
             }
             return result
@@ -213,7 +213,7 @@ class FnLexUnit private constructor(
                     if (result == null) {
                         result = ArrayList()
                     }
-                    result!!.add(FnLexUnit(luId, lexUnit, pos, definition, dictionary, incorporatedFe, 0, null, null))
+                    result.add(FnLexUnit(luId, lexUnit, pos, definition, dictionary, incorporatedFe, 0, null, null))
                 }
             }
             return result

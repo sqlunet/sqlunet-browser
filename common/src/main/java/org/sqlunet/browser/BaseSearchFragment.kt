@@ -52,6 +52,7 @@ import org.sqlunet.browser.MenuHandler.menuDispatch
 import org.sqlunet.browser.common.R
 import org.sqlunet.browser.history.History
 import java.io.IOException
+import kotlin.time.Duration.Companion.milliseconds
 import com.google.android.material.R as MaterialR
 
 /**
@@ -249,7 +250,7 @@ abstract class BaseSearchFragment : LoggingFragment(), SearchListener {
         if ((query == null || query!!.isNotEmpty()) && !triggeredFocusSearch && triggerFocusSearch()) {
             viewLifecycleOwner.lifecycleScope.launch {
                 triggeredFocusSearch = true
-                delay(2000)
+                delay(2000.milliseconds)
                 // ensure fragment is still resumed before touching shared components
                 if (isResumed && ::searchView.isInitialized) {
                     searchView.show()
@@ -585,7 +586,7 @@ abstract class BaseSearchFragment : LoggingFragment(), SearchListener {
      * Set up  spinner
      */
     protected open fun takeSpinner() {
-        if (spinnerLabels != 0 && !resources.getTextArray(spinnerLabels).isEmpty()) {
+        if (spinnerLabels != 0 && resources.getTextArray(spinnerLabels).isNotEmpty()) {
             searchSpinner.apply {
                 adapter = spinnerAdapter
                 // contention fix: use restored position if available, otherwise initial selection

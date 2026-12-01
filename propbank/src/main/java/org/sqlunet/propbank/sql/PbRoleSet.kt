@@ -45,7 +45,7 @@ internal class PbRoleSet private constructor(
                     if (result == null) {
                         result = ArrayList()
                     }
-                    result!!.add(PbRoleSet(roleSetName, roleSetHead, roleSetDescr, roleSetId, wordId))
+                    result.add(PbRoleSet(roleSetName, roleSetHead, roleSetDescr, roleSetId, wordId))
                 }
                 return result
             }
@@ -70,7 +70,7 @@ internal class PbRoleSet private constructor(
                     if (result == null) {
                         result = ArrayList()
                     }
-                    result!!.add(PbRoleSet(roleSetName, roleSetHead, roleSetDescr, roleSetId, wordId))
+                    result.add(PbRoleSet(roleSetName, roleSetHead, roleSetDescr, roleSetId, wordId))
                 }
             }
             return result
@@ -94,7 +94,7 @@ internal class PbRoleSet private constructor(
                     if (result == null) {
                         result = ArrayList()
                     }
-                    result!!.add(PbRoleSet(roleSetName, roleSetHead, roleSetDescr, roleSetId, 0))
+                    result.add(PbRoleSet(roleSetName, roleSetHead, roleSetDescr, roleSetId, 0))
                 }
             }
             return result

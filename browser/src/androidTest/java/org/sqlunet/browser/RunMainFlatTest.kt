@@ -14,7 +14,6 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.sqlunet.browser.Do.ensureDownloaded
 import org.sqlunet.browser.Do.searchRunFlat
-import org.sqlunet.browser.test.R
 import org.sqlunet.browser.common.R as CommonR
 
 @RunWith(AndroidJUnit4::class)

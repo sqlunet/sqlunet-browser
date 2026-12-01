@@ -1004,7 +1004,7 @@ abstract class BaseModule internal constructor(fragment: TreeFragment) : Module(
                 .filterNot { it == targetWord }
                 .joinToString(separator = ",")
             append(targetWord, 0, WordNetFactories.targetMemberFactory)
-            if (!otherMembers.isEmpty()) append(',')
+            if (otherMembers.isNotEmpty()) append(',')
             append(otherMembers, 0, WordNetFactories.otherMembersFactory)
         } else {
             append(membersSeq.joinToString(separator = ","), 0, WordNetFactories.membersFactory)

@@ -56,7 +56,7 @@ class FnSentence internal constructor(
                     if (result == null) {
                         result = ArrayList()
                     }
-                    result!!.add(FnSentence(sentenceId, text))
+                    result.add(FnSentence(sentenceId, text))
                 }
             }
             return result

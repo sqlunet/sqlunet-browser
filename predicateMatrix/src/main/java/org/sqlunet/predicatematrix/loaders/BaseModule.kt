@@ -156,10 +156,7 @@ abstract class BaseModule(fragment: TreeFragment) : Module(fragment) {
         }
 
         override fun equals(other: Any?): Boolean {
-            if (other !is PmRole) {
-                return false
-            }
-            return pmPos!![0] == other.pmPos!![0] && pmRoleId == other.pmRoleId && pmPredicateId == other.pmPredicateId
+            return other is PmRole && pmPos!![0] == other.pmPos!![0] && pmRoleId == other.pmRoleId && pmPredicateId == other.pmPredicateId
         }
 
         override fun hashCode(): Int {
@@ -240,10 +237,7 @@ abstract class BaseModule(fragment: TreeFragment) : Module(fragment) {
         }
 
         override fun equals(other: Any?): Boolean {
-            if (other !is WnData) {
-                return false
-            }
-            return synsetId == other.synsetId
+            return other is WnData && synsetId == other.synsetId
         }
 
         override fun hashCode(): Int {
@@ -280,10 +274,7 @@ abstract class BaseModule(fragment: TreeFragment) : Module(fragment) {
         }
 
         override fun equals(other: Any?): Boolean {
-            if (other !is VnData) {
-                return false
-            }
-            return vnClassId == other.vnClassId && vnRoleId == other.vnRoleId
+            return other is VnData && vnClassId == other.vnClassId && vnRoleId == other.vnRoleId
         }
 
         override fun hashCode(): Int {
@@ -333,10 +324,7 @@ abstract class BaseModule(fragment: TreeFragment) : Module(fragment) {
         }
 
         override fun equals(other: Any?): Boolean {
-            if (other !is PbData) {
-                return false
-            }
-            return pbRoleSetId == other.pbRoleSetId && pbRoleId == other.pbRoleId
+            return other is PbData && pbRoleSetId == other.pbRoleSetId && pbRoleId == other.pbRoleId
         }
 
         override fun hashCode(): Int {
@@ -394,10 +382,7 @@ abstract class BaseModule(fragment: TreeFragment) : Module(fragment) {
         }
 
         override fun equals(other: Any?): Boolean {
-            if (other !is FnData) {
-                return false
-            }
-            return fnFrameId == other.fnFrameId && fnFeId == other.fnFeId
+            return other is FnData && fnFrameId == other.fnFrameId && fnFeId == other.fnFeId
         }
 
         override fun hashCode(): Int {

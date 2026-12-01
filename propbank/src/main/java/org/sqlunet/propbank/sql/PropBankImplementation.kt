@@ -211,14 +211,14 @@ class PropBankImplementation : PropBankInterface {
                 val roles = PbRole.make(connection, roleSet.roleSetId)
                 if (roles != null) {
                     for (role in roles) {
-                        makePbRoleNode(doc, roleSetNode, role!!)
+                        makePbRoleNode(doc, roleSetNode, role)
                     }
                 }
                 // examples
                 val examples = PbExample.make(connection, roleSet.roleSetId)
                 if (examples != null) {
                     for (example in examples) {
-                        makePbExampleNode(doc, roleSetNode, example!!)
+                        makePbExampleNode(doc, roleSetNode, example)
                     }
                 }
             }

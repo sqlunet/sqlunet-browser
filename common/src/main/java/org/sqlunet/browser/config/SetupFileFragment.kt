@@ -90,13 +90,13 @@ class SetupFileFragment : BaseTaskFragment() {
             val arg = args.getString(ARG)
             if (arg != null) {
                 val op = Operation.valueOf(arg)
-                spinner!!.setSelection(op.ordinal + 1)
+                spinner.setSelection(op.ordinal + 1)
             }
         }
-        runButton!!.setOnClickListener {
+        runButton.setOnClickListener {
 
             // skip first
-            val id = spinner!!.selectedItemId
+            val id = spinner.selectedItemId
             if (id == 0L) {
                 return@setOnClickListener
             }
@@ -108,16 +108,16 @@ class SetupFileFragment : BaseTaskFragment() {
             if (op != null) {
                 when (op) {
                     Operation.CREATE -> {
-                        status!!.setText(R.string.status_task_running)
+                        status.setText(R.string.status_task_running)
                         success = createDatabase(activity, StorageSettings.getDatabasePath(activity))
-                        status!!.setText(if (success) R.string.status_task_done else R.string.status_task_failed)
+                        status.setText(if (success) R.string.status_task_done else R.string.status_task_failed)
                         com.bbou.download.preference.Settings.unrecordDatapack(activity)
                     }
 
                     Operation.DROP -> confirm(activity, R.string.title_setup_drop, R.string.ask_drop) {
-                        status!!.setText(R.string.status_task_running)
+                        status.setText(R.string.status_task_running)
                         val success1 = deleteDatabase(activity, StorageSettings.getDatabasePath(activity))
-                        status!!.setText(if (success1) R.string.status_task_done else R.string.status_task_failed)
+                        status.setText(if (success1) R.string.status_task_done else R.string.status_task_failed)
                         com.bbou.download.preference.Settings.unrecordDatapack(activity)
                         rerun(activity)
                     }
@@ -232,7 +232,7 @@ class SetupFileFragment : BaseTaskFragment() {
                 Operation.UPDATE -> message = statusUpdate()
             }
         }
-        status!!.text = message
+        status.text = message
     }
 
     /**

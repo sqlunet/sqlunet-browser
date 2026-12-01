@@ -59,7 +59,6 @@ class RelationFilterPreferenceFragment : PreferenceFragmentCompat() {
         return filter
     }
 
-    @OptIn(ExperimentalStdlibApi::class)
     private fun relationFilterPreferences(): Array<Preference> {
         return Array(RelationReference.entries.size) {
             val key = RelationReference.entries[it].pref

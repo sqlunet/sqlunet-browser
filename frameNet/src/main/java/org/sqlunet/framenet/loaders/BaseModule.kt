@@ -1607,16 +1607,12 @@ abstract class BaseModule internal constructor(fragment: TreeFragment) : Module(
             val layers = readLayers(cursor, idSentenceText, idLayerType, idRank, idAnnotations, idAnnoSetId)
 
             // process layers
-            for (layer in layers) {
+            for ((layerType, annotations, annoSetId, rank, sentenceText1) in layers) {
 
                 // retrieve layer
-                val layerType = layer.layerType
-                val annotations = layer.annotations
-                val annoSetId = layer.annoSetId
-                val rank = layer.rank
                 val isTarget = "Target" == layerType
                 val isFE = "FE" == layerType
-                val text = sentenceText ?: layer.sentenceText
+                val text = sentenceText ?: sentenceText1
 
                 // annoSet grouping
                 if (currentAnnoSetId != annoSetId) {

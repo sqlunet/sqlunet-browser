@@ -16,7 +16,6 @@ import org.sqlunet.browser.MainActivity
 import org.sqlunet.browser.Seq
 import org.sqlunet.browser.vn.Do.ensureDownloaded
 import org.sqlunet.browser.vn.Do.searchRunTree
-import org.sqlunet.browser.vn.test.R
 import org.sqlunet.browser.common.R as CommonR
 
 @RunWith(AndroidJUnit4::class)

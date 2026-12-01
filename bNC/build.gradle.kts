@@ -117,11 +117,7 @@ fun allExist(outFiles: Sequence<File>): Boolean {
 }
 
 fun newest(outFiles: Sequence<File>): Long? {
-    return outFiles
-        //.onEach { print("### $it ") }
-        .map { it.lastModified() }
-        //.onEach { println(it) }
-        .maxOrNull()
+    return outFiles.maxOfOrNull { it.lastModified() }
 }
 
 fun needed(): Boolean {

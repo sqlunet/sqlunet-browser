@@ -109,11 +109,8 @@ object Storage {
      * @return true if it qualifies
      */
     private fun build(dir: File?): Boolean {
-        return if (dir == null) {
-            false
-        } else dir.mkdirs() || dir.isDirectory
-
         // make sure that path can be created and it is a directory
+        return dir != null && (dir.mkdirs() || dir.isDirectory)
     }
 
     // C A C H E (cache is used to download SQL zip file)

@@ -21,7 +21,6 @@ import org.sqlunet.browser.WaitUntilText
 import com.bbou.download.common.R as DownloadR
 import org.sqlunet.browser.common.R as CommonR
 import org.sqlunet.browser.wn.lib.R as LibR
-import org.sqlunet.core.R as CoreR
 
 internal object Do {
 

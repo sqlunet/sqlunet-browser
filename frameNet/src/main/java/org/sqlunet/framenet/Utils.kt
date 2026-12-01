@@ -40,7 +40,7 @@ object Utils {
         val labels = labelsString.split(",".toRegex()).dropLastWhile { it.isEmpty() }.toTypedArray()
         for (label in labels) {
             val fields = label.split(":".toRegex()).dropLastWhile { it.isEmpty() }.toTypedArray()
-            val from = if (fields.isEmpty()) null else fields[0]
+            val from = fields.firstOrNull()
             val to = if (fields.size < 2) null else fields[1]
             val value = if (fields.size < 3) null else fields[2]
             val iType = if (fields.size < 4) null else fields[3]

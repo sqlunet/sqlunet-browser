@@ -63,7 +63,7 @@ internal class FnFrameElement private constructor(
                     if (result == null) {
                         result = ArrayList()
                     }
-                    result!!.add(FnFrameElement(feId, feTypeId, feType, feDefinition, feAbbrev, feCoreType, semTypes, isCore, coreSet))
+                    result.add(FnFrameElement(feId, feTypeId, feType, feDefinition, feAbbrev, feCoreType, semTypes, isCore, coreSet))
                 }
             }
             return result

@@ -168,9 +168,7 @@ class TreeNode(
      */
     fun delete(): Boolean {
         val parent = parent
-        return if (parent != null) {
-            parent.deleteChild(this) != -1
-        } else false
+        return parent != null && parent.deleteChild(this) != -1
     }
 
     /**
@@ -275,9 +273,7 @@ class TreeNode(
      */
     @Suppress("unused")
     val isFirstChild: Boolean
-        get() = if (isNotRoot) {
-            parent!!.children[0].id == id
-        } else false
+        get() = isNotRoot && parent!!.children[0].id == id
 
     /**
      * Whether node is last child

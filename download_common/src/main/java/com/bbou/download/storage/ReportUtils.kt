@@ -97,7 +97,6 @@ object ReportUtils {
      * Apply spans
      *
      * @receiver spannable string builder
-     * @param sb    spannable string builder
      * @param from  from position
      * @param to    to position
      * @param spans spans to apply
@@ -113,7 +112,6 @@ object ReportUtils {
     /**
      * Apply span
      *
-     * @param sb   spannable string builder
      * @param from from position
      * @param to   to position
      * @param span span to apply

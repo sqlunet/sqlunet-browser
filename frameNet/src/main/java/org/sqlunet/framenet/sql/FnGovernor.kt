@@ -40,7 +40,7 @@ internal class FnGovernor private constructor(
                     if (result == null) {
                         result = ArrayList()
                     }
-                    result!!.add(FnGovernor(governorId, wordId, governor))
+                    result.add(FnGovernor(governorId, wordId, governor))
                 }
             }
             return result

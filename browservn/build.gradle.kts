@@ -7,7 +7,7 @@ import java.util.Properties
 import java.text.SimpleDateFormat
 import java.util.Date
 
-val buildTime = SimpleDateFormat("yyyy-MM-dd_HH:mm").format(Date())
+val buildTime: String? = SimpleDateFormat("yyyy-MM-dd_HH:mm").format(Date())
 
 fun getGitHash(workingDir: File = File(".")): String? {
     return try {

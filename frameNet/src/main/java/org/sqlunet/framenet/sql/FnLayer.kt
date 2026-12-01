@@ -46,7 +46,7 @@ internal class FnLayer private constructor(
                     if (result == null) {
                         result = ArrayList()
                     }
-                    result!!.add(FnLayer(layerId, layerType, annoSetId, rank, labels))
+                    result.add(FnLayer(layerId, layerType, annoSetId, rank, labels))
                 }
             }
             return result
@@ -71,7 +71,7 @@ internal class FnLayer private constructor(
                     if (result == null) {
                         result = ArrayList()
                     }
-                    result!!.add(FnLayer(layerId, layerType, annoSetId, rank, labels))
+                    result.add(FnLayer(layerId, layerType, annoSetId, rank, labels))
                 }
             }
             return result

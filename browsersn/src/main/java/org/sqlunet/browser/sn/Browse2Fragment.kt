@@ -131,10 +131,7 @@ class Browse2Fragment : BaseBrowse2Fragment() {
      * @return whether to expand
      */
     private fun wordNetOnly(pointer: Parcelable?): Boolean {
-        if (pointer is XSelectorPointer) {
-            return pointer.wordNetOnly()
-        }
-        return false
+        return pointer is XSelectorPointer && pointer.wordNetOnly()
     }
 
     companion object {

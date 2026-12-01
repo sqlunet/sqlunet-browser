@@ -10,10 +10,10 @@ object Expected {
 
     fun expected(code: Int, uriLast: String, projection0: Array<String>, selection0: String?, selectionArgs0: Array<String>?): SyntagNetControl.Result? {
         val table: String
-        var projection = projection0
+        val projection = projection0
         var selection = selection0
-        var selectionArgs = selectionArgs0
-        var groupBy: String? = null
+        val selectionArgs = selectionArgs0
+        val groupBy: String? = null
 
         when (code) {
             SyntagNetControl.COLLOCATIONS -> table = Q.COLLOCATIONS.TABLE

@@ -35,13 +35,13 @@ class SetupDatabaseFragment : BaseTaskFragment() {
         if (args != null) {
             val arg = args.getInt(ARG_POSITION)
             if (arg > 0) {
-                spinner!!.setSelection(arg)
+                spinner.setSelection(arg)
             }
         }
-        runButton!!.setOnClickListener {
+        runButton.setOnClickListener {
 
             // skip first
-            val id = spinner!!.selectedItemId
+            val id = spinner.selectedItemId
             if (id == 0L) {
                 return@setOnClickListener
             }
@@ -67,10 +67,10 @@ class SetupDatabaseFragment : BaseTaskFragment() {
                 intent2.putExtra(OperationActivity.ARG_TYPES, arrayOf("application/zip"))
                 activity.startActivity(intent2)
             } else {
-                status!!.setText(R.string.status_task_running)
+                status.setText(R.string.status_task_running)
                 val sqlStatements = sql.toString().split(";".toRegex()).dropLastWhile { it.isEmpty() }.toTypedArray()
                 // Log.d(TAG, Arrays.toString(sqlStatements))
-                val observer: TaskObserver<Pair<Number, Number>> = TaskToastObserver.WithStatus(activity, status!!)
+                val observer: TaskObserver<Pair<Number, Number>> = TaskToastObserver.WithStatus(activity, status)
                 val task = ExecAsyncTask(activity, { update() }, observer, 1).fromSql(databasePath)
                 task.execute(sqlStatements)
             }

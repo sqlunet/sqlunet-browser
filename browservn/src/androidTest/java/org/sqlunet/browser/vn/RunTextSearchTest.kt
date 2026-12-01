@@ -17,7 +17,6 @@ import org.sqlunet.browser.Seq
 import org.sqlunet.browser.vn.Do.ensureDownloaded
 import org.sqlunet.browser.vn.Do.ensureTextSearchSetup
 import org.sqlunet.browser.vn.Do.textSearchRun
-import org.sqlunet.browser.vn.test.R
 import org.sqlunet.browser.common.R as CommonR
 
 @RunWith(AndroidJUnit4::class)

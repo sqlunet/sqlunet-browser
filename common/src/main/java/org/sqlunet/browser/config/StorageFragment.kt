@@ -115,13 +115,13 @@ class StorageFragment : Fragment() {
 
                 R.id.action_refresh -> {
                     // make sure that the SwipeRefreshLayout is displaying its refreshing indicator
-                    if (!swipeRefreshLayout!!.isRefreshing) {
-                        swipeRefreshLayout!!.isRefreshing = true
+                    if (!swipeRefreshLayout.isRefreshing) {
+                        swipeRefreshLayout.isRefreshing = true
                     }
                     update()
 
                     // stop the refreshing indicator
-                    swipeRefreshLayout!!.isRefreshing = false
+                    swipeRefreshLayout.isRefreshing = false
                     true
                 }
 

@@ -28,7 +28,6 @@ android {
         isCoreLibraryDesugaringEnabled = true
     }
 
-    @Suppress("UnstableApiUsage")
     testOptions {
         targetSdk = libs.versions.targetSdk.get().toInt()
     }

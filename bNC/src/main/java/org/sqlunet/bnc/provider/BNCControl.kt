@@ -60,9 +60,9 @@ object BNCControl {
         override fun hashCode(): Int {
             var result = table.hashCode()
             result = 31 * result + (projection?.contentHashCode() ?: 0)
-            result = 31 * result + (selection?.hashCode() ?: 0)
+            result = 31 * result + selection.hashCode()
             result = 31 * result + (selectionArgs?.contentHashCode() ?: 0)
-            result = 31 * result + (groupBy?.hashCode() ?: 0)
+            result = 31 * result + groupBy.hashCode()
             return result
         }
     }

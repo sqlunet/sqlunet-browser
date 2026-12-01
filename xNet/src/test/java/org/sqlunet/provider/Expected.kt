@@ -10,13 +10,13 @@ import org.sqlunet.xnet.provider.Q
  */
 object Expected {
 
-    fun expected(code: Int, @Suppress("UNUSED_PARAMETER") uriLast: String, projection0: Array<String>, selection0: String?, selectionArgs0: Array<String>?): XNetControl.Result? {
+    fun expected(code: Int, uriLast: String, projection0: Array<String>, selection0: String?, selectionArgs0: Array<String>?): XNetControl.Result? {
         val table: String
-        var projection = projection0
-        var selection = selection0
-        var selectionArgs = selectionArgs0
+        val projection = projection0
+        val selection = selection0
+        val selectionArgs = selectionArgs0
         var groupBy: String? = null
-        var orderBy: String? = null
+        val orderBy: String? = null
 
         when (code) {
             XNetControl.PREDICATEMATRIX -> table = Q.PREDICATEMATRIX.TABLE

@@ -65,7 +65,7 @@ data class BncData(
                     if (result == null) {
                         result = ArrayList()
                     }
-                    result!!.add(data)
+                    result.add(data)
                 }
             }
             return result
@@ -81,7 +81,7 @@ data class BncData(
                     if (result == null) {
                         result = ArrayList()
                     }
-                    result!!.add(data)
+                    result.add(data)
                 }
             }
             return result

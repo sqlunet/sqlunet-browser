@@ -58,7 +58,7 @@ internal class VnClassWithSense private constructor(
                     if (result == null) {
                         result = ArrayList()
                     }
-                    result!!.add(VnClassWithSense(className, classId, wordId, if (synsetSpecificFlag) synsetId else null, definition, sensenum, sensekey, quality, groupings))
+                    result.add(VnClassWithSense(className, classId, wordId, if (synsetSpecificFlag) synsetId else null, definition, sensenum, sensekey, quality, groupings))
                 }
             }
             return result

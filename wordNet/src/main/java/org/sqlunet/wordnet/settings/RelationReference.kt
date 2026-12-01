@@ -11,7 +11,7 @@ const val roleDummyId = -100
 /**
  * Relation reference
  *
- * @param pref preference key
+ * @param key preference key
  */
 enum class RelationReference(
     @JvmField val key: String,
