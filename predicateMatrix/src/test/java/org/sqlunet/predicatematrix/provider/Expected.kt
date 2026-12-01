@@ -8,14 +8,9 @@ package org.sqlunet.predicatematrix.provider
  */
 object Expected {
 
-    fun expected(code: Int, uriLast: String, projection0: Array<String>, selection0: String?, selectionArgs0: Array<String>?): PredicateMatrixControl.Result? {
-        val table: String
-        val projection = projection0
-        val selection = selection0
-        val selectionArgs = selectionArgs0
+    fun expected(code: Int, uriLast: String, projection: Array<String>, selection: String?, selectionArgs: Array<String>?): PredicateMatrixControl.Result? {
         val groupBy: String? = null
-
-        table = when (code) {
+        val table: String = when (code) {
             PredicateMatrixControl.PM -> Q.PM.TABLE
             PredicateMatrixControl.PM_X -> Q.PM_X.TABLE
             else -> return null

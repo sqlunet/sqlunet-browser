@@ -8,13 +8,10 @@ package org.sqlunet.bnc.provider
  */
 object Expected {
 
-    fun expected(code: Int, uriLast: String, projection0: Array<String>, selection0: String?, selectionArgs0: Array<String>?): BNCControl.Result? {
+    fun expected(code: Int, uriLast: String, projection: Array<String>, selection0: String?, selectionArgs: Array<String>?): BNCControl.Result? {
         val table: String
-        val projection = projection0
         var selection = selection0
-        val selectionArgs = selectionArgs0
         val groupBy: String? = null
-
         when (code) {
             BNCControl.BNC -> {
                 table = Q.BNCS.TABLE
