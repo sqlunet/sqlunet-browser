@@ -1876,10 +1876,10 @@ abstract class BaseModule internal constructor(fragment: TreeFragment) : Module(
             "undergoer" to R.drawable.ic_undergoer,
             "uses" to R.drawable.ic_uses,
             "instrument" to R.drawable.ic_instrument,
-            "by means of" to R.drawable.ic_bymeansof,
+            "by means of" to R.drawable.ic_by_means_of,
             "material" to R.drawable.ic_material,
             "vehicle" to R.drawable.ic_vehicle,
-            "body part" to R.drawable.ic_bodypart,
+            "body part" to R.drawable.ic_body_part,
         )
 
         fun extractMembers(members: String): Sequence<String> {

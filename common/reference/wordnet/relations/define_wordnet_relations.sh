@@ -12,7 +12,7 @@ export adj="similar attribute"
 export deriv="derivation derivation_adj participle pertainym"
 export both="also"
 export domain="domain hasdomain domain_topic hasdomain_topic domain_region hasdomain_region domain_usage hasdomain_usage"
-export role="role_agent role_bodypart role_bymeansof role_destination role_event role_instrument role_location role_material role_property role_result role_state role_undergoer role_uses role_vehicle"
+export role="role_agent role_body_part role_by_means_of role_destination role_event role_instrument role_location role_material role_property role_result role_state role_undergoer role_uses role_vehicle"
 export collocation="collocation"
 
 # obsoleted="synonym other domain_term hasdomain_term"

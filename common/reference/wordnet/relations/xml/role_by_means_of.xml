@@ -4,36 +4,36 @@
   ~ Copyright (c) 2026. Bernard Bou
   -->
 
-<relation name="Body Part" id="role_bodypart" type="lexical" v="true" n="true">
+<relation name="By Means Of" id="role_by_means_of" type="lexical" v="true" n="true">
 
-  <img src="role_bodypart.png"/>
+  <img src="role_by_means_of.png"/>
 
   <description>
     <span>Derivational relation connecting verb and noun senses, with semantic type
-      <strong>Body Part</strong>
+      <strong>By Means Of</strong>
     </span>
   </description>
 
   <guides>
     <guide>
       <from/>
-      <to>body part</to>
+      <to>by means of</to>
       <gloss/>
     </guide>
   </guides>
 
   <examples>
     <example>
-      <from>abduct</from>
-      <to>abductor</to>
+      <from>dilate</from>
+      <to>dilator</to>
     </example>
     <example>
-      <from>feel</from>
-      <to>feeler</to>
+      <from>acidify</from>
+      <to>acid</to>
     </example>
     <example>
-      <from>finger</from>
-      <to>finger</to>
+      <from>argue</from>
+      <to>argument</to>
     </example>
   </examples>
 
