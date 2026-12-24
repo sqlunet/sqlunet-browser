@@ -21,9 +21,9 @@ member_meronym
 substance_holonym
 substance_meronym
 causes
-caused
+is_caused_by
 entails
-entailed
+is_entailed_by
 attribute
 similar
 verb_group"
@@ -33,7 +33,7 @@ antonym
 participle
 pertainym
 derivation
-adjderived"
+derivation_adj"
 
 [collocation]="
 collocation"
@@ -44,15 +44,15 @@ other"
 
 [dom]="
 domain
-domain_member
+has_domain
 domain_topic
-domain_member_topic
+has_domain_topic
 domain_region
-domain_member_region
+has_domain_region
 domain_term
-domain_member_term
+has_domain_term
 exemplifies
-exemplified"
+is_exemplified_by"
 
 [role]="
 state
@@ -65,10 +65,10 @@ agent
 undergoer
 uses
 instrument
-bymeansof
+by_means_of
 material
 vehicle
-bodypart
+body_part
 all_roles"
 
 [pos]="
