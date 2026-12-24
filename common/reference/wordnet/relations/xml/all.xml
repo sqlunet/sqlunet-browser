@@ -1007,9 +1007,9 @@
   ~ Copyright (c) 2019-2026. Bernard Bou
   -->
 
-<relation name="Verb Group" id="verbgroup" type="semantic" inverse="verbgroup" symmetric="true" v="true">
+<relation name="Verb Group" id="verb_group" type="semantic" inverse="verb_group" symmetric="true" v="true">
 
-  <img src="verbgroup.png"/>
+  <img src="verb_group.png"/>
 
   <description>
     <span>Verb group. Some similar senses of verbs have been grouped. Transitivity is used to combine groups of overlapping senses into the largest sense groups possible.

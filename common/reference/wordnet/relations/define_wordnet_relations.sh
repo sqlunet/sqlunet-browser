@@ -7,7 +7,7 @@
 # WORDNET RELATIONS
 
 export core="hypernym hyponym hypernym_instance hyponym_instance troponym holonym meronym holonym_member meronym_member holonym_part meronym_part holonym_substance meronym_substance antonym"
-export verb="causes caused entails entailed verbgroup"
+export verb="causes caused entails entailed verb_group"
 export adj="similar attribute"
 export deriv="derivation derivation_adj participle pertainym"
 export both="also"
