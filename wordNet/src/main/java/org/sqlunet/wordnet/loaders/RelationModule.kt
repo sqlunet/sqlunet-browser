@@ -71,15 +71,15 @@ class RelationModule(fragment: TreeFragment) : BaseModule(fragment) {
 
             // up relations
             if (expand) {
-                makeHotQueryTreeNode(upLabel, R.drawable.up, false, SubRelationsQuery(synsetId!!, HYPERNYM, maxRecursion, true)).addTo(node)
+                makeHotQueryTreeNode(upLabel, R.drawable.up, false, SubRelationsQuery(synsetId!!, HYPERNYM, "hypernym", maxRecursion, true)).addTo(node)
             } else {
-                makeQueryTreeNode(upLabel, R.drawable.up, false, SubRelationsQuery(synsetId!!, HYPERNYM, maxRecursion, false)).addTo(node)
+                makeQueryTreeNode(upLabel, R.drawable.up, false, SubRelationsQuery(synsetId!!, HYPERNYM, "hypernym", maxRecursion, false)).addTo(node)
             }
             // down relations
             if (expand) {
-                makeHotQueryTreeNode(downLabel, R.drawable.down, false, SubRelationsQuery(synsetId!!, HYPONYM, maxRecursion, false)).addTo(node)
+                makeHotQueryTreeNode(downLabel, R.drawable.down, false, SubRelationsQuery(synsetId!!, HYPONYM, "hypernym", maxRecursion, false)).addTo(node)
             } else {
-                makeQueryTreeNode(downLabel, R.drawable.down, false, SubRelationsQuery(synsetId!!, HYPONYM, maxRecursion, false)).addTo(node)
+                makeQueryTreeNode(downLabel, R.drawable.down, false, SubRelationsQuery(synsetId!!, HYPONYM, "hypernym", maxRecursion, false)).addTo(node)
             }
         } else {
             setNoResult(node)
