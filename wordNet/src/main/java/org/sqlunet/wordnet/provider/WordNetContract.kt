@@ -501,6 +501,7 @@ object WordNetContract {
         const val SYNSET1ID = SemRelations.SYNSET1ID
         const val MEMBERS2 = WordNetContract.MEMBERS2
         const val SYNSETID = Synsets.SYNSETID
+        const val RELATION = Relations.RELATION
         const val RECURSES = Relations.RECURSES
     }
 
@@ -517,6 +518,7 @@ object WordNetContract {
         const val MEMBERS2 = WordNetContract.MEMBERS2
         const val SYNSETID = Senses.SYNSETID
         const val SYNSET1ID = LexRelations.SYNSET1ID
+        const val RELATION = Relations.RELATION
     }
 
     object Words_Lexes_Morphs { // : Words, Lexes, Morphs
