@@ -4,7 +4,7 @@
   ~ Copyright (c) 2026. Bernard Bou
   -->
 
-<relation name="Entails" id="entails" type="semantic" inverse="entailed" v="true">
+<relation name="Entails" id="entails" type="semantic" inverse="is entailed by" v="true">
 
   <img src="entails.png"/>
 

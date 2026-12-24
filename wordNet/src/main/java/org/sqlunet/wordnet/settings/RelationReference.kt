@@ -30,8 +30,8 @@ enum class RelationReference(
 
     ENTAILS("entails"), // 10
     CAUSES("causes"), // 11
-    ENTAILED("is entailed by"), // 12
-    CAUSED("is caused by"), // 13
+    IS_ENTAILED_BY("is entailed by"), // 12
+    IS_CAUSED_BY("is caused by"), // 13
 
     ANTONYM("antonym"), // 14
     SIMILAR("similar"), // 15
@@ -122,7 +122,7 @@ enum class RelationReference(
                 HYPERNYM.mask() or HYPONYM.mask() or
                 HOLONYM_MEMBER.mask() or HOLONYM_SUBSTANCE.mask() or HOLONYM_PART.mask() or
                 MERONYM_MEMBER.mask() or MERONYM_SUBSTANCE.mask() or MERONYM_PART.mask() or
-                CAUSES.mask() or CAUSED.mask() or ENTAILS.mask() or ENTAILED.mask() or
+                CAUSES.mask() or IS_CAUSED_BY.mask() or ENTAILS.mask() or IS_ENTAILED_BY.mask() or
                 SIMILAR.mask() or
                 ANTONYM.mask()
          */

@@ -94,9 +94,9 @@
 			<xs:enumeration value='pertainym' />
 			<xs:enumeration value='derivation' />
 			<xs:enumeration value='domain topic' />
-			<xs:enumeration value='domain member topic' />
+			<xs:enumeration value='has domain topic' />
 			<xs:enumeration value='domain region' />
-			<xs:enumeration value='domain member region' />
+			<xs:enumeration value='has domain region' />
 			<xs:enumeration value='exemplifies' />
 			<xs:enumeration value='is exemplified by' />
 			<xs:enumeration value='domain' />
@@ -266,11 +266,11 @@
 
 	<xs:element name='domain_topic' type="bothrelationType" />
 
-	<xs:element name='domain_member_topic' type="bothrelationType" />
+	<xs:element name='has_domain_topic' type="bothrelationType" />
 
 	<xs:element name='domain_region' type="bothrelationType" />
 
-	<xs:element name='domain_member_region' type="bothrelationType" />
+	<xs:element name='has_domain_region' type="bothrelationType" />
 
 	<xs:element name='exemplifies' type="bothrelationType" />
 
@@ -304,9 +304,9 @@
 				<xs:element minOccurs='0' ref='pertainym' />
 				<xs:element minOccurs='0' ref='derivation' />
 				<xs:element minOccurs='0' ref='domain_topic' />
-				<xs:element minOccurs='0' ref='domain_member_topic' />
+				<xs:element minOccurs='0' ref='has_domain_topic' />
 				<xs:element minOccurs='0' ref='domain_region' />
-				<xs:element minOccurs='0' ref='domain_member_region' />
+				<xs:element minOccurs='0' ref='has_domain_region' />
 				<xs:element minOccurs='0' ref='exemplifies' />
 				<xs:element minOccurs='0' ref='is_exemplified_by' />
 				<xs:element minOccurs='0' ref='collocation' />

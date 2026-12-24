@@ -4,9 +4,9 @@
   ~ Copyright (c) 2026. Bernard Bou
   -->
 
-<relation name="Is entailed by" id="entailed" type="semantic" inverse="entails" v="true">
+<relation name="Is entailed by" id="is_entailed_by" type="semantic" inverse="entails" v="true">
 
-  <img src="entailed.png"/>
+  <img src="is_entailed_by.png"/>
 
   <description>
     <span>Is entailed by</span>
@@ -110,6 +110,6 @@
     </example>
   </examples>
 
-  <see tag="caused"/>
+  <see tag="is caused by"/>
 
 </relation>

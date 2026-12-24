@@ -627,7 +627,7 @@
   ~ Copyright (c) 2019-2026. Bernard Bou
   -->
 
-<relation name="Causes" id="causes" type="semantic" inverse="caused" v="true">
+<relation name="Causes" id="causes" type="semantic" inverse="is caused by" v="true">
 
   <img src="causes.png"/>
 
@@ -704,9 +704,9 @@
   ~ Copyright (c) 2019-2026. Bernard Bou
   -->
 
-<relation name="Caused" id="caused" type="semantic" inverse="causes" v="true">
+<relation name="Is caused by" id="is_caused_by" type="semantic" inverse="causes" v="true">
 
-  <img src="caused.png"/>
+  <img src="is_caused_by.png"/>
 
   <description>
     <span>Is caused by</span>
@@ -772,7 +772,7 @@
     </example>
   </examples>
 
-  <see tag="entailed"/>
+  <see tag="is entailed by"/>
 
 </relation>
 
@@ -781,7 +781,7 @@
   ~ Copyright (c) 2019-2026. Bernard Bou
   -->
 
-<relation name="Entails" id="entails" type="semantic" inverse="entailed" v="true">
+<relation name="Entails" id="entails" type="semantic" inverse="is entailed by" v="true">
 
   <img src="entails.png"/>
 
@@ -893,9 +893,9 @@
   ~ Copyright (c) 2019-2026. Bernard Bou
   -->
 
-<relation name="Is entailed by" id="entailed" type="semantic" inverse="entails" v="true">
+<relation name="Is entailed by" id="is_entailed_by" type="semantic" inverse="entails" v="true">
 
-  <img src="entailed.png"/>
+  <img src="is entailed by.png"/>
 
   <description>
     <span>Is entailed by</span>
@@ -999,7 +999,7 @@
     </example>
   </examples>
 
-  <see tag="caused"/>
+  <see tag="is_caused_by"/>
 
 </relation>
 
@@ -1610,7 +1610,7 @@
   ~ Copyright (c) 2019-2026. Bernard Bou
   -->
 
-<relation name="Domain" id="domain" type="both" inverse="hasdomain" n="true" v="true" a="true" r="true" s="true">
+<relation name="Domain" id="domain" type="both" inverse="has_domain" n="true" v="true" a="true" r="true" s="true">
 
   <img src="domain.png"/>
 
@@ -1653,7 +1653,7 @@
   <guides>
     <guide>
       <from>domain</from>
-      <to>domain member</to>
+      <to>has domain</to>
       <gloss/>
     </guide>
   </guides>
@@ -1732,12 +1732,12 @@
   ~ Copyright (c) 2019-2026. Bernard Bou
   -->
 
-<relation name="Has domain" id="hasdomain" type="both" inverse="domain" n="true" v="true" a="true" r="true" s="true">
+<relation name="Has domain" id="has_domain" type="both" inverse="domain" n="true" v="true" a="true" r="true" s="true">
 
-  <img src="hasdomain.png"/>
+  <img src="has_domain.png"/>
 
   <description>
-    <span>Has domain. Domain member. In domain. Is member of this domain.</span>
+    <span>Has domain. Has domain. In domain. Is member of this domain.</span>
     <!-- @formatter:off -->
       <ul>
         <li>A concept which is a term of a given Topic, Region or Usage concept.</li>
@@ -1777,7 +1777,7 @@
 
   <guides>
     <guide>
-      <from>domain member</from>>
+      <from>has domain</from>>
       <to>domain</to>
       <gloss/>
     </guide>

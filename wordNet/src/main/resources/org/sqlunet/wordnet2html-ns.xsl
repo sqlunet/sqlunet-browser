@@ -246,7 +246,7 @@
 	</xsl:template>
 
 	<!-- both -->
-	<xsl:template match="wn:also|wn:verb_group|wn:domain_topic|wn:domain_member_topic|wn:domain_region|wn:domain_member_region|wn:exemplifies|wn:is_exemplified_by">
+	<xsl:template match="wn:also|wn:verb_group|wn:domain_topic|wn:has_domain_topic|wn:domain_region|wn:has_domain_region|wn:exemplifies|wn:is_exemplified_by">
 		<xsl:call-template name="_relation">
 			<xsl:with-param name="type" select="name()" />
 			<xsl:with-param name="relationclass" select="'[both]'" />

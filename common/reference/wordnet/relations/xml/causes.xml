@@ -4,7 +4,7 @@
   ~ Copyright (c) 2026. Bernard Bou
   -->
 
-<relation name="Causes" id="causes" type="semantic" inverse="caused" v="true">
+<relation name="Causes" id="causes" type="semantic" inverse="is caused by" v="true">
 
   <img src="causes.png"/>
 

@@ -4,9 +4,9 @@
   ~ Copyright (c) 2026. Bernard Bou
   -->
 
-<relation name="Caused" id="caused" type="semantic" inverse="causes" v="true">
+<relation name="Is caused by" id="is_caused_by" type="semantic" inverse="causes" v="true">
 
-  <img src="caused.png"/>
+  <img src="is_caused_by.png"/>
 
   <description>
     <span>Is caused by</span>
@@ -72,7 +72,7 @@
     </example>
   </examples>
 
-  <see tag="entailed"/>
+  <see tag="is entailed by"/>
 
 </relation>
 

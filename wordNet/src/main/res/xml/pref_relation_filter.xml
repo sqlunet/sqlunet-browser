@@ -96,17 +96,17 @@
 			app:persist="true" />
 		<org.sqlunet.preference.BitAggregatePreference
 			android:key="pref_is_entailed_by"
-			android:title="@string/pref_title_entailed"
+			android:title="@string/pref_title_is_entailed_by"
 			app:aggregateKey="pref_relation_filter"
 			app:index="12"
-			app:icon="@drawable/entailed"
+			app:icon="@drawable/is_entailed_by"
 			app:persist="true" />
 		<org.sqlunet.preference.BitAggregatePreference
 			android:key="pref_is_caused_by"
-			android:title="@string/pref_title_caused"
+			android:title="@string/pref_title_is_caused_by"
 			app:aggregateKey="pref_relation_filter"
 			app:index="13"
-			app:icon="@drawable/caused"
+			app:icon="@drawable/is_caused_by"
 			app:persist="true" />
 
 
@@ -176,21 +176,21 @@
 
 		<org.sqlunet.preference.BitAggregatePreference
 			android:key="pref_is_exemplified_by"
-			android:title="@string/pref_title_usage"
+			android:title="@string/pref_title_is_exemplified_by"
 			app:aggregateKey="pref_relation_filter"
-			app:icon="@drawable/exemplified"
+			app:icon="@drawable/is_exemplified_by"
 			app:index="22"
 			app:persist="true" />
 		<org.sqlunet.preference.BitAggregatePreference
 			android:key="pref_domain_topic"
-			android:title="@string/pref_title_topic"
+			android:title="@string/pref_title_domain_topic"
 			app:aggregateKey="pref_relation_filter"
 			app:icon="@drawable/domain_topic"
 			app:index="23"
 			app:persist="true" />
 		<org.sqlunet.preference.BitAggregatePreference
 			android:key="pref_domain_region"
-			android:title="@string/pref_title_region"
+			android:title="@string/pref_title_domain_region"
 			app:aggregateKey="pref_relation_filter"
 			app:icon="@drawable/domain_region"
 			app:index="24"
@@ -198,23 +198,23 @@
 
 		<org.sqlunet.preference.BitAggregatePreference
 			android:key="pref_exemplifies"
-			android:title="@string/pref_title_has_usage"
+			android:title="@string/pref_title_exemplifies"
 			app:aggregateKey="pref_relation_filter"
 			app:icon="@drawable/exemplifies"
 			app:index="25"
 			app:persist="true" />
 		<org.sqlunet.preference.BitAggregatePreference
 			android:key="pref_has_domain_topic"
-			android:title="@string/pref_title_has_topic"
+			android:title="@string/pref_title_has_domain_topic"
 			app:aggregateKey="pref_relation_filter"
-			app:icon="@drawable/domain_member_topic"
+			app:icon="@drawable/has_domain_topic"
 			app:index="26"
 			app:persist="true" />
 		<org.sqlunet.preference.BitAggregatePreference
 			android:key="pref_has_domain_region"
-			android:title="@string/pref_title_has_region"
+			android:title="@string/pref_title_has_domain_region"
 			app:aggregateKey="pref_relation_filter"
-			app:icon="@drawable/domain_member_region"
+			app:icon="@drawable/has_domain_region"
 			app:index="27"
 			app:persist="true" />
 		<org.sqlunet.preference.BitAggregatePreference

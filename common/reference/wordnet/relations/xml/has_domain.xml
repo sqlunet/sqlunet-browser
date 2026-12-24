@@ -4,12 +4,12 @@
   ~ Copyright (c) 2026. Bernard Bou
   -->
 
-<relation name="Has domain" id="hasdomain" type="both" inverse="domain" n="true" v="true" a="true" r="true" s="true">
+<relation name="Has domain" id="has_domain" type="both" inverse="domain" n="true" v="true" a="true" r="true" s="true">
 
-  <img src="hasdomain.png"/>
+  <img src="has_domain.png"/>
 
   <description>
-    <span>Has domain. Domain member. In domain. Is member of this domain.</span>
+    <span>Has domain. Has domain. In domain. Is member of this domain.</span>
     <!-- @formatter:off -->
       <ul>
         <li>A concept which is a term of a given Topic, Region or Usage concept.</li>
@@ -49,7 +49,7 @@
 
   <guides>
     <guide>
-      <from>domain member</from>>
+      <from>has domain</from>>
       <to>domain</to>
       <gloss/>
     </guide>
