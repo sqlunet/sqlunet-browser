@@ -89,7 +89,7 @@ object Settings {
     /**
      * Retrieve filter
      */
-    private fun getRelationFilter(context: Context): Set<Int>? {
+    private fun getRelationFilter(context: Context): Set<String>? {
         val sharedPref = PreferenceManager.getDefaultSharedPreferences(context)
         val filter = sharedPref.getLong(PREF_RELATION_FILTER, -1)
         if (filter == -1L) {
@@ -97,10 +97,10 @@ object Settings {
         }
         val s = RelationReference.entries
             .filter { !it.test(filter) }
-            .map { it.id }
+            .map { it.relation }
             .toMutableSet()
-        if (s.contains(roleDummyId)) {
-            s.remove(roleDummyId)
+        if (s.contains(rolePlaceHolderRelation)) {
+            s.remove(rolePlaceHolderRelation)
             s.addAll(roleRelationIds)
         }
         return s

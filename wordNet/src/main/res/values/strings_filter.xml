@@ -28,19 +28,21 @@
 	<string name="pref_title_also">Also see</string>
 	<string name="pref_title_attribute">Attribute</string>
 	<string name="pref_title_pertainym">Pertainym</string>
+	<string name="pref_title_is_pertainym_of">Is pertainym of</string>
 	<string name="pref_title_derivation">Derivation</string>
 	<string name="pref_title_derivation_adj">Derived from adjective</string>
-	<string name="pref_title_verbgroup">Verb group</string>
+	<string name="pref_title_verb_group">Verb group</string>
 	<string name="pref_title_participle">Participle</string>
 	<string name="pref_title_domain">Domain</string>
-	<string name="pref_title_topic">Topic</string>
 	<string name="pref_title_usage">Is exemplified by</string>
-	<string name="pref_title_region">Region</string>
+	<string name="pref_title_topic">Domain topic</string>
+	<string name="pref_title_region">Domain region</string>
 	<string name="pref_title_has_domain">Has domain</string>
-	<string name="pref_title_has_topic">Has topic</string>
-	<string name="pref_title_has_usage">Exemplifies / Has usage</string>
-	<string name="pref_title_has_region">Has region</string>
+	<string name="pref_title_has_usage">Exemplifies / Has domain usage</string>
+	<string name="pref_title_has_topic">Has domain topic</string>
+	<string name="pref_title_has_region">Has domain region</string>
 	<string name="pref_title_collocation">Collocation</string>
+	<string name="pref_title_other">Other</string>
 	<string name="pref_title_roles">Roles</string>
 
 	<!-- Ops -->

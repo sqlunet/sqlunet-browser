@@ -63,6 +63,8 @@ class RelationFilterPreferenceFragment : PreferenceFragmentCompat() {
         return Array(RelationReference.entries.size) {
             val key = RelationReference.entries[it].pref
             val pref: Preference? = findPreference(key)
+            if (pref == null)
+                println("key $key")
             pref!!
         }
     }

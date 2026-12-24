@@ -23,14 +23,14 @@
 			app:icon="@drawable/hyponym"
 			app:persist="true" />
 		<org.sqlunet.preference.BitAggregatePreference
-			android:key="pref_hypernym_instance"
+			android:key="pref_instance_hypernym"
 			android:title="@string/pref_title_hypernym_instance"
 			app:aggregateKey="pref_relation_filter"
 			app:index="2"
 			app:icon="@drawable/instance_hypernym"
 			app:persist="true" />
 		<org.sqlunet.preference.BitAggregatePreference
-			android:key="pref_hyponym_instance"
+			android:key="pref_instance_hyponym"
 			android:title="@string/pref_title_hyponym_instance"
 			app:aggregateKey="pref_relation_filter"
 			app:index="3"
@@ -38,42 +38,42 @@
 			app:persist="true" />
 
 		<org.sqlunet.preference.BitAggregatePreference
-			android:key="pref_holonym_member"
+			android:key="pref_member_holonym"
 			android:title="@string/pref_title_holonym_member"
 			app:aggregateKey="pref_relation_filter"
 			app:index="4"
 			app:icon="@drawable/member_holonym"
 			app:persist="true" />
 		<org.sqlunet.preference.BitAggregatePreference
-			android:key="pref_holonym_substance"
+			android:key="pref_substance_holonym"
 			android:title="@string/pref_title_holonym_substance"
 			app:aggregateKey="pref_relation_filter"
 			app:index="5"
 			app:icon="@drawable/substance_holonym"
 			app:persist="true" />
 		<org.sqlunet.preference.BitAggregatePreference
-			android:key="pref_holonym_part"
+			android:key="pref_part_holonym"
 			android:title="@string/pref_title_holonym_part"
 			app:aggregateKey="pref_relation_filter"
 			app:index="6"
 			app:icon="@drawable/part_holonym"
 			app:persist="true" />
 		<org.sqlunet.preference.BitAggregatePreference
-			android:key="pref_meronym_member"
+			android:key="pref_member_meronym"
 			android:title="@string/pref_title_meronym_member"
 			app:aggregateKey="pref_relation_filter"
 			app:index="7"
 			app:icon="@drawable/member_meronym"
 			app:persist="true" />
 		<org.sqlunet.preference.BitAggregatePreference
-			android:key="pref_meronym_substance"
+			android:key="pref_substance_meronym"
 			android:title="@string/pref_title_meronym_substance"
 			app:aggregateKey="pref_relation_filter"
 			app:index="8"
 			app:icon="@drawable/substance_meronym"
 			app:persist="true" />
 		<org.sqlunet.preference.BitAggregatePreference
-			android:key="pref_meronym_part"
+			android:key="pref_part_meronym"
 			android:title="@string/pref_title_meronym_part"
 			app:aggregateKey="pref_relation_filter"
 			app:index="9"
@@ -95,14 +95,14 @@
 			app:icon="@drawable/causes"
 			app:persist="true" />
 		<org.sqlunet.preference.BitAggregatePreference
-			android:key="pref_entailed"
+			android:key="pref_is_entailed_by"
 			android:title="@string/pref_title_entailed"
 			app:aggregateKey="pref_relation_filter"
 			app:index="12"
 			app:icon="@drawable/entailed"
 			app:persist="true" />
 		<org.sqlunet.preference.BitAggregatePreference
-			android:key="pref_caused"
+			android:key="pref_is_caused_by"
 			android:title="@string/pref_title_caused"
 			app:aggregateKey="pref_relation_filter"
 			app:index="13"
@@ -146,6 +146,13 @@
 			app:icon="@drawable/pertainym"
 			app:persist="true" />
 		<org.sqlunet.preference.BitAggregatePreference
+			android:key="pref_is_pertainym_of"
+			android:title="@string/pref_title_pertainym"
+			app:aggregateKey="pref_relation_filter"
+			app:index="19"
+			app:icon="@drawable/pertainym"
+			app:persist="true" />
+		<org.sqlunet.preference.BitAggregatePreference
 			android:key="pref_derivation"
 			android:title="@string/pref_title_derivation"
 			app:aggregateKey="pref_relation_filter"
@@ -153,8 +160,8 @@
 			app:index="19"
 			app:persist="true" />
 		<org.sqlunet.preference.BitAggregatePreference
-			android:key="pref_verbgroup"
-			android:title="@string/pref_title_verbgroup"
+			android:key="pref_verb_group"
+			android:title="@string/pref_title_verb_group"
 			app:aggregateKey="pref_relation_filter"
 			app:icon="@drawable/verb_group"
 			app:index="20"
@@ -168,21 +175,21 @@
 			app:persist="true" />
 
 		<org.sqlunet.preference.BitAggregatePreference
-			android:key="pref_usage"
+			android:key="pref_is_exemplified_by"
 			android:title="@string/pref_title_usage"
 			app:aggregateKey="pref_relation_filter"
 			app:icon="@drawable/exemplified"
 			app:index="22"
 			app:persist="true" />
 		<org.sqlunet.preference.BitAggregatePreference
-			android:key="pref_topic"
+			android:key="pref_domain_topic"
 			android:title="@string/pref_title_topic"
 			app:aggregateKey="pref_relation_filter"
 			app:icon="@drawable/domain_topic"
 			app:index="23"
 			app:persist="true" />
 		<org.sqlunet.preference.BitAggregatePreference
-			android:key="pref_region"
+			android:key="pref_domain_region"
 			android:title="@string/pref_title_region"
 			app:aggregateKey="pref_relation_filter"
 			app:icon="@drawable/domain_region"
@@ -190,21 +197,21 @@
 			app:persist="true" />
 
 		<org.sqlunet.preference.BitAggregatePreference
-			android:key="pref_hasdomain_usage"
+			android:key="pref_exemplifies"
 			android:title="@string/pref_title_has_usage"
 			app:aggregateKey="pref_relation_filter"
 			app:icon="@drawable/exemplifies"
 			app:index="25"
 			app:persist="true" />
 		<org.sqlunet.preference.BitAggregatePreference
-			android:key="pref_hasdomain_topic"
+			android:key="pref_has_domain_topic"
 			android:title="@string/pref_title_has_topic"
 			app:aggregateKey="pref_relation_filter"
 			app:icon="@drawable/domain_member_topic"
 			app:index="26"
 			app:persist="true" />
 		<org.sqlunet.preference.BitAggregatePreference
-			android:key="pref_hasdomain_region"
+			android:key="pref_has_domain_region"
 			android:title="@string/pref_title_has_region"
 			app:aggregateKey="pref_relation_filter"
 			app:icon="@drawable/domain_member_region"
@@ -215,6 +222,13 @@
 			android:title="@string/pref_title_collocation"
 			app:aggregateKey="pref_relation_filter"
 			app:icon="@drawable/collocation"
+			app:index="28"
+			app:persist="true" />
+		<org.sqlunet.preference.BitAggregatePreference
+			android:key="pref_other"
+			android:title="@string/pref_title_other"
+			app:aggregateKey="pref_relation_filter"
+			app:icon="@drawable/other"
 			app:index="28"
 			app:persist="true" />
 		<org.sqlunet.preference.BitAggregatePreference

@@ -6,7 +6,7 @@ package org.sqlunet.wordnet.settings
 
 private const val PREFIX = "pref_"
 
-const val roleDummyId = -100
+const val rolePlaceHolderRelation = "_roles_"
 
 /**
  * Relation reference
@@ -15,54 +15,60 @@ const val roleDummyId = -100
  */
 enum class RelationReference(
     @JvmField val key: String,
-
-    /**
-     * NID in relation table (hardwired from database)
-     */
-    @JvmField val id: Int
 ) {
 
-    HYPERNYM("hypernym", 1), // 0
-    HYPONYM("hyponym", 2), // 1
-    HYPERNYM_INSTANCE("hypernym_instance", 3), // 2
-    HYPONYM_INSTANCE("hyponym_instance", 4), // 3
-    HOLONYM_MEMBER("holonym_member", 13), // 4
-    HOLONYM_SUBSTANCE("holonym_substance", 15), // 5
-    HOLONYM_PART("holonym_part", 11), // 6
-    MERONYM_MEMBER("meronym_member", 14), // 7
-    MERONYM_SUBSTANCE("meronym_substance", 16), // 8
-    MERONYM_PART("meronym_part", 12), // 9
+    HYPERNYM("hypernym"), // 0
+    HYPONYM("hyponym"), // 1
+    HYPERNYM_INSTANCE("instance hypernym"), // 2
+    HYPONYM_INSTANCE("instance hyponym"), // 3
+    HOLONYM_MEMBER("member holonym"), // 4
+    HOLONYM_SUBSTANCE("substance holonym"), // 5
+    HOLONYM_PART("part holonym"), // 6
+    MERONYM_MEMBER("member meronym"), // 7
+    MERONYM_SUBSTANCE("substance meronym"), // 8
+    MERONYM_PART("part meronym"), // 9
 
-    ENTAILS("entails", 21), // 10
-    CAUSES("causes", 23), // 11
-    ENTAILED("entailed", 22), // 12
-    CAUSED("caused", 24), // 13
+    ENTAILS("entails"), // 10
+    CAUSES("causes"), // 11
+    ENTAILED("is entailed by"), // 12
+    CAUSED("is caused by"), // 13
 
-    ANTONYM("antonym", 30), // 14
-    SIMILAR("similar", 40), // 15
-    ALSO("also", 50), // 16
-    ATTRIBUTE("attribute", 60), // 17
-    PERTAINYM("pertainym", 80), // 18
-    DERIVATION("derivation", 81), // 19
-    VERBGROUP("verbgroup", 70), // 20
-    PARTICIPLE("participle", 71), // 21
+    ANTONYM("antonym"), // 14
+    SIMILAR("similar"), // 15
+    ALSO("also"), // 16
+    ATTRIBUTE("attribute"), // 17
+    PERTAINYM("pertainym"), // 18
+    IS_PERTAINYM("is pertainym of"), // 19
+    DERIVATION("derivation"), // 20
+    VERB_GROUP("verb group"), // 21
+    PARTICIPLE("participle"), // 22
 
-    USAGE("usage", 96), // 22 is exemplified by
-    TOPIC("topic", 91), // 23
-    REGION("region", 93), // 24
-    USAGE_MEMBER("hasdomain_usage", 95), // 25 exemplifies
-    TOPIC_MEMBER("hasdomain_topic", 92), // 26
-    REGION_MEMBER("hasdomain_region", 94), // 27
+    USAGE_MEMBER("exemplifies"), // 23
+    USAGE("is exemplified by"), // 24
+    TOPIC("domain topic"), // 25
+    TOPIC_MEMBER("has domain topic"), // 26
+    REGION("domain region"), // 27
+    REGION_MEMBER("has domain region"), // 28
 
-    COLLOCATION("collocation", 200), // 28
-    ROLES("roles", roleDummyId), // 29 state(100) -> bodypart 170
+    COLLOCATION("collocation"), // 29
+
+    OTHER("other"), // 30
+
+    // GROUPS
+    ROLES("roles"), // 31 state->body part
     ;
 
     /**
      * Preference key
      */
     val pref: String
-        get() = PREFIX + key
+        get() = PREFIX + key.replace(' ', '_')
+
+    /**
+     *
+     */
+    val relation: String
+        get() = key
 
     /**
      * Mask
@@ -87,22 +93,25 @@ enum class RelationReference(
 
         /**
          * Role relation NIDs (hardwired from database)
-         * 100	state
-         * 101	result
-         * 102	event
-         * 110	property
-         * 120	location
-         * 121	destination
-         * 130	agent
-         * 131	undergoer
-         * 140	uses
-         * 141	instrument
-         * 142	by means of
-         * 150	material
-         * 160	vehicle
-         * 170	body part
          */
-        val roleRelationIds = arrayOf(100, 101, 102, 110, 120, 121, 130, 131, 140, 141, 142, 150, 160, 170)
+        val roleRelationIds = arrayOf(
+            "state",
+            "result",
+            "event",
+            "property",
+            "location",
+            "destination",
+            "agent",
+            "undergoer",
+            "uses",
+            "instrument",
+            "by means of",
+            "material",
+            "vehicle",
+            "body part",
+            "is event of",
+            "is agent of",
+        )
 
         /**
          * Default filter
