@@ -124,7 +124,7 @@ open class SynsetFragment : TreeFragment() {
          * @param parcel
          * @return
          */
-        fun unmarshalRelationFilter(parcel: Bundle): (Int) -> Boolean {
+        fun unmarshalRelationFilter(parcel: Bundle): (String) -> Boolean {
             val filterOut: Serializable? = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
                 parcel.getSerializable(ARG_RELATION_FILTER_KEY, Serializable::class.java)
             } else {
@@ -134,7 +134,7 @@ open class SynsetFragment : TreeFragment() {
             return if (filterOut != null && filterOut is Set<*>)
                 { k -> !filterOut.contains(k) }
             else
-                { k -> true }
+                { _ -> true }
         }
     }
 }

@@ -143,7 +143,7 @@ abstract class BaseModule internal constructor(fragment: TreeFragment) : Module(
     /**
      * Relation filter
      */
-    var relationFilter: (Int) -> Boolean = { true }
+    var relationFilter: (String) -> Boolean = { true }
 
     // view models
 
@@ -954,10 +954,10 @@ abstract class BaseModule internal constructor(fragment: TreeFragment) : Module(
                 val idTargetWordId = cursor.getColumnIndex(V.WORD2ID)
                 val idTargetWord = cursor.getColumnIndex(V.WORD2)
                 do {
-                    val relationId = cursor.getInt(idRelationId)
+                    val relation = cursor.getString(idRelation)
                     SpannableStringBuilder()
-                        .applyIf(relationFilter.invoke(relationId)) {
-                            val relation = cursor.getString(idRelation)
+                        .applyIf(relationFilter.invoke(relation)) {
+                            val relationId = cursor.getInt(idRelationId)
                             val targetSynsetId = cursor.getLong(idTargetSynsetId)
                             val targetDefinition = cursor.getString(idTargetDefinition)
                             val targetMembers = cursor.getString(idTargetMembers)
@@ -974,11 +974,11 @@ abstract class BaseModule internal constructor(fragment: TreeFragment) : Module(
 
                             // recursion
                             if (relationCanRecurse) {
-                                val relationsNode = makeLinkQueryTreeNode(this, getRelationRes(relationId), false, SubRelationsQuery(targetSynsetId, relationId, maxRecursion), SynsetLink(targetSynsetId, maxRecursion, fragment), 0).addTo(parent)
+                                val relationsNode = makeLinkQueryTreeNode(this, getRelationRes(relation), false, SubRelationsQuery(targetSynsetId, relationId, relation, maxRecursion), SynsetLink(targetSynsetId, maxRecursion, fragment), 0).addTo(parent)
                                 changedList += seq(TreeOpCode.NEWCHILD, relationsNode)
                             } else {
                                 val node =
-                                    makeLinkLeafNode(this, getRelationRes(relationId), false, if (targetWordId == null) SynsetLink(targetSynsetId, maxRecursion, fragment) else SenseLink(targetSynsetId, targetWordId, maxRecursion, fragment)).addTo(parent)
+                                    makeLinkLeafNode(this, getRelationRes(relation), false, if (targetWordId == null) SynsetLink(targetSynsetId, maxRecursion, fragment) else SenseLink(targetSynsetId, targetWordId, maxRecursion, fragment)).addTo(parent)
                                 changedList += seq(TreeOpCode.NEWCHILD, node)
                             }
                         }
@@ -1046,9 +1046,9 @@ abstract class BaseModule internal constructor(fragment: TreeFragment) : Module(
             val idRecurses = cursor.getColumnIndex(SemRelations_Synsets_Words_X.RECURSES)
             do {
                 val relationId = cursor.getInt(idRelationId)
+                val relation = cursor.getString(idRelation)
                 SpannableStringBuilder()
-                    .applyIf(relationFilter.invoke(relationId)) {
-                        val relation = cursor.getString(idRelation)
+                    .applyIf(relationFilter.invoke(relation)) {
                         val targetSynsetId = cursor.getLong(idTargetSynsetId)
                         val targetDefinition = cursor.getString(idTargetDefinition)
                         val targetMembers = cursor.getString(idTargetMembers)
@@ -1063,10 +1063,10 @@ abstract class BaseModule internal constructor(fragment: TreeFragment) : Module(
 
                         // recursion
                         if (relationCanRecurse) {
-                            val relationsNode = makeLinkQueryTreeNode(this, getRelationRes(relationId), false, SubRelationsQuery(targetSynsetId, relationId, maxRecursion), SynsetLink(targetSynsetId, maxRecursion, fragment), 0).addTo(parent)
+                            val relationsNode = makeLinkQueryTreeNode(this, getRelationRes(relation), false, SubRelationsQuery(targetSynsetId, relationId, relation, maxRecursion), SynsetLink(targetSynsetId, maxRecursion, fragment), 0).addTo(parent)
                             changedList += seq(TreeOpCode.NEWCHILD, relationsNode)
                         } else {
-                            val node = makeLeafNode(this, getRelationRes(relationId), false).addTo(parent)
+                            val node = makeLeafNode(this, getRelationRes(relation), false).addTo(parent)
                             changedList += seq(TreeOpCode.NEWCHILD, node)
                         }
                     }
@@ -1089,13 +1089,14 @@ abstract class BaseModule internal constructor(fragment: TreeFragment) : Module(
      *
      * @param synsetId                synset id
      * @param relationId              relation id
+     * @param relation                relation
      * @param recurseLevel            recurse level
      * @param hot                     whether query is executed immediately
      * @param parent                  parent node
      * @param deadendParentIfNoResult mark parent node as deadend if there is no result
      */
-    private fun semRelations(synsetId: Long, relationId: Int, recurseLevel: Int, @Suppress("SameParameterValue") hot: Boolean, parent: TreeNode, @Suppress("SameParameterValue") deadendParentIfNoResult: Boolean) {
-        if (relationFilter.invoke(relationId)) {
+    private fun semRelations(synsetId: Long, relationId: Int, relation: String, recurseLevel: Int, @Suppress("SameParameterValue") hot: Boolean, parent: TreeNode, @Suppress("SameParameterValue") deadendParentIfNoResult: Boolean) {
+        if (relationFilter.invoke(relation)) {
             val sql = Queries.prepareSemRelations(synsetId, relationId)
             val uri = WordNetProvider.makeUri(sql.providerUri).toUri()
             semRelationsFromSynsetIdRelationIdModel.loadData(uri, sql) { cursor: Cursor -> semRelationsFromSynsetIdRelationIdCursorToTreeModel(cursor, relationId, recurseLevel, hot, parent, deadendParentIfNoResult) }
@@ -1109,11 +1110,13 @@ abstract class BaseModule internal constructor(fragment: TreeFragment) : Module(
             val idTargetSynsetId = cursor.getColumnIndex(V.SYNSET2ID)
             val idTargetDefinition = cursor.getColumnIndex(V.DEFINITION2)
             val idTargetMembers = cursor.getColumnIndex(SemRelations_Synsets_Words_X.MEMBERS2)
+            val idRelation = cursor.getColumnIndex(SemRelations_Synsets_Words_X.RELATION)
             val idRecurses = cursor.getColumnIndex(SemRelations_Synsets_Words_X.RECURSES)
             do {
                 val targetSynsetId = cursor.getLong(idTargetSynsetId)
                 val targetDefinition = cursor.getString(idTargetDefinition)
                 val targetMembers = cursor.getString(idTargetMembers)
+                val relation = cursor.getString(idRelation)
                 val relationCanRecurse = cursor.getInt(idRecurses) != 0
 
                 val sb = SpannableStringBuilder()
@@ -1128,19 +1131,19 @@ abstract class BaseModule internal constructor(fragment: TreeFragment) : Module(
                         val newRecurseLevel = recurseLevel - 1
                         val relationsNode = if (hot) makeLinkHotQueryTreeNode(
                             sb,
-                            getRelationRes(relationId),
+                            getRelationRes(relation),
                             false,
-                            SubRelationsQuery(targetSynsetId, relationId, newRecurseLevel, true),
+                            SubRelationsQuery(targetSynsetId, relationId, relation, newRecurseLevel, true),
                             SynsetLink(targetSynsetId, maxRecursion, fragment),
                             0
-                        ).addTo(parent) else makeLinkQueryTreeNode(sb, getRelationRes(relationId), false, SubRelationsQuery(targetSynsetId, relationId, newRecurseLevel), SynsetLink(targetSynsetId, maxRecursion, fragment), 0).addTo(parent)
+                        ).addTo(parent) else makeLinkQueryTreeNode(sb, getRelationRes(relation), false, SubRelationsQuery(targetSynsetId, relationId, relation, newRecurseLevel), SynsetLink(targetSynsetId, maxRecursion, fragment), 0).addTo(parent)
                         changedList += seq(TreeOpCode.NEWCHILD, relationsNode)
                     } else {
-                        val moreNode = makeMoreNode(sb, getRelationRes(relationId), false).addTo(parent)
+                        val moreNode = makeMoreNode(sb, getRelationRes(relation), false).addTo(parent)
                         changedList += seq(TreeOpCode.NEWCHILD, moreNode)
                     }
                 } else {
-                    val node = makeLeafNode(sb, getRelationRes(relationId), false).addTo(parent)
+                    val node = makeLeafNode(sb, getRelationRes(relation), false).addTo(parent)
                     changedList += seq(TreeOpCode.NEWCHILD, node)
                 }
             } while (cursor.moveToNext())
@@ -1177,7 +1180,6 @@ abstract class BaseModule internal constructor(fragment: TreeFragment) : Module(
         val changed: Array<TreeOp>
         if (cursor.moveToFirst()) {
             val changedList = TreeOps(TreeOpCode.NEWTREE, parent)
-            val idRelationId = cursor.getColumnIndex(Relations.RELATIONID)
             val idRelation = cursor.getColumnIndex(Relations.RELATION)
             val idTargetSynsetId = cursor.getColumnIndex(V.SYNSET2ID)
             val idTargetDefinition = cursor.getColumnIndex(V.DEFINITION2)
@@ -1185,9 +1187,9 @@ abstract class BaseModule internal constructor(fragment: TreeFragment) : Module(
             val idTargetWordId = cursor.getColumnIndex(V.WORD2ID)
             val idTargetWord = cursor.getColumnIndex(V.WORD2)
             do {
-                val relationId = cursor.getInt(idRelationId)
+                val relation = cursor.getString(idRelation)
                 SpannableStringBuilder()
-                    .applyIf(relationFilter.invoke(relationId)) {
+                    .applyIf(relationFilter.invoke(relation)) {
                         val relation = cursor.getString(idRelation)
                         val targetSynsetId = cursor.getLong(idTargetSynsetId)
                         val targetDefinition = cursor.getString(idTargetDefinition)
@@ -1203,7 +1205,7 @@ abstract class BaseModule internal constructor(fragment: TreeFragment) : Module(
                         append(targetDefinition, 0, WordNetFactories.definitionFactory)
 
                         // attach result
-                        val relationNode = makeLinkLeafNode(this, getRelationRes(relationId), false, SenseLink(targetSynsetId, idTargetWordId.toLong(), maxRecursion, fragment)).addTo(parent)
+                        val relationNode = makeLinkLeafNode(this, getRelationRes(relation), false, SenseLink(targetSynsetId, idTargetWordId.toLong(), maxRecursion, fragment)).addTo(parent)
                         changedList += seq(TreeOpCode.NEWCHILD, relationNode)
                     }
             } while (cursor.moveToNext())
@@ -1237,26 +1239,27 @@ abstract class BaseModule internal constructor(fragment: TreeFragment) : Module(
         val changed: Array<TreeOp>
         if (cursor.moveToFirst()) {
             val changedList = TreeOps(TreeOpCode.NEWTREE, parent)
-            val idRelationId = cursor.getColumnIndex(Relations.RELATIONID)
             val idTargetDefinition = cursor.getColumnIndex(V.DEFINITION2)
             val idTargetMembers = cursor.getColumnIndex(LexRelations_Senses_Words_X.MEMBERS2)
             val idTargetWord = cursor.getColumnIndex(V.WORD2)
+            val idRelation = cursor.getColumnIndex(LexRelations_Senses_Words_X.RELATION)
 
             val sb = SpannableStringBuilder()
                 .apply {
                     do {
-                        val relationId = cursor.getInt(idRelationId)
-                        if (relationFilter.invoke(relationId)) {
+                        val relation = cursor.getString(idRelation)
+                        if (relationFilter.invoke(relation)) {
                             val targetDefinition = cursor.getString(idTargetDefinition)
                             val targetWord = cursor.getString(idTargetWord)
                             val targetMembers = cursor.getString(idTargetMembers)
+                            val relation = cursor.getString(idRelation)
                             if (isNotEmpty()) append('\n')
                             appendMembers(targetMembers, targetWord)
                             append(' ')
                             append(targetDefinition, 0, WordNetFactories.definitionFactory)
 
                             // attach result
-                            val relationNode = makeLeafNode(this, getRelationRes(relationId), false).addTo(parent)
+                            val relationNode = makeLeafNode(this, getRelationRes(relation), false).addTo(parent)
                             changedList += seq(TreeOpCode.NEWCHILD, relationNode)
                         }
                     } while (cursor.moveToNext())
@@ -1508,60 +1511,17 @@ abstract class BaseModule internal constructor(fragment: TreeFragment) : Module(
     // H E L P E R S
 
     /**
-     * Match relation id to drawable resource id
+     * Match relation to drawable resource id
      *
-     * @param relationId relation id
-     * @return kink res id
+     * @param relation relation name
+     * @return icon res id
      */
-    private fun getRelationRes(relationId: Int): Int {
-        return when (relationId) {
-            1 -> R.drawable.ic_hypernym
-            2 -> R.drawable.ic_hyponym
-            3 -> R.drawable.ic_instance_hypernym
-            4 -> R.drawable.ic_instance_hyponym
-            11 -> R.drawable.ic_part_holonym
-            12 -> R.drawable.ic_part_meronym
-            13 -> R.drawable.ic_member_holonym
-            14 -> R.drawable.ic_member_meronym
-            15 -> R.drawable.ic_substance_holonym
-            16 -> R.drawable.ic_substance_meronym
-            21 -> R.drawable.ic_entails
-            22 -> R.drawable.ic_entailed
-            23 -> R.drawable.ic_causes
-            24 -> R.drawable.ic_caused
-            30 -> R.drawable.ic_antonym
-            40 -> R.drawable.ic_similar
-            50 -> R.drawable.ic_also
-            60 -> R.drawable.ic_attribute
-            70 -> R.drawable.ic_verb_group
-            71 -> R.drawable.ic_participle
-            80 -> R.drawable.ic_pertainym
-            81 -> R.drawable.ic_derivation
-            91 -> R.drawable.ic_domain_topic
-            92 -> R.drawable.ic_domain_member_topic
-            93 -> R.drawable.ic_domain_region
-            94 -> R.drawable.ic_domain_member_region
-            95 -> R.drawable.ic_exemplifies
-            96 -> R.drawable.ic_exemplified
-            97 -> R.drawable.ic_domain
-            98 -> R.drawable.ic_domain_member
-            99 -> R.drawable.ic_other
-            100 -> R.drawable.ic_state
-            101 -> R.drawable.ic_result
-            102 -> R.drawable.ic_event
-            110 -> R.drawable.ic_property
-            120 -> R.drawable.ic_location
-            121 -> R.drawable.ic_destination
-            130 -> R.drawable.ic_agent
-            131 -> R.drawable.ic_undergoer
-            140 -> R.drawable.ic_uses
-            141 -> R.drawable.ic_instrument
-            142 -> R.drawable.ic_bymeansof
-            150 -> R.drawable.ic_material
-            160 -> R.drawable.ic_vehicle
-            170 -> R.drawable.ic_bodypart
-            200 -> R.drawable.ic_collocation
-            else -> R.drawable.error
+    private fun getRelationRes(relation: String): Int {
+        return if (relationRes.containsKey(relation)) {
+            relationRes[relation]!!
+        } else {
+            Log.d(TAG, "Relation '$relation' does not have icon resource")
+            R.drawable.error
         }
     }
 
@@ -1634,18 +1594,20 @@ abstract class BaseModule internal constructor(fragment: TreeFragment) : Module(
      *
      * @param synsetId     synset id
      * @param relationId   relation id
+     * @param relation     relation
      * @param recurseLevel recurse level
      * @param hot          whether result nodes are hot queries
      */
     internal inner class SubRelationsQuery @JvmOverloads constructor(
         synsetId: Long,
         private val relationId: Int,
+        private val relation: String,
         private val recurseLevel: Int,
         private val hot: Boolean = false,
     ) : Query(synsetId) {
 
         override fun process(node: TreeNode) {
-            semRelations(id, relationId, recurseLevel, hot, node, true)
+            semRelations(id, relationId, relation, recurseLevel, hot, node, true)
         }
 
         override fun toString(): String {
@@ -1867,6 +1829,55 @@ abstract class BaseModule internal constructor(fragment: TreeFragment) : Module(
         val comparator2 = compareBy<Pair<String, Int>> { it.second }
         val invComparator2: Comparator<Pair<String, Int>> = comparator2.reversed()
         val comparator = invComparator2.thenBy { it.first }
+
+        val relationRes: Map<String, Int> = mapOf(
+            "hypernym" to R.drawable.ic_hypernym,
+            "hyponym" to R.drawable.ic_hyponym,
+            "instance hypernym" to R.drawable.ic_instance_hypernym,
+            "instance hyponym" to R.drawable.ic_instance_hyponym,
+            "part holonym" to R.drawable.ic_part_holonym,
+            "part meronym" to R.drawable.ic_part_meronym,
+            "member holonym" to R.drawable.ic_member_holonym,
+            "member meronym" to R.drawable.ic_member_meronym,
+            "substance holonym" to R.drawable.ic_substance_holonym,
+            "substance meronym" to R.drawable.ic_substance_meronym,
+            "entails" to R.drawable.ic_entails,
+            "entailed" to R.drawable.ic_entailed,
+            "causes" to R.drawable.ic_causes,
+            "caused" to R.drawable.ic_caused,
+            "antonym" to R.drawable.ic_antonym,
+            "similar" to R.drawable.ic_similar,
+            "also" to R.drawable.ic_also,
+            "attribute" to R.drawable.ic_attribute,
+            "verb group" to R.drawable.ic_verb_group,
+            "participle" to R.drawable.ic_participle,
+            "pertainym" to R.drawable.ic_pertainym,
+            "derivation" to R.drawable.ic_derivation,
+            "domain topic" to R.drawable.ic_domain_topic,
+            "domain member topic" to R.drawable.ic_domain_member_topic,
+            "domain region" to R.drawable.ic_domain_region,
+            "domain member regio" to R.drawable.ic_domain_member_region,
+            "exemplifies" to R.drawable.ic_exemplifies,
+            "exemplified" to R.drawable.ic_exemplified,
+            "domain" to R.drawable.ic_domain,
+            "domain member" to R.drawable.ic_domain_member,
+            "other" to R.drawable.ic_other,
+            "state" to R.drawable.ic_state,
+            "result" to R.drawable.ic_result,
+            "event" to R.drawable.ic_event,
+            "property" to R.drawable.ic_property,
+            "location" to R.drawable.ic_location,
+            "destination" to R.drawable.ic_destination,
+            "agent" to R.drawable.ic_agent,
+            "undergoer" to R.drawable.ic_undergoer,
+            "uses" to R.drawable.ic_uses,
+            "instrument" to R.drawable.ic_instrument,
+            "by means of" to R.drawable.ic_bymeansof,
+            "material" to R.drawable.ic_material,
+            "vehicle" to R.drawable.ic_vehicle,
+            "bodypart" to R.drawable.ic_bodypart,
+            "collocation" to R.drawable.ic_collocation,
+        )
 
         fun extractMembers(members: String): Sequence<String> {
             return members
