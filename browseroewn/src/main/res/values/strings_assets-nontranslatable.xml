@@ -4,10 +4,10 @@
 
 <resources>
 
-	<string name="asset_zip_entry" translatable="false">sqlunet-ewn.db</string>
+	<string name="asset_zip_entry" translatable="false">sqlunet-oewn.db</string>
 
-	<string name="asset_primary" translatable="false">dbewn_oewn_asset</string>
+	<string name="asset_primary" translatable="false">dboewn_oewn_asset</string>
 	<string name="asset_dir_primary" translatable="false">XX</string>
-	<string name="asset_zip_primary" translatable="false">sqlunet-ewn.db.zip</string>
+	<string name="asset_zip_primary" translatable="false">sqlunet-oewn.db.zip</string>
 
 </resources>

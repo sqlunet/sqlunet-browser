@@ -11,7 +11,7 @@ libs="wordNet verbNet propbank frameNet syntagNet bNC"
 declare -A uses
 uses=(
 [browser]="wordNet verbNet propbank bNC predicateMatrix"
-[browserewn]="wordNet bNC"
+[browseroewn]="wordNet bNC"
 [browserwn]="wordNet bNC"
 [browservn]="wordNet verbNet propbank bNC"
 [browsersn]="wordNet syntagNet bNC"

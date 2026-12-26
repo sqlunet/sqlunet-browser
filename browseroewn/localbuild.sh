@@ -4,7 +4,7 @@
 # Copyright (c) 2026. Bernard Bou
 #
 
-TAG=ewn
+TAG=oewn
 BT=$ANDROID_SDK_HOME/bundle-tool/bundletool-all-1.4.0.jar
 TARGET=debug
 AAB="build/outputs/bundle/${TARGET}/browser${TAG}-${TARGET}.aab"

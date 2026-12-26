@@ -3,11 +3,11 @@
   -->
 
 <resources>
-	<string name="manager_authority" translatable="false">org.sqlunet.manager.ewn.provider</string>
-	<string name="xsqlunet_authority" translatable="false">org.sqlunet.xsqlunet.ewn.provider</string>
-	<string name="wordnet_authority" translatable="false">org.sqlunet.wordnet.ewn.provider</string>
-	<string name="bnc_authority" translatable="false">org.sqlunet.bnc.ewn.provider</string>
-	<string name="history_authority" translatable="false">org.sqlunet.history.ewn.provider</string>
+	<string name="manager_authority" translatable="false">org.sqlunet.manager.oewn.provider</string>
+	<string name="xsqlunet_authority" translatable="false">org.sqlunet.xsqlunet.oewn.provider</string>
+	<string name="wordnet_authority" translatable="false">org.sqlunet.wordnet.oewn.provider</string>
+	<string name="bnc_authority" translatable="false">org.sqlunet.bnc.oewn.provider</string>
+	<string name="history_authority" translatable="false">org.sqlunet.history.oewn.provider</string>
 
 	<string-array name="provider_authorities">
 		<item>@string/manager_authority</item>

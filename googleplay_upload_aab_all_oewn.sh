@@ -16,7 +16,7 @@ source define_colors.sh
 
 echo -e "${YELLOW}semantikos${RESET}"
 ./googleplay_upload_aab_semantikos.sh		"${RELEASE_NAME}" "${RECENT_CHANGES}"
-echo -e "${YELLOW}semantikos ewn${RESET}"
+echo -e "${YELLOW}semantikos oewn${RESET}"
 ./googleplay_upload_aab_semantikos_oewn.sh	"${RELEASE_NAME}" "${RECENT_CHANGES}"
 echo -e "${YELLOW}semantikos fn${RESET}"
 ./googleplay_upload_aab_semantikos_fn.sh	"${RELEASE_NAME}" "${RECENT_CHANGES}"

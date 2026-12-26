@@ -15,7 +15,7 @@ findsrc(){
   find "${d}" -name '*.html' -exec grep 'src=' {} \; | sed "s/['\"]/\"/g" | grep -Po 'src="\K[^"]*' | LC_COLLATE=C sort -u
 }
 
-modules="browser browserewn browserwn browservn browsersn browserfn"
+modules="browser browseroewn browserwn browservn browsersn browserfn"
 
 for m in $modules; do
   dir="${m}/src/main/assets/help"

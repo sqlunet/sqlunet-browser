@@ -9,7 +9,7 @@ source define_colors.sh
 fromwhere="data2/dist/"
 projects="$*"
 if [ -z "${projects}" ];then
-  projects="top ewn wn vn fn sn"
+  projects="top oewn wn vn fn sn"
 fi
 for project in ${projects}; do
   >&2 echo -e "${M}${project}${Z}"

@@ -4,7 +4,7 @@
 # Copyright (c) 2026. Bernard Bou
 #
 
-#$1==:browser: :browserfn: :browservn: :browserwn: :browserewn: :browsersn: or null
+#$1==:browser: :browserfn: :browservn: :browserwn: :browseroewn: :browsersn: or null
 
 function rungradle()
 {

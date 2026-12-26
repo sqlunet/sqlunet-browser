@@ -17,7 +17,7 @@ fi
 packages="
 org.sqlunet.browser
 org.sqlunet.browser.wn
-org.sqlunet.browser.ewn
+org.sqlunet.browser.oewn
 org.sqlunet.browser.fn
 org.sqlunet.browser.vn
 org.sqlunet.browser.sn

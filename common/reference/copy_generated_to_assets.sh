@@ -19,7 +19,7 @@ appdir="../../${app}/src/main/assets/reference"
 appdir=$(readlink -m "${appdir}")
 rm -fR "${appdir}"
 cp -RT "${wherefrom}" "${appdir}"
-rm -f "${appdir}"/xnet-ewn.html
+rm -f "${appdir}"/xnet-oewn.html
 rm -f "${appdir}"/xnet-vn.html
 rm -f "${appdir}"/xnet-fn.html
 echo -e "copied to ${Y}${app}${Z} assets reference"
@@ -53,7 +53,7 @@ echo -e "copied to ${Y}${app}${Z} assets reference"
 
 #E W N
 
-tag=ewn
+tag=oewn
 app=browser${tag}
 appdir="../../${app}/src/main/assets/reference"
 appdir=$(readlink -m "${appdir}")
@@ -94,7 +94,7 @@ rm -f "${appdir}"/syntagnet.html
 rm -f "${appdir}"/bnc.html
 rm -f "${appdir}"/xnet.html
 rm -f "${appdir}"/xnet-wn.html
-rm -f "${appdir}"/xnet-ewn.html
+rm -f "${appdir}"/xnet-oewn.html
 rm -f "${appdir}"/xnet-vn.html
 rm -f "${appdir}"/xnet-sn.html
 rm -f "${appdir}"/images/wn*.png
@@ -122,7 +122,7 @@ cp -RT "${wherefrom}" "${appdir}"
 rm -f "${appdir}"/framenet.html
 rm -f "${appdir}"/xnet.html
 rm -f "${appdir}"/xnet-wn.html
-rm -f "${appdir}"/xnet-ewn.html
+rm -f "${appdir}"/xnet-oewn.html
 rm -f "${appdir}"/xnet-fn.html
 rm -f "${appdir}"/xnet-sn.html
 rm -f "${appdir}"/images/fn*.png
@@ -147,7 +147,7 @@ rm -f "${appdir}"/propbank.html
 rm -f "${appdir}"/framenet.html
 rm -f "${appdir}"/xnet.html
 rm -f "${appdir}"/xnet-wn.html
-rm -f "${appdir}"/xnet-ewn.html
+rm -f "${appdir}"/xnet-oewn.html
 rm -f "${appdir}"/xnet-vn.html
 rm -f "${appdir}"/xnet-fn.html
 rm -f "${appdir}"/images/vn*.png

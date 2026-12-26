@@ -8,7 +8,7 @@ digraph {
   ":assetpacks" [fillcolor="#baffc9"];
   ":bNC" [fillcolor="#baffc9"];
   ":browser" [fillcolor="#baffc9"];
-  ":browserewn" [fillcolor="#baffc9"];
+  ":browseroewn" [fillcolor="#baffc9"];
   ":browserfn" [fillcolor="#baffc9"];
   ":browsersn" [fillcolor="#baffc9"];
   ":browservn" [fillcolor="#baffc9"];
@@ -18,7 +18,7 @@ digraph {
   ":concurrency" [fillcolor="#baffc9"];
   ":db_oewn_asset" [fillcolor="#eeeeee"];
   ":db_wn31_asset" [fillcolor="#eeeeee"];
-  ":dbewn_oewn_asset" [fillcolor="#eeeeee"];
+  ":dboewn_oewn_asset" [fillcolor="#eeeeee"];
   ":dbfn_oewn_asset" [fillcolor="#eeeeee"];
   ":dbfn_wn31_asset" [fillcolor="#eeeeee"];
   ":dbsn_oewn_asset" [fillcolor="#eeeeee"];
@@ -70,9 +70,9 @@ digraph {
   ":browser" -> ":frameNet" [color=blue]
   ":browser" -> ":predicateMatrix" [color=blue]
   ":browser" -> ":bNC" [color=blue]
-  ":browserewn" -> ":test" [color=blue]
-  ":browserewn" -> ":dbewn_oewn_asset"
-  ":browserewn" -> ":browserwncommon" [color=blue]
+  ":browseroewn" -> ":test" [color=blue]
+  ":browseroewn" -> ":dboewn_oewn_asset"
+  ":browseroewn" -> ":browserwncommon" [color=blue]
   ":browserfn" -> ":test" [color=blue]
   ":browserfn" -> ":dbfn_wn31_asset"
   ":browserfn" -> ":dbfn_oewn_asset"
