@@ -56,6 +56,7 @@ class SqlFragment : Fragment() {
                     val sqls = stylizedSqls()
                     val clipboard = AppContext.context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
                     val clip = ClipData.newPlainText("SQL", sqls)
+                    @Suppress("UsePropertyAccessSyntax")
                     clipboard.setPrimaryClip(clip)
                     true
                 }

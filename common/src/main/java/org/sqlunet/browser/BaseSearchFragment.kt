@@ -310,7 +310,10 @@ abstract class BaseSearchFragment : LoggingFragment(), SearchListener {
     private fun takeSearchBar() {
         Log.d(TAG, "SearchBar: controlled by $this")
         searchBar.apply {
-            query?.let { setText(it) }
+            query?.let {
+                @Suppress("UsePropertyAccessSyntax")
+                setText(it)
+            }
             menu.clear()
             inflateMenu(R.menu.searchbar)
             setOnMenuItemClickListener { menuItem ->
@@ -535,6 +538,7 @@ abstract class BaseSearchFragment : LoggingFragment(), SearchListener {
     override fun search(query: String) {
         this.query = query
         if (::searchBar.isInitialized) {
+            @Suppress("UsePropertyAccessSyntax")
             searchBar.setText(query)
         }
         if (::searchView.isInitialized) {

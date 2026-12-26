@@ -109,6 +109,7 @@ class SqlStatementsFragment : Fragment() {
         private fun activate(context: Context, statement: CharSequence) {
             val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
             val clipData = ClipData.newPlainText("text", statement)
+            @Suppress("UsePropertyAccessSyntax")
             clipboard.setPrimaryClip(clipData)
             Toast.makeText(context, R.string.status_clipboard_copied, Toast.LENGTH_SHORT).show()
         }
