@@ -307,7 +307,7 @@ abstract class BaseDownloadFragment : Fragment() {
         deployButton?.setOnClickListener { deploy() }
         md5Button?.setOnClickListener { md5() }
 
-        // source textviews
+        // source textview
         setSource(view)
 
         // destination
