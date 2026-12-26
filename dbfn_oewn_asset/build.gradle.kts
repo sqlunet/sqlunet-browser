@@ -7,7 +7,7 @@ plugins {
 }
 
 assetPack {
-    packName = "dbfn_ewn_asset" // Directory name for the asset pack
+    packName = "dbfn_oewn_asset" // Directory name for the asset pack
     dynamicDelivery {
         deliveryType = "on-demand"
     }

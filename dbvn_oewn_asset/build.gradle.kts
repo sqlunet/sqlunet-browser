@@ -7,7 +7,7 @@ plugins {
 }
 
 assetPack {
-    packName = "dbewn_ewn_asset" // Directory name for the asset pack
+    packName = "dbvn_oewn_asset" // Directory name for the asset pack
     dynamicDelivery {
         deliveryType = "fast-follow"
     }
