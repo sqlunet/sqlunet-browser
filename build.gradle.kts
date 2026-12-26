@@ -35,6 +35,7 @@ allprojects {
     }
 
     tasks.register<Delete>("cleanroot") {
+        description = "clean up"
         delete(rootProject.layout.buildDirectory.get().asFile)
     }
 }

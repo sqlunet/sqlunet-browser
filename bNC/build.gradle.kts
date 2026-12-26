@@ -78,6 +78,7 @@ kotlin {
 }
 
 tasks.register("dumpSourceSets") {
+    description = "dump source sets"
     doLast {
         android.sourceSets.forEach { srcSet ->
             println(
@@ -142,6 +143,7 @@ fun needed(): Boolean {
 }
 
 tasks.register("generateAll") {
+    description = "generate all sources"
     dependsOn("generateQV")
     dependsOn("generateQ")
     dependsOn("generateV")
