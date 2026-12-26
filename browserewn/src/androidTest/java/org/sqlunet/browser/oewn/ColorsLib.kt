@@ -1,8 +1,9 @@
 /*
- * Copyright (c) 2019-2026. Bernard Bou
+ * Copyright (c) 2026. Bernard Bou
  */
-package org.sqlunet.browser.ewn
+package org.sqlunet.browser.oewn
 
+import android.R
 import android.content.Context
 import android.content.res.Configuration
 import android.util.Log
@@ -91,21 +92,21 @@ object ColorsLib {
 
     fun getDefaultColorAttrs(context: Context): IntArray {
         @StyleableRes val resIds = intArrayOf(
-            android.R.attr.colorBackground,
-            android.R.attr.colorForeground
+            R.attr.colorBackground,
+            R.attr.colorForeground
         )
         return getColorAttrs(context, CoreR.style.MyTheme, *resIds)
     }
 
     fun dumpDefaultColors(context: Context) {
         val resIds = intArrayOf(
-            android.R.attr.colorForeground,
-            android.R.attr.colorBackground,
-            android.R.attr.windowBackground,
-            android.R.attr.foreground,
-            android.R.attr.textColor,
-            android.R.attr.color,
-            android.R.attr.color,
+            R.attr.colorForeground,
+            R.attr.colorBackground,
+            R.attr.windowBackground,
+            R.attr.foreground,
+            R.attr.textColor,
+            R.attr.color,
+            R.attr.color,
             MaterialR.attr.colorOnBackground,
             MaterialR.attr.colorSurface,
             MaterialR.attr.colorOnSurface,

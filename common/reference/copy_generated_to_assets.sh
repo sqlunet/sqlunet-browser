@@ -117,7 +117,7 @@ appdir="../../${app}/src/main/assets/reference"
 appdir=$(readlink -m "${appdir}")
 rm -fR "${appdir}"
 cp -RT "${wherefrom}" "${appdir}"
-# cleanup xn,wn,ewn,fn,sn,pm
+# cleanup xn,wn,oewn,fn,sn,pm
 # keep vn
 rm -f "${appdir}"/framenet.html
 rm -f "${appdir}"/xnet.html
@@ -140,7 +140,7 @@ appdir="../../${app}/src/main/assets/reference"
 appdir=$(readlink -m "${appdir}")
 rm -fR "${appdir}"
 cp -RT "${wherefrom}"  "${appdir}"
-# clean up xn,wn,ewn,vn,pb,fn,pm
+# clean up xn,wn,oewn,vn,pb,fn,pm
 # keep sn
 rm -f "${appdir}"/verbnet.html
 rm -f "${appdir}"/propbank.html

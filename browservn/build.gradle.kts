@@ -67,8 +67,8 @@ android {
         isCoreLibraryDesugaringEnabled = true
     }
 
-    // assetPacks.addAll(listOf(":dbvn_wn31_asset", ":dbvn_ewn_asset"))
-    assetPacks.add(":dbvn_ewn_asset")
+    // assetPacks.addAll(listOf(":dbvn_wn31_asset", ":dbvn_oewn_asset"))
+    assetPacks.add(":dbvn_oewn_asset")
 
     signingConfigs {
         create("release") {

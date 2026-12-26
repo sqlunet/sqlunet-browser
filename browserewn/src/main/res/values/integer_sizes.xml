@@ -7,6 +7,6 @@
 <resources>
 	<integer name='size_db_working_total'>106622976</integer>
 	<integer name='size_searchtext'>34938880</integer>
-	<integer name='size_sqlunet_db'>71688192</integer> <!-- sqlunet-ewn.db -->
-	<integer name='size_sqlunet_db_zip'>29395376</integer> <!-- sqlunet-ewn.db.zip -->
+	<integer name='size_sqlunet_db'>71688192</integer> <!-- sqlunet-oewn.db -->
+	<integer name='size_sqlunet_db_zip'>29395376</integer> <!-- sqlunet-oewn.db.zip -->
 </resources>

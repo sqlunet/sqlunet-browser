@@ -180,7 +180,7 @@ class ResourcesDownloader internal constructor(private val listener: Listener) :
                     val values: MutableList<String> = ArrayList()
                     val labels: MutableList<String> = ArrayList()
                     for (row in resources) {
-                        // ewn	OEWN	2023	Github	https://github	zipped
+                        // oewn	OEWN	2023	Github	https://github	zipped
                         val value = row[4]
                         val label = String.format("%s %s (%s %s)", row[1], row[2], row[3], row[5])
                         values.add(value)

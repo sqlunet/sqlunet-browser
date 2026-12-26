@@ -67,7 +67,7 @@ android {
         isCoreLibraryDesugaringEnabled = true
     }
 
-    assetPacks.add(":dbfn_ewn_asset")
+    assetPacks.add(":dbfn_oewn_asset")
 
     signingConfigs {
         create("release") {

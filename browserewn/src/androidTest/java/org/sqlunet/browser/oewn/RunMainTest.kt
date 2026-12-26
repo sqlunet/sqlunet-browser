@@ -1,7 +1,7 @@
 /*
- * Copyright (c) 2019-2026. Bernard Bou
+ * Copyright (c) 2026. Bernard Bou
  */
-package org.sqlunet.browser.ewn
+package org.sqlunet.browser.oewn
 
 import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.rules.ActivityScenarioRule
@@ -14,7 +14,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.sqlunet.browser.MainActivity
 import org.sqlunet.browser.Seq
-import org.sqlunet.browser.ewn.Do.ensureDownloaded
+import org.sqlunet.browser.oewn.Do.ensureDownloaded
 import org.sqlunet.browser.common.R as CommonR
 
 @RunWith(AndroidJUnit4::class)

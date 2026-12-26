@@ -17,7 +17,7 @@
 		android:contentDescription="@string/description_logo_semantikos_ewn"
 		android:gravity="center_horizontal"
 		android:padding="5dp"
-		android:src="@drawable/logo_semantikos_ewn"
+		android:src="@drawable/logo_semantikos_oewn"
 		android:visibility="visible" />
 
 	<TextView
@@ -42,7 +42,7 @@
 		android:visibility="visible" />
 
 	<ImageButton
-		android:id="@+id/market_semantikos_ewn"
+		android:id="@+id/market_semantikos_oewn"
 		android:layout_width="wrap_content"
 		android:layout_height="wrap_content"
 		android:layout_gravity="center_horizontal"

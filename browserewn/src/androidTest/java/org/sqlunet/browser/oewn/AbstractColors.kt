@@ -1,7 +1,7 @@
 /*
- * Copyright (c) 2019-2026. Bernard Bou
+ * Copyright (c) 2026. Bernard Bou
  */
-package org.sqlunet.browser.ewn
+package org.sqlunet.browser.oewn
 
 import android.content.Context
 import android.util.Log
@@ -17,10 +17,10 @@ import org.junit.Rule
 import org.junit.Test
 import org.sqlunet.browser.MainActivity
 import org.sqlunet.browser.NightMode.checkDarkMode
-import org.sqlunet.browser.ewn.ColorsLib.dumpDefaultColors
-import org.sqlunet.browser.ewn.ColorsLib.testColorsFromResources
+import org.sqlunet.browser.oewn.ColorsLib.dumpDefaultColors
+import org.sqlunet.browser.oewn.ColorsLib.testColorsFromResources
+import org.sqlunet.browser.oewn.test.R
 import org.sqlunet.bnc.R as BNCR
-import org.sqlunet.browser.ewn.test.R
 import org.sqlunet.wordnet.R as WordNetR
 import org.sqlunet.xnet.R as XNetR
 

@@ -1,7 +1,7 @@
 /*
  * Copyright (c) 2019-2026. Bernard Bou
  */
-package org.sqlunet.browser.ewn
+package org.sqlunet.browser.oewn
 
 import android.util.Log
 import android.widget.ListView

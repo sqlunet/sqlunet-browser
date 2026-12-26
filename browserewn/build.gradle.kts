@@ -30,7 +30,7 @@ fun getProps(file: File): Properties {
     return props
 }
 
-val keystoreProperties = getProps(rootProject.file("keystore_ewn.properties"))
+val keystoreProperties = getProps(rootProject.file("keystore_oewn.properties"))
 
 plugins {
     alias(libs.plugins.androidApplication)
@@ -39,10 +39,10 @@ plugins {
 
 android {
 
-    namespace = "org.sqlunet.browser.ewn"
+    namespace = "org.sqlunet.browser.oewn"
 
     defaultConfig {
-        applicationId = "org.sqlunet.browser.ewn"
+        applicationId = "org.sqlunet.browser.oewn"
         versionCode = libs.versions.versionCode.get().toInt()
         versionName = libs.versions.versionName.get() as String?
         minSdk = libs.versions.minSdk.get().toInt()
@@ -67,7 +67,7 @@ android {
         isCoreLibraryDesugaringEnabled = true
     }
 
-    assetPacks.add(":dbewn_ewn_asset")
+    assetPacks.add(":dboewn_oewn_asset")
 
     signingConfigs {
         create("release") {

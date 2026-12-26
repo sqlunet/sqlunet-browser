@@ -48,7 +48,6 @@ android {
         minSdk = libs.versions.minSdk.get().toInt()
         vectorDrawables.useSupportLibrary = true
         targetSdk = libs.versions.targetSdk.get().toInt()
-        multiDexEnabled = true
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
          // BuildConfig fields
@@ -67,8 +66,8 @@ android {
         isCoreLibraryDesugaringEnabled = true
     }
 
-    // assetPacks.addAll(listOf(":db_wn31_asset", ":db_ewn_asset"))
-    assetPacks.add(":db_ewn_asset")
+    // assetPacks.addAll(listOf(":db_wn31_asset", ":db_oewn_asset"))
+    assetPacks.add(":db_oewn_asset")
 
     signingConfigs {
         create("release") {

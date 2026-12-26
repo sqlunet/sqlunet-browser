@@ -47,12 +47,12 @@ object Oewn {
             val message2 = activity.getString(R.string.new_app)
             val sb = SpannableStringBuilder()
             sb.append(message1).append('\n')
-            sb.append('@').setSpan(ImageSpan(activity, OthersR.drawable.logo_semantikos_ewn), sb.length - 1, sb.length, 0)
+            sb.append('@').setSpan(ImageSpan(activity, OthersR.drawable.logo_semantikos_oewn), sb.length - 1, sb.length, 0)
             sb.append('\n').append(message2)
             Snackbar.make(parentLayout, sb, Snackbar.LENGTH_INDEFINITE)
                 .setTextMaxLines(10)
                 .setBackgroundTint(ContextCompat.getColor(activity, R.color.snackbar_oewn))
-                .setAction(R.string.obsolete_get_oewn) { install(activity.getString(OthersR.string.semantikos_ewn_uri), activity) }
+                .setAction(R.string.obsolete_get_oewn) { install(activity.getString(OthersR.string.semantikos_oewn_uri), activity) }
                 .setActionTextColor(ContextCompat.getColor(activity, android.R.color.white))
                 .setBehavior(behavior)
                 .show()

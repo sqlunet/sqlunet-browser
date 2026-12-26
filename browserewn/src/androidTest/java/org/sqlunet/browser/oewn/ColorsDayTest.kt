@@ -1,7 +1,7 @@
 /*
  * Copyright (c) 2019-2026. Bernard Bou
  */
-package org.sqlunet.browser.ewn
+package org.sqlunet.browser.oewn
 
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.test.ext.junit.runners.AndroidJUnit4

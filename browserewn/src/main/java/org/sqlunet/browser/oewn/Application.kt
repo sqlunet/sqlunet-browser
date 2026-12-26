@@ -1,7 +1,7 @@
 /*
  * Copyright (c) 2026. Bernard Bou
  */
-package org.sqlunet.browser.ewn
+package org.sqlunet.browser.oewn
 
 import org.sqlunet.browser.wn.common.CommonApplication
 

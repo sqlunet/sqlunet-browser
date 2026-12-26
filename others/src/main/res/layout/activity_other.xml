@@ -47,7 +47,7 @@
 			<!-- semantikos -->
 			<include layout="@layout/inc_semantikos" />
 
-			<include layout="@layout/inc_semantikos_ewn" />
+			<include layout="@layout/inc_semantikos_oewn" />
 
 			<include layout="@layout/inc_semantikos_wn" />
 

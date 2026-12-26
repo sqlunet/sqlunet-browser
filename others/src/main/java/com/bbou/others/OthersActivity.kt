@@ -51,7 +51,7 @@ class OthersActivity : BaseActivity() {
         findViewById<View>(R.id.market_treebolic_wordnet)?.setOnClickListener { install(R.string.semantikos_uri) }
         findViewById<View>(R.id.market_semantikos)?.setOnClickListener { install(R.string.treebolic_wordnet_uri) }
         findViewById<View>(R.id.market_semantikos_wn)?.setOnClickListener { install(R.string.semantikos_wn_uri) }
-        findViewById<View>(R.id.market_semantikos_ewn)?.setOnClickListener { install(R.string.semantikos_ewn_uri) }
+        findViewById<View>(R.id.market_semantikos_oewn)?.setOnClickListener { install(R.string.semantikos_oewn_uri) }
         findViewById<View>(R.id.market_semantikos_vn)?.setOnClickListener { install(R.string.semantikos_vn_uri) }
         findViewById<View>(R.id.market_semantikos_fn)?.setOnClickListener { install(R.string.semantikos_fn_uri) }
         findViewById<View>(R.id.market_semantikos_sn)?.setOnClickListener { install(R.string.semantikos_sn_uri) }
