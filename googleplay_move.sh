@@ -43,4 +43,5 @@ if [[ $REPLY =~ ^[Yy]$ ]]; then
 		"${RELEASE_NAME}" \
 		"${RECENT_CHANGES}" \
 		"${VERSION_CODE}"
+  deactivate
 fi
