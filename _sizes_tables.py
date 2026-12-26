@@ -14,11 +14,11 @@ LEFT JOIN dbstat AS c USING (name)
 GROUP BY name;"""
 
 def hr(x):
-	if x == None:
+	if x is None:
 		return "NA"
 	f="%.0f %s"
 	for unit in ['B','KB','MB','GB']:
-		if x > -1024.0 and x < 1024.0:
+		if -1024.0 < x < 1024.0:
 			return f % (round(x), unit)
 		x /= 1024.0
 	return f % (round(x), 'TB')

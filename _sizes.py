@@ -62,11 +62,11 @@ WHERE type='index'
 GROUP BY name);"""
 
 def hr(x):
-	if x == None:
+	if x is None:
 		return "NA"
 	f="%.0f %s"
 	for unit in ['B','KB','MB','GB']:
-		if x > -1024.0 and x < 1024.0:
+		if -1024.0 < x < 1024.0:
 			return f % (round(x), unit)
 		x /= 1024.0
 	return f % (round(x), 'TB')
@@ -84,19 +84,19 @@ def out1(rows):
 collectedRaw=[]
 collectedHR=[]
 
-def outRes(rows,rawf,hrf):
+def out_res(rows, rawf, hrf):
 	for row in rows:
 		collectedRaw.append(rawf % row[0])
 		collectedHR.append(hrf % hr(row[0]))
 
-def filesizeRes(f,rawf,hrf):
+def filesize_res(f, rawf, hrf):
 	b = os.path.getsize(f)
 	collectedRaw.append(rawf % (b,os.path.basename(f)))
 	collectedHR.append(rawf % (hr(b),os.path.basename(f)))
 
-def query(sql, consume):
+def query(_sql, consume):
 	cursor = connection.cursor()
-	cursor.execute(sql)
+	cursor.execute(_sql)
 	rows = cursor.fetchall()
 	consume(rows)
 	cursor.close()
@@ -113,7 +113,7 @@ connection = sqlite3.connect(db)
 #query(sql_sizes, out)
 
 #print("total size")
-query(sql_total_size, lambda r: outRes(r,
+query(sql_total_size, lambda r: out_res(r,
 	"  <integer name='size_db_working_total' tools:keep='@string/size_db_working_total'>%s</integer>",
 	"  <string name='hr_size_db_working_total' tools:keep='@string/hr_size_db_working_total'>%s</string>"))
 
@@ -133,7 +133,7 @@ query(sql_total_size, lambda r: outRes(r,
 #	"  <string name='hr_size_indexes' tools:keep='@string/hr_size_indexes'>%s</string>"))
 
 #print("total fts table size")
-query(sql_total_fts_table_size, lambda r: outRes(r,
+query(sql_total_fts_table_size, lambda r: out_res(r,
 	"  <integer name='size_searchtext' tools:keep='@string/size_searchtext'>%s</integer>",
 	"  <string name='hr_size_searchtext' tools:keep='@string/hr_size_searchtext'>%s</string>"))
 
@@ -142,15 +142,15 @@ for ts in extra:
 	sql = sql_total_fts_extra_table_size % extra
 	#print(extra)
 	#print(sql)
-	query(sql_total_fts_extra_table_size % extra, lambda r: outRes(r,
+	query(sql_total_fts_extra_table_size % extra, lambda r: out_res(r,
 		"  <integer name='size_searchtext_%s' tools:keep='@string/size_searchtext_%s'>%%s</integer>" % (ts,ts),
-		"  <string name='hr_size_searchtext_%s' tools:keep='@string/hr_size_searchtext_%s'>%%s</string>" % (ts,ts),))
+		"  <string name='hr_size_searchtext_%s' tools:keep='@string/hr_size_searchtext_%s'>%%s</string>" % (ts,ts), ))
 
-filesizeRes(dbf,
+filesize_res(dbf,
 	"  <integer name='size_sqlunet_db' tools:keep='@string/size_sqlunet_db'>%s</integer> <!-- %s -->",
 	"  <string name='hr_size_sqlunet_db' tools:keep='@string/hr_size_sqlunet_db'>%s</string> <!-- %s -->")
 
-filesizeRes(dbfz,
+filesize_res(dbfz,
 	"  <integer name='size_sqlunet_db_zip' tools:keep='@string/size_sqlunet_db_zip'>%s</integer> <!-- %s -->",
 	"  <string name='hr_size_sqlunet_db_zip' tools:keep='@string/hr_size_sqlunet_db_zip'>%s</string> <!-- %s -->")
 
