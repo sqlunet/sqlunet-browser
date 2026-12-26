@@ -70,10 +70,10 @@ class RunQueriesAsExplainTest {
 
     companion object {
 
-        private const val uriLast = "LAST"
+        private const val URI_LAST = "LAST"
 
         private fun toSql(code: Int, providerSql: ContentProviderSql): String {
-            var r = queryMain(code, uriLast, providerSql.projection, providerSql.selection, providerSql.selectionArgs)
+            var r = queryMain(code, URI_LAST, providerSql.projection, providerSql.selection, providerSql.selectionArgs)
             if (r == null) {
                 // TEXTSEARCH
                 r = querySearch(code, providerSql.projection, providerSql.selection, providerSql.selectionArgs)

@@ -56,10 +56,10 @@ class RunQueriesAsExplainTest {
 
     companion object {
 
-        private const val uriLast = "LAST"
+        private const val URI_LAST = "LAST"
 
         private fun toSql(code: Int, providerSql: ContentProviderSql): String {
-            val r = queryMain(code, uriLast, providerSql.projection, providerSql.selection, providerSql.selectionArgs) ?: throw IllegalArgumentException("Illegal query code: $code")
+            val r = queryMain(code, URI_LAST, providerSql.projection, providerSql.selection, providerSql.selectionArgs) ?: throw IllegalArgumentException("Illegal query code: $code")
             return buildQueryString(false, r.table, r.projection, r.selection, r.groupBy, null, null, null)
         }
     }
