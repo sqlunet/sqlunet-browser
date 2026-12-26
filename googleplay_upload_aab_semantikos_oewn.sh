@@ -15,7 +15,7 @@ if [ -z "${RECENT_CHANGES}" ]; then
 	RECENT_CHANGES="Fixes"
 fi
 DIR=dist/releases
-PACKAGE=org.sqlunet.browser.oewn
+PACKAGE=org.sqlunet.browser.ewn
 AAB=browseroewn
 
 source define_colors.sh

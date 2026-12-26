@@ -42,7 +42,7 @@ android {
     namespace = "org.sqlunet.browser.oewn"
 
     defaultConfig {
-        applicationId = "org.sqlunet.browser.oewn"
+        applicationId = "org.sqlunet.browser.ewn"
         versionCode = libs.versions.versionCode.get().toInt()
         versionName = libs.versions.versionName.get() as String?
         minSdk = libs.versions.minSdk.get().toInt()
