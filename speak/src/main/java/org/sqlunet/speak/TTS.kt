@@ -62,7 +62,7 @@ class TTS(context: Context?, written: String, ipa: String, locale: Locale?, voic
                     tts.shutdown()
                 }
 
-                @Deprecated("Deprecated in Java")
+                @Deprecated("Deprecated in Java", ReplaceWith($$"Log.e(TAG, \"error $utteranceId\")", "android.util.Log", "org.sqlunet.speak.TTS.Companion.TAG"))
                 override fun onError(utteranceId: String) {
                     Log.e(TAG, "error $utteranceId")
                 }
