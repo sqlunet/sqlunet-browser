@@ -1,9 +1,5 @@
 #!/bin/bash
 
-#
-# Copyright (c) 2026. Bernard Bou
-#
-
 VERSION_CODE="$1"
 TRACK="$2"
 RELEASE_NAME="$3"
