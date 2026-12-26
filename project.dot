@@ -13,7 +13,7 @@ digraph {
   ":browsersn" [fillcolor="#baffc9"];
   ":browservn" [fillcolor="#baffc9"];
   ":browserwn" [fillcolor="#baffc9"];
-  ":browserwncommon" [fillcolor="#baffc9"];
+  ":browserwnbase" [fillcolor="#baffc9"];
   ":common" [fillcolor="#baffc9"];
   ":concurrency" [fillcolor="#baffc9"];
   ":db_oewn_asset" [fillcolor="#eeeeee"];
@@ -72,7 +72,7 @@ digraph {
   ":browser" -> ":bNC" [color=blue]
   ":browseroewn" -> ":test" [color=blue]
   ":browseroewn" -> ":dboewn_oewn_asset"
-  ":browseroewn" -> ":browserwncommon" [color=blue]
+  ":browseroewn" -> ":browserwnbase" [color=blue]
   ":browserfn" -> ":test" [color=blue]
   ":browserfn" -> ":dbfn_wn31_asset"
   ":browserfn" -> ":dbfn_oewn_asset"
@@ -118,18 +118,18 @@ digraph {
   ":browservn" -> ":propbank" [color=blue]
   ":browserwn" -> ":test" [color=blue]
   ":browserwn" -> ":dbwn_wn31_asset"
-  ":browserwn" -> ":browserwncommon" [color=blue]
-  ":browserwncommon" -> ":test" [color=blue]
-  ":browserwncommon" -> ":common"
-  ":browserwncommon" -> ":expandableListFragment"
-  ":browserwncommon" -> ":assetpacks"
-  ":browserwncommon" -> ":download"
-  ":browserwncommon" -> ":deploy"
-  ":browserwncommon" -> ":others"
-  ":browserwncommon" -> ":donate"
-  ":browserwncommon" -> ":xNet"
-  ":browserwncommon" -> ":wordNet"
-  ":browserwncommon" -> ":bNC"
+  ":browserwn" -> ":browserwnbase" [color=blue]
+  ":browserwnbase" -> ":test" [color=blue]
+  ":browserwnbase" -> ":common"
+  ":browserwnbase" -> ":expandableListFragment"
+  ":browserwnbase" -> ":assetpacks"
+  ":browserwnbase" -> ":download"
+  ":browserwnbase" -> ":deploy"
+  ":browserwnbase" -> ":others"
+  ":browserwnbase" -> ":donate"
+  ":browserwnbase" -> ":xNet"
+  ":browserwnbase" -> ":wordNet"
+  ":browserwnbase" -> ":bNC"
   ":common" -> ":expandableListFragment" [color=blue]
   ":common" -> ":concurrency" [color=blue]
   ":common" -> ":preference" [color=blue]

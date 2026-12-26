@@ -107,8 +107,8 @@ dependencies {
     implementation(platform(libs.kotlin.bom))
     implementation(kotlin("stdlib"))
     implementation(libs.core.ktx)
+    implementation(project(":browserwnbase"))
 
-    implementation(project(":browserwncommon"))
     implementation(project(":core"))
     implementation(project(":stub"))
     implementation(project(":common"))
@@ -123,9 +123,9 @@ dependencies {
 
     implementation(libs.appcompat) // for resources validation
     implementation(libs.preference.ktx)
-    implementation(libs.material) // for resource include
+    implementation(libs.material)
+    androidTestImplementation(project(":browserwnbase")) // for resource include
 
-    androidTestImplementation(project(":browserwncommon"))
     androidTestImplementation(project(":common"))
     androidTestImplementation(project(":xNet"))
     androidTestImplementation(project(":core"))

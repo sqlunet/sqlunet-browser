@@ -87,26 +87,26 @@
         <entry key="browservn/src/main/res/layout/fragment_xbrowse1.xml" value="0.2046875" />
         <entry key="browservn/src/main/res/layout/fragment_xbrowse1_browse2.xml" value="0.2046875" />
         <entry key="browserwn/src/main/res/layout/activity_other.xml" value="0.14739583333333334" />
-        <entry key="browserwncommon/src/main/res/layout/activity_browse.xml" value="0.14739583333333334" />
-        <entry key="browserwncommon/src/main/res/layout/activity_browse1.xml" value="0.21614583333333334" />
-        <entry key="browserwncommon/src/main/res/layout/activity_other.xml" value="0.14739583333333334" />
-        <entry key="browserwncommon/src/main/res/layout/activity_searchtext.xml" value="0.14739583333333334" />
-        <entry key="browserwncommon/src/main/res/layout/activity_status.xml" value="0.2046875" />
-        <entry key="browserwncommon/src/main/res/layout/activity_web.xml" value="0.2046875" />
-        <entry key="browserwncommon/src/main/res/layout/fragment_browse.xml" value="0.21614583333333334" />
-        <entry key="browserwncommon/src/main/res/layout/fragment_browse1.xml" value="0.2046875" />
-        <entry key="browserwncommon/src/main/res/layout/fragment_browse1_browse2.xml" value="0.2140625" />
-        <entry key="browserwncommon/src/main/res/layout/fragment_browse2.xml" value="0.2140625" />
-        <entry key="browserwncommon/src/main/res/layout/fragment_browse2_multi.xml" value="0.2375" />
-        <entry key="browserwncommon/src/main/res/layout/fragment_home.xml" value="0.25364583333333335" />
-        <entry key="browserwncommon/src/main/res/layout/fragment_searchtext.xml" value="0.19270833333333334" />
-        <entry key="browserwncommon/src/main/res/layout/fragment_status.xml" value="0.1359375" />
-        <entry key="browserwncommon/src/main/res/layout/item_selector.xml" value="0.25729166666666664" />
-        <entry key="browserwncommon/src/main/res/menu/browse.xml" value="0.23489583333333333" />
-        <entry key="browserwncommon/src/main/res/menu/main.xml" value="0.21979166666666666" />
-        <entry key="browserwncommon/src/main/res/xml/pref_assets.xml" value="0.22447916666666667" />
-        <entry key="browserwncommon/src/main/res/xml/pref_filter.xml" value="0.16485507246376813" />
-        <entry key="browserwncommon/src/main/res/xml/pref_headers.xml" value="0.1" />
+        <entry key="browserwnbase/src/main/res/layout/activity_browse.xml" value="0.14739583333333334" />
+        <entry key="browserwnbase/src/main/res/layout/activity_browse1.xml" value="0.21614583333333334" />
+        <entry key="browserwnbase/src/main/res/layout/activity_other.xml" value="0.14739583333333334" />
+        <entry key="browserwnbase/src/main/res/layout/activity_searchtext.xml" value="0.14739583333333334" />
+        <entry key="browserwnbase/src/main/res/layout/activity_status.xml" value="0.2046875" />
+        <entry key="browserwnbase/src/main/res/layout/activity_web.xml" value="0.2046875" />
+        <entry key="browserwnbase/src/main/res/layout/fragment_browse.xml" value="0.21614583333333334" />
+        <entry key="browserwnbase/src/main/res/layout/fragment_browse1.xml" value="0.2046875" />
+        <entry key="browserwnbase/src/main/res/layout/fragment_browse1_browse2.xml" value="0.2140625" />
+        <entry key="browserwnbase/src/main/res/layout/fragment_browse2.xml" value="0.2140625" />
+        <entry key="browserwnbase/src/main/res/layout/fragment_browse2_multi.xml" value="0.2375" />
+        <entry key="browserwnbase/src/main/res/layout/fragment_home.xml" value="0.25364583333333335" />
+        <entry key="browserwnbase/src/main/res/layout/fragment_searchtext.xml" value="0.19270833333333334" />
+        <entry key="browserwnbase/src/main/res/layout/fragment_status.xml" value="0.1359375" />
+        <entry key="browserwnbase/src/main/res/layout/item_selector.xml" value="0.25729166666666664" />
+        <entry key="browserwnbase/src/main/res/menu/browse.xml" value="0.23489583333333333" />
+        <entry key="browserwnbase/src/main/res/menu/main.xml" value="0.21979166666666666" />
+        <entry key="browserwnbase/src/main/res/xml/pref_assets.xml" value="0.22447916666666667" />
+        <entry key="browserwnbase/src/main/res/xml/pref_filter.xml" value="0.16485507246376813" />
+        <entry key="browserwnbase/src/main/res/xml/pref_headers.xml" value="0.1" />
         <entry key="common/src/main/res/layout/actionbar_custom.xml" value="0.22916666666666666" />
         <entry key="common/src/main/res/layout/activity_about.xml" value="0.2546875" />
         <entry key="common/src/main/res/layout/activity_assetload.xml" value="0.2546875" />

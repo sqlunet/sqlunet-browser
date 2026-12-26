@@ -12,7 +12,7 @@ H=..
 declare -A tasks
 tasks=(
 [xn]=browser
-[wn]=browserwncommon
+[wn]=browserwnbase
 [vn]=browservn
 [fn]=browserfn
 [sn]=browsersn
