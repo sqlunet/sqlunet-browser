@@ -12,6 +12,7 @@
 // ./gradlew projectDependencyGraph
 
 tasks.register('projectDependencyGraph') {
+    description = "get project dependency graph"
     doLast {
         def dot = new File(rootProject.rootDir, 'project.dot')
         dot.parentFile.mkdirs()
