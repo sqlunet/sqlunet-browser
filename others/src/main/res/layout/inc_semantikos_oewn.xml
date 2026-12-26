@@ -14,7 +14,7 @@
 		android:layout_height="wrap_content"
 		android:layout_gravity="center"
 		android:layout_marginTop="25dp"
-		android:contentDescription="@string/description_logo_semantikos_ewn"
+		android:contentDescription="@string/description_logo_semantikos_oewn"
 		android:gravity="center_horizontal"
 		android:padding="5dp"
 		android:src="@drawable/logo_semantikos_oewn"
@@ -27,7 +27,7 @@
 		android:layout_gravity="center"
 		android:gravity="center_horizontal"
 		android:padding="5dp"
-		android:text="@string/title_semantikos_ewn"
+		android:text="@string/title_semantikos_oewn"
 		android:textStyle="bold"
 		android:visibility="visible" />
 
@@ -38,7 +38,7 @@
 		android:layout_gravity="center"
 		android:gravity="center_horizontal"
 		android:padding="5dp"
-		android:text="@string/text_semantikos_ewn"
+		android:text="@string/text_semantikos_oewn"
 		android:visibility="visible" />
 
 	<ImageButton
@@ -48,7 +48,7 @@
 		android:layout_gravity="center_horizontal"
 		android:layout_marginTop="10dp"
 		android:background="@null"
-		android:contentDescription="@string/description_googleplay_semantikos_ewn"
+		android:contentDescription="@string/description_googleplay_semantikos_oewn"
 		android:src="@drawable/ic_googleplay"
 		android:visibility="visible" />
 
