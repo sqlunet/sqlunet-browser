@@ -21,8 +21,10 @@ AAB=browserfn
 source define_colors.sh
 
 echo -e "${Y}${PACKAGE}${Z}"
+source "$DEVTOOLS_HOME/python/.venv_googleplay_api/bin/activate"
 python googleplay_upload_aab.py \
 	${PACKAGE} \
 	"${RELEASE_NAME}" \
 	"${RECENT_CHANGES}" \
-	${DIR}/${AAB}-release.aab \
+	${DIR}/${AAB}-release.aab
+deactivate

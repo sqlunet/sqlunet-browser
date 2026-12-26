@@ -20,8 +20,10 @@ echo -en "${M}"
 ./find-version.sh
 echo -en "${Z}"
 
+source "$DEVTOOLS_HOME/python/.venv_googleplay_api/bin/activate"
 for p in ${packages}; do
 	echo -e "${YELLOW}${p}${RESET}"
 	python googleplay_list.py "${p}"
 	echo
 done
+deactivate

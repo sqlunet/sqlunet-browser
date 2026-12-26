@@ -36,6 +36,7 @@ echo "RECENT_CHANGES ${RECENT_CHANGES}"
 read -p "Are you sure? " -n 1 -r
 echo    # (optional) move to a new line
 if [[ $REPLY =~ ^[Yy]$ ]]; then
+  source "$DEVTOOLS_HOME/python/.venv_googleplay_api/bin/activate"
 	python googleplay_move.py \
 		"${PACKAGE}" \
 		"${TRACK}" \
@@ -43,4 +44,3 @@ if [[ $REPLY =~ ^[Yy]$ ]]; then
 		"${RECENT_CHANGES}" \
 		"${VERSION_CODE}"
 fi
-
