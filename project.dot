@@ -16,14 +16,14 @@ digraph {
   ":browserwncommon" [fillcolor="#baffc9"];
   ":common" [fillcolor="#baffc9"];
   ":concurrency" [fillcolor="#baffc9"];
-  ":db_ewn_asset" [fillcolor="#eeeeee"];
+  ":db_oewn_asset" [fillcolor="#eeeeee"];
   ":db_wn31_asset" [fillcolor="#eeeeee"];
-  ":dbewn_ewn_asset" [fillcolor="#eeeeee"];
-  ":dbfn_ewn_asset" [fillcolor="#eeeeee"];
+  ":dbewn_oewn_asset" [fillcolor="#eeeeee"];
+  ":dbfn_oewn_asset" [fillcolor="#eeeeee"];
   ":dbfn_wn31_asset" [fillcolor="#eeeeee"];
-  ":dbsn_ewn_asset" [fillcolor="#eeeeee"];
+  ":dbsn_oewn_asset" [fillcolor="#eeeeee"];
   ":dbsn_wn31_asset" [fillcolor="#eeeeee"];
-  ":dbvn_ewn_asset" [fillcolor="#eeeeee"];
+  ":dbvn_oewn_asset" [fillcolor="#eeeeee"];
   ":dbvn_wn31_asset" [fillcolor="#eeeeee"];
   ":dbwn_wn31_asset" [fillcolor="#eeeeee"];
   ":deploy" [fillcolor="#baffc9"];
@@ -53,7 +53,7 @@ digraph {
   ":bNC" -> ":xNet" [color=blue]
   ":browser" -> ":test" [color=blue]
   ":browser" -> ":db_wn31_asset"
-  ":browser" -> ":db_ewn_asset"
+  ":browser" -> ":db_oewn_asset"
   ":browser" -> ":common" [color=blue]
   ":browser" -> ":expandableListFragment" [color=blue]
   ":browser" -> ":assetpacks" [color=blue]
@@ -71,11 +71,11 @@ digraph {
   ":browser" -> ":predicateMatrix" [color=blue]
   ":browser" -> ":bNC" [color=blue]
   ":browserewn" -> ":test" [color=blue]
-  ":browserewn" -> ":dbewn_ewn_asset"
+  ":browserewn" -> ":dbewn_oewn_asset"
   ":browserewn" -> ":browserwncommon" [color=blue]
   ":browserfn" -> ":test" [color=blue]
   ":browserfn" -> ":dbfn_wn31_asset"
-  ":browserfn" -> ":dbfn_ewn_asset"
+  ":browserfn" -> ":dbfn_oewn_asset"
   ":browserfn" -> ":common" [color=blue]
   ":browserfn" -> ":expandableListFragment" [color=blue]
   ":browserfn" -> ":assetpacks" [color=blue]
@@ -88,7 +88,7 @@ digraph {
   ":browserfn" -> ":frameNet" [color=blue]
   ":browsersn" -> ":test" [color=blue]
   ":browsersn" -> ":dbsn_wn31_asset"
-  ":browsersn" -> ":dbsn_ewn_asset"
+  ":browsersn" -> ":dbsn_oewn_asset"
   ":browsersn" -> ":common" [color=blue]
   ":browsersn" -> ":expandableListFragment" [color=blue]
   ":browsersn" -> ":assetpacks" [color=blue]
@@ -103,7 +103,7 @@ digraph {
   ":browsersn" -> ":bNC" [color=blue]
   ":browservn" -> ":test" [color=blue]
   ":browservn" -> ":dbvn_wn31_asset"
-  ":browservn" -> ":dbvn_ewn_asset"
+  ":browservn" -> ":dbvn_oewn_asset"
   ":browservn" -> ":common" [color=blue]
   ":browservn" -> ":expandableListFragment" [color=blue]
   ":browservn" -> ":assetpacks" [color=blue]
