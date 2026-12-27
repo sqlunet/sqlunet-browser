@@ -25,6 +25,8 @@ fi
 whereto=$(readlink -m "${whereto}")
 
 pushd "${wherefrom}" > /dev/null || exit
+echo -n 'from '
+pwd
 mkdir -p "${whereto}"
 for f in *.svg; do
 	make_icon "${f}" 32 "${whereto}" h

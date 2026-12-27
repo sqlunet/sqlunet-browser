@@ -40,6 +40,9 @@ function make_png(){
 	local aspect=$3
 	local d="$4"
 	local suffix="$5"
+	# for f in $list; do
+	#   echo "$f ($(readlink -m "$f"))"
+	# done
 	mkdir -p "${d}"
 	if [ "${aspect}" == "" ]; then
 		aspect=h
@@ -65,6 +68,9 @@ function make_pngs(){
 	local r0=$2
 	local aspect=$3
 	local subdir=$4
+	# for f in $list; do
+	#   echo "$f ($(readlink -m "$f"))"
+	# done
 	make_seq "$r0"
 	declare -A res
 	local res=([mdpi]=$r0 [hdpi]=$r1 [xhdpi]=$r2 [xxhdpi]=$r3 [xxxhdpi]=$r4)
