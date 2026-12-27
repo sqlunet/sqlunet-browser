@@ -51,7 +51,7 @@ function make_png(){
 		if [ -e "${svg}" ]; then
 			local png="${svg%.svg}${suffix}.png"
 			echo -e -n " ${B}${aspect}${r}${Z} ${M}${svg}${Z} ${K}-> ${png}${Z}"
-			inkscape --export-type="png" --export-filename="${d}/${png}" -"${aspect}" "${r}" "${svg}" > /dev/null # 2> /dev/null
+			inkscape --export-type="png" --export-filename="${d}/${png}" -"${aspect}" "${r}" "${svg}" > /dev/null 2> /dev/null
 			if [ -e "${d}/${png}" ]; then
 				echo -e " ${GREEN}OK${Z}"
 			else
