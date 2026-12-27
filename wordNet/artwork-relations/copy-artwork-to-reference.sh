@@ -1,10 +1,19 @@
 #!/bin/bash
 
+set -Eeo pipefail
+on_err() {
+  local exit_code=$?
+  local line_no=${BASH_LINENO[0]}
+  local source_file=${BASH_SOURCE[1]}
+  echo "Error in ${source_file}, line ${line_no} (exit code: ${exit_code})."
+}
+trap on_err ERR
+
 source ./define_colors.sh
 source define_relations.sh
 
-thisdir="`dirname $(readlink -m $0)`"
-thisdir="$(readlink -m ${thisdir})"
+thisdir=$(dirname "$(readlink -m "$0")")
+thisdir="$(readlink -m "${thisdir}")"
 dirdest=../../common/reference/wordnet/relations/artwork
 dirsrc=composite
 
@@ -49,19 +58,22 @@ function process(){
   shift
   local p=$1
   shift
-  local args=$@
+  local args=$*
   for f in $args; do
     b=$(basename "${f}")
     t="$b"
     if [[ ${trans[${b}]+_} ]]; then
         t=${trans[${b}]}
     else
-       r=${b}
+        t=${b}
     fi
+    if [ -z "${t}" ]; then
+      continue
+      fi
     if [ -e "${dir}/${p}${t}.svg" ]; then
       cp "${dirsrc}/${b}.svg" "${dir}/${p}${t}.svg"
     else
-      echo -e "${R}not copied ${p}${t}${Z}"
+      echo -e "${R}${p}${t}.svg not overwritten${Z}"
     fi
   done
 }
