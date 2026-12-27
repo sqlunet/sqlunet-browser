@@ -1,5 +1,14 @@
 #!/bin/bash
 
+set -Eeo pipefail
+on_err() {
+  local exit_code=$?
+  local line_no=${BASH_LINENO[0]}
+  local source_file=${BASH_SOURCE[1]}
+  echo "Error in ${source_file}, line ${line_no} (exit code: ${exit_code})."
+}
+trap on_err ERR
+
 source define_colors.sh
 source define_relations.sh
 
@@ -14,7 +23,7 @@ function svg2png(){
 	local from="$2"
 	local to="$3"
 	echo -e ". ${B}${from} -> ${to}${Z} ${C}@${r}${Z}"
-	$INKSCAPE -h ${r} --export-filename "$(readlink -m ${to})" "$(readlink -m ${from})"
+	inkscape --export-type="png" --export-filename "$(readlink -m "${to}")" -h "${r}" "$(readlink -m "${from}")"
 }
 
 function list_svg2png(){
