@@ -1,12 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!--
-  ~ Copyright (c) 2026. Bernard Bou
-  -->
-
 <relations>
 
 <!--
-  ~ Copyright (c) 2019-2026. Bernard Bou
+  ~ Copyright (c) 2026. Bernard Bou
   -->
 
 <relation name="Hypernym" id="hypernym" type="semantic" inverse="hyponym" n="true" v="true">
@@ -113,7 +109,7 @@
 </relation>
 
 <!--
-  ~ Copyright (c) 2019-2026. Bernard Bou
+  ~ Copyright (c) 2026. Bernard Bou
   -->
 
 <relation name="Hyponym" id="hyponym" type="semantic" inverse="hypernym" n="true" v="true">
@@ -245,7 +241,7 @@
 
 
 <!--
-  ~ Copyright (c) 2019-2026. Bernard Bou
+  ~ Copyright (c) 2026. Bernard Bou
   -->
 
 <relation name="Holonym" id="holonym" type="semantic" inverse="meronym" n="true">
@@ -354,7 +350,7 @@
 </relation>
 
 <!--
-  ~ Copyright (c) 2019-2026. Bernard Bou
+  ~ Copyright (c) 2026. Bernard Bou
   -->
 
 <relation name="Meronym" id="meronym" type="semantic" inverse="holonym" n="true">
@@ -463,7 +459,7 @@
 </relation>
 
 <!--
-  ~ Copyright (c) 2019-2026. Bernard Bou
+  ~ Copyright (c) 2026. Bernard Bou
   -->
 
 <relation name="Direct antonym" id="antonym" type="lexical" inverse="antonym" symmetric="true" n="true" v="true" a="true" r="true">
@@ -624,7 +620,7 @@
 
 
 <!--
-  ~ Copyright (c) 2019-2026. Bernard Bou
+  ~ Copyright (c) 2026. Bernard Bou
   -->
 
 <relation name="Causes" id="causes" type="semantic" inverse="is caused by" v="true">
@@ -701,7 +697,7 @@
 
 
 <!--
-  ~ Copyright (c) 2019-2026. Bernard Bou
+  ~ Copyright (c) 2026. Bernard Bou
   -->
 
 <relation name="Is caused by" id="is_caused_by" type="semantic" inverse="causes" v="true">
@@ -778,7 +774,7 @@
 
 
 <!--
-  ~ Copyright (c) 2019-2026. Bernard Bou
+  ~ Copyright (c) 2026. Bernard Bou
   -->
 
 <relation name="Entails" id="entails" type="semantic" inverse="is entailed by" v="true">
@@ -890,12 +886,12 @@
 </relation>
 
 <!--
-  ~ Copyright (c) 2019-2026. Bernard Bou
+  ~ Copyright (c) 2026. Bernard Bou
   -->
 
 <relation name="Is entailed by" id="is_entailed_by" type="semantic" inverse="entails" v="true">
 
-  <img src="is entailed by.png"/>
+  <img src="is_entailed_by.png"/>
 
   <description>
     <span>Is entailed by</span>
@@ -999,12 +995,12 @@
     </example>
   </examples>
 
-  <see tag="is_caused_by"/>
+  <see tag="is caused by"/>
 
 </relation>
 
 <!--
-  ~ Copyright (c) 2019-2026. Bernard Bou
+  ~ Copyright (c) 2026. Bernard Bou
   -->
 
 <relation name="Verb Group" id="verb_group" type="semantic" inverse="verb_group" symmetric="true" v="true">
@@ -1060,7 +1056,7 @@
 </relation>
 
 <!--
-  ~ Copyright (c) 2019-2026. Bernard Bou
+  ~ Copyright (c) 2026. Bernard Bou
   -->
 
 <relation name="Similar" id="similar" type="semantic" inverse="similar" symmetric="true" a="true" s="true">
@@ -1152,7 +1148,7 @@
 
 
 <!--
-  ~ Copyright (c) 2019-2026. Bernard Bou
+  ~ Copyright (c) 2026. Bernard Bou
   -->
 
 <relation name="Attribute" id="attribute" type="semantic" inverse="attribute" symmetric="true" n="true" a="true">
@@ -1262,7 +1258,7 @@
 
 
 <!--
-  ~ Copyright (c) 2019-2026. Bernard Bou
+  ~ Copyright (c) 2026. Bernard Bou
   -->
 
 <relation name="Derivation" id="derivation" type="lexical" inverse="derivation" symmetric="true" n="true" v="true" a="true" r="true" s="true">
@@ -1326,7 +1322,7 @@
 
 
 <!--
-  ~ Copyright (c) 2019-2026. Bernard Bou
+  ~ Copyright (c) 2026. Bernard Bou
   -->
 
 <relation name="Derived from adjective" id="derivation_adj" type="lexical" r="true">
@@ -1375,7 +1371,7 @@
 
 
 <!--
-  ~ Copyright (c) 2019-2026. Bernard Bou
+  ~ Copyright (c) 2026. Bernard Bou
   -->
 
 <relation name="Participle" id="participle" type="lexical" v="true">
@@ -1428,7 +1424,7 @@
 
 
 <!--
-  ~ Copyright (c) 2019-2026. Bernard Bou
+  ~ Copyright (c) 2026. Bernard Bou
   -->
 
 <relation name="Pertainym" id="pertainym" type="lexical" a="true" r="true">
@@ -1517,7 +1513,7 @@
 
 
 <!--
-  ~ Copyright (c) 2019-2026. Bernard Bou
+  ~ Copyright (c) 2026. Bernard Bou
   -->
 
 <relation name="Also See" id="also" type="both" inverse="also" symmetric="true" v="true" a="true">
@@ -1607,7 +1603,7 @@
 
 
 <!--
-  ~ Copyright (c) 2019-2026. Bernard Bou
+  ~ Copyright (c) 2026. Bernard Bou
   -->
 
 <relation name="Domain" id="domain" type="both" inverse="has_domain" n="true" v="true" a="true" r="true" s="true">
@@ -1729,7 +1725,7 @@
 
 
 <!--
-  ~ Copyright (c) 2019-2026. Bernard Bou
+  ~ Copyright (c) 2026. Bernard Bou
   -->
 
 <relation name="Has domain" id="has_domain" type="both" inverse="domain" n="true" v="true" a="true" r="true" s="true">
