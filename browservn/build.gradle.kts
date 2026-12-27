@@ -54,7 +54,7 @@ android {
         // BuildConfig fields
         buildConfigField("int", "VERSION_CODE", "${libs.versions.versionCode.get().toInt()}")
         buildConfigField("String", "VERSION_NAME", "\"${libs.versions.versionName.get()}\"")
-        buildConfigField("boolean", "DROP_DATA", "false")
+        buildConfigField("boolean", "DROP_DATA", "true")
         buildConfigField("String", "BUILD_TIME", "\"$buildTime\"")
         buildConfigField("String", "GIT_HASH", "\"${getGitHash()}\"")
     }
