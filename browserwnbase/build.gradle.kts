@@ -15,7 +15,6 @@ android {
     defaultConfig {
         minSdk = libs.versions.minSdk.get().toInt()
         vectorDrawables.useSupportLibrary = true
-        multiDexEnabled = true
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
         // BuildConfig fields

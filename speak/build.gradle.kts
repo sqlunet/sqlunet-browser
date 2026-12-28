@@ -12,7 +12,6 @@ android {
 
     defaultConfig {
         minSdk = libs.versions.minSdk.get().toInt()
-        multiDexEnabled = true
         vectorDrawables.useSupportLibrary = true
     }
 
