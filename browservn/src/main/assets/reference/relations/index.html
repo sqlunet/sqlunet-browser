@@ -3,17 +3,17 @@
     <HEAD>
         <META http-equiv="Content-Type" content="text/html; charset=UTF-8">
         <TITLE>Relations</TITLE>
-        <LINK rel="stylesheet" type="text/css" href="relations.css">
+        <LINK href="relations.css" rel="stylesheet" type="text/css">
         <SCRIPT src="relations.js"></SCRIPT>
     </HEAD>
     <BODY>
         <DIV class="header">
-            <IMG class="menu" src="images/menu.png" alt="menu" onclick="javascript:menu();"><SPAN class="title">Relations</SPAN>
+            <IMG alt="menu" class="menu" onclick="javascript:menu();" src="images/menu.png"><SPAN class="title">Relations</SPAN>
         </DIV>
         <TABLE class="full-width">
             <TR class="full-width">
                 <TD class="totop">
-                    <DIV id="toc" class="toc">
+                    <DIV class="toc" id="toc">
                         <TABLE>
                             <TR class="selector" onclick="javascript:select('hypernym');">
                                 <TD><IMG src="images/hypernym.png" alt="Hypernym"></TD><TD>Hypernym</TD>
@@ -122,7 +122,7 @@
                 </TD><TD class="totop full-width">
                     <DIV class="main full-width">
                         <TABLE class="full-width">
-                            <TR class="relation full-width" name="relation" id="hypernym">
+                            <TR name="relation" class="relation full-width" id="hypernym">
                                 <TD class="full-width">
                                     <TABLE class="full-width">
                                         <TR class="full-width">
@@ -143,7 +143,7 @@
                                             <TD colspan="2">
                                                 <DIV class="logical">
                                                     <DIV class="def">
-                                                        <span><b>H</b> is a hypernym of <b>V</b></span> iff
+                                                        <span><b>H</b> is a hypernym of <b>V</b></span>iff
                                                     </DIV>
                                                     <DIV class="cond">
                                                         &rarr;<span><b>V</b> is a (kind of) <b>H</b> <i>(nouns)</i></span>
@@ -164,7 +164,7 @@
                                                     <TR>
                                                         <TD>
                                                             <DIV class="inverse">
-                                                                inverse: <A href="hyponym.html">hyponym</A> <IMG class="otherimage" src="images/hyponym.png">
+                                                                inverse:<A href="hyponym.html">hyponym</A><IMG class="otherimage" src="images/hyponym.png">
                                                             </DIV>
                                                         </TD>
                                                     </TR>
@@ -214,19 +214,19 @@
                                                             <TD class="from">slam</TD><TD class="rel"><IMG src="images/hypernym.png" alt="Hypernym"></TD><TD class="to">hit</TD><TD class="gloss">to slam is to hit in some manner</TD>
                                                         </TR>
                                                         <TR>
-                                                            <TD class="from">Dien Bien Phu</TD><TD class="rel"><IMG src="images/hypernym_instance.png" alt="Hypernym"></TD><TD class="to">siege</TD><TD class="gloss">instance hypernym</TD>
+                                                            <TD class="from">Dien Bien Phu</TD><TD class="rel"><IMG src="images/instance_hypernym.png" alt="Hypernym"></TD><TD class="to">siege</TD><TD class="gloss">instance hypernym</TD>
                                                         </TR>
                                                         <TR>
-                                                            <TD class="from">Korean war</TD><TD class="rel"><IMG src="images/hypernym_instance.png" alt="Hypernym"></TD><TD class="to">war</TD><TD class="gloss">instance hypernym</TD>
+                                                            <TD class="from">Korean war</TD><TD class="rel"><IMG src="images/instance_hypernym.png" alt="Hypernym"></TD><TD class="to">war</TD><TD class="gloss">instance hypernym</TD>
                                                         </TR>
                                                         <TR>
-                                                            <TD class="from">Chartres cathedral</TD><TD class="rel"><IMG src="images/hypernym_instance.png" alt="Hypernym"></TD><TD class="to">cathedral</TD><TD class="gloss">instance hypernym</TD>
+                                                            <TD class="from">Chartres cathedral</TD><TD class="rel"><IMG src="images/instance_hypernym.png" alt="Hypernym"></TD><TD class="to">cathedral</TD><TD class="gloss">instance hypernym</TD>
                                                         </TR>
                                                         <TR>
-                                                            <TD class="from">Carnegie Mellon University</TD><TD class="rel"><IMG src="images/hypernym_instance.png" alt="Hypernym"></TD><TD class="to">university</TD><TD class="gloss">instance hypernym</TD>
+                                                            <TD class="from">Carnegie Mellon University</TD><TD class="rel"><IMG src="images/instance_hypernym.png" alt="Hypernym"></TD><TD class="to">university</TD><TD class="gloss">instance hypernym</TD>
                                                         </TR>
                                                         <TR>
-                                                            <TD class="from">Mayflower</TD><TD class="rel"><IMG src="images/hypernym_instance.png" alt="Hypernym"></TD><TD class="to">ship</TD><TD class="gloss">instance hypernym</TD>
+                                                            <TD class="from">Mayflower</TD><TD class="rel"><IMG src="images/instance_hypernym.png" alt="Hypernym"></TD><TD class="to">ship</TD><TD class="gloss">instance hypernym</TD>
                                                         </TR>
                                                     </TABLE>
                                                 </DIV>
@@ -321,7 +321,7 @@
                                     </TABLE>
                                 </TD>
                             </TR>
-                            <TR class="relation full-width" name="relation" id="hyponym">
+                            <TR name="relation" class="relation full-width" id="hyponym">
                                 <TD class="full-width">
                                     <TABLE class="full-width">
                                         <TR class="full-width">
@@ -345,7 +345,7 @@
                                             <TD colspan="2">
                                                 <DIV class="logical">
                                                     <DIV class="def">
-                                                        <span><b>H</b> is a hyponym of <b>X</b></span> iff
+                                                        <span><b>H</b> is a hyponym of <b>X</b></span>iff
                                                     </DIV>
                                                     <DIV class="cond">
                                                         &rarr;<span><b>H</b> is a (kind of) <b>X</b></span>
@@ -353,7 +353,7 @@
                                                 </DIV>
                                                 <DIV class="logical">
                                                     <DIV class="def">
-                                                        <span><b>H</b> is a troponym of <b>X</b></span> iff
+                                                        <span><b>H</b> is a troponym of <b>X</b></span>iff
                                                     </DIV>
                                                     <DIV class="cond">
                                                         &rarr;<span>to <b>H</b> is to <b>X</b> in some manner </span>
@@ -371,7 +371,7 @@
                                                     <TR>
                                                         <TD>
                                                             <DIV class="inverse">
-                                                                inverse: <A href="hypernym.html">hypernym</A> <IMG class="otherimage" src="images/hypernym.png">
+                                                                inverse:<A href="hypernym.html">hypernym</A><IMG class="otherimage" src="images/hypernym.png">
                                                             </DIV>
                                                         </TD>
                                                     </TR>
@@ -424,13 +424,13 @@
                                                             <TD class="from">dissatisfaction</TD><TD class="rel"><IMG src="images/hyponym.png" alt="Hyponym"></TD><TD class="to">disappointment</TD><TD class="gloss">disappointment is a kind of dissatisfaction</TD>
                                                         </TR>
                                                         <TR>
-                                                            <TD class="from">group</TD><TD class="rel"><IMG src="images/hyponym_instance.png" alt="Hyponym"></TD><TD class="to">the Great Lakes</TD><TD class="gloss">instance hypernym</TD>
+                                                            <TD class="from">group</TD><TD class="rel"><IMG src="images/instance_hyponym.png" alt="Hyponym"></TD><TD class="to">the Great Lakes</TD><TD class="gloss">instance hypernym</TD>
                                                         </TR>
                                                         <TR>
-                                                            <TD class="from">evacuation</TD><TD class="rel"><IMG src="images/hyponym_instance.png" alt="Hyponym"></TD><TD class="to">Dunkirk</TD><TD class="gloss">instance hypernym</TD>
+                                                            <TD class="from">evacuation</TD><TD class="rel"><IMG src="images/instance_hyponym.png" alt="Hyponym"></TD><TD class="to">Dunkirk</TD><TD class="gloss">instance hypernym</TD>
                                                         </TR>
                                                         <TR>
-                                                            <TD class="from">revolution</TD><TD class="rel"><IMG src="images/hyponym_instance.png" alt="Hyponym"></TD><TD class="to">French revolution</TD><TD class="gloss">instance hypernym</TD>
+                                                            <TD class="from">revolution</TD><TD class="rel"><IMG src="images/instance_hyponym.png" alt="Hyponym"></TD><TD class="to">French revolution</TD><TD class="gloss">instance hypernym</TD>
                                                         </TR>
                                                         <TR>
                                                             <TD class="from">walk</TD><TD class="rel"><IMG src="images/hyponym.png" alt="Hyponym"></TD><TD class="to">amble</TD><TD class="gloss">to amble is to walk in some manner</TD>
@@ -549,7 +549,7 @@
                                     </TABLE>
                                 </TD>
                             </TR>
-                            <TR class="relation full-width" name="relation" id="holonym">
+                            <TR name="relation" class="relation full-width" id="holonym">
                                 <TD class="full-width">
                                     <TABLE class="full-width">
                                         <TR class="full-width">
@@ -570,7 +570,7 @@
                                             <TD colspan="2">
                                                 <DIV class="logical">
                                                     <DIV class="def">
-                                                        <span><b>W/O/C</b> is a holonym of <b>P/S/M</b></span> iff
+                                                        <span><b>W/O/C</b> is a holonym of <b>P/S/M</b></span>iff
                                                     </DIV>
                                                     <DIV class="cond">
                                                         &rarr;<span><b>P</b> is a part of <b>W</b></span>
@@ -594,7 +594,7 @@
                                                     <TR>
                                                         <TD>
                                                             <DIV class="inverse">
-                                                                inverse: <A href="meronym.html">meronym</A> <IMG class="otherimage" src="images/meronym.png">
+                                                                inverse:<A href="meronym.html">meronym</A><IMG class="otherimage" src="images/meronym.png">
                                                             </DIV>
                                                         </TD>
                                                     </TR>
@@ -623,28 +623,28 @@
                                                             <TD class="fromguide">part/substance/member</TD><TD></TD><TD class="toguide">whole/object/collection</TD><TD class="gloss"></TD>
                                                         </TR>
                                                         <TR>
-                                                            <TD class="from">wing</TD><TD class="rel"><IMG src="images/holonym_part.png" alt="Holonym"></TD><TD class="to">bird</TD><TD class="gloss">component-object</TD>
+                                                            <TD class="from">wing</TD><TD class="rel"><IMG src="images/part_holonym.png" alt="Holonym"></TD><TD class="to">bird</TD><TD class="gloss">component-object</TD>
                                                         </TR>
                                                         <TR>
-                                                            <TD class="from">mouth</TD><TD class="rel"><IMG src="images/holonym_part.png" alt="Holonym"></TD><TD class="to">face</TD><TD class="gloss">component-object</TD>
+                                                            <TD class="from">mouth</TD><TD class="rel"><IMG src="images/part_holonym.png" alt="Holonym"></TD><TD class="to">face</TD><TD class="gloss">component-object</TD>
                                                         </TR>
                                                         <TR>
-                                                            <TD class="from">arm</TD><TD class="rel"><IMG src="images/holonym_part.png" alt="Holonym"></TD><TD class="to">body</TD><TD class="gloss">component-object</TD>
+                                                            <TD class="from">arm</TD><TD class="rel"><IMG src="images/part_holonym.png" alt="Holonym"></TD><TD class="to">body</TD><TD class="gloss">component-object</TD>
                                                         </TR>
                                                         <TR>
-                                                            <TD class="from">handle</TD><TD class="rel"><IMG src="images/holonym_part.png" alt="Holonym"></TD><TD class="to">door</TD><TD class="gloss">object-component</TD>
+                                                            <TD class="from">handle</TD><TD class="rel"><IMG src="images/part_holonym.png" alt="Holonym"></TD><TD class="to">door</TD><TD class="gloss">object-component</TD>
                                                         </TR>
                                                         <TR>
-                                                            <TD class="from">branch</TD><TD class="rel"><IMG src="images/holonym_part.png" alt="Holonym"></TD><TD class="to">tree</TD><TD class="gloss">component-object</TD>
+                                                            <TD class="from">branch</TD><TD class="rel"><IMG src="images/part_holonym.png" alt="Holonym"></TD><TD class="to">tree</TD><TD class="gloss">component-object</TD>
                                                         </TR>
                                                         <TR>
-                                                            <TD class="from">tree</TD><TD class="rel"><IMG src="images/holonym_member.png" alt="Holonym"></TD><TD class="to">forest</TD><TD class="gloss">member-collection</TD>
+                                                            <TD class="from">tree</TD><TD class="rel"><IMG src="images/member_holonym.png" alt="Holonym"></TD><TD class="to">forest</TD><TD class="gloss">member-collection</TD>
                                                         </TR>
                                                         <TR>
-                                                            <TD class="from">oxygen</TD><TD class="rel"><IMG src="images/holonym_substance.png" alt="Holonym"></TD><TD class="to">air</TD><TD class="gloss">substance-object</TD>
+                                                            <TD class="from">oxygen</TD><TD class="rel"><IMG src="images/substance_holonym.png" alt="Holonym"></TD><TD class="to">air</TD><TD class="gloss">substance-object</TD>
                                                         </TR>
                                                         <TR>
-                                                            <TD class="from">cellulose</TD><TD class="rel"><IMG src="images/holonym_substance.png" alt="Holonym"></TD><TD class="to">paper</TD><TD class="gloss">substance-object</TD>
+                                                            <TD class="from">cellulose</TD><TD class="rel"><IMG src="images/substance_holonym.png" alt="Holonym"></TD><TD class="to">paper</TD><TD class="gloss">substance-object</TD>
                                                         </TR>
                                                         <TR>
                                                             <TD class="from">adolescence</TD><TD class="rel"><IMG src="images/holonym.png" alt="Holonym"></TD><TD class="to">growing up</TD><TD class="gloss">phase-process</TD>
@@ -694,7 +694,7 @@
                                     </TABLE>
                                 </TD>
                             </TR>
-                            <TR class="relation full-width" name="relation" id="meronym">
+                            <TR name="relation" class="relation full-width" id="meronym">
                                 <TD class="full-width">
                                     <TABLE class="full-width">
                                         <TR class="full-width">
@@ -715,7 +715,7 @@
                                             <TD colspan="2">
                                                 <DIV class="logical">
                                                     <DIV class="def">
-                                                        <span><b>P/S/M</b> is a meronym of <b>W/O/C</b></span> iff
+                                                        <span><b>P/S/M</b> is a meronym of <b>W/O/C</b></span>iff
                                                     </DIV>
                                                     <DIV class="cond">
                                                         &rarr;<span><b>P</b> is a part of <b>W</b></span>
@@ -739,7 +739,7 @@
                                                     <TR>
                                                         <TD>
                                                             <DIV class="inverse">
-                                                                inverse: <A href="holonym.html">holonym</A> <IMG class="otherimage" src="images/holonym.png">
+                                                                inverse:<A href="holonym.html">holonym</A><IMG class="otherimage" src="images/holonym.png">
                                                             </DIV>
                                                         </TD>
                                                     </TR>
@@ -768,28 +768,28 @@
                                                             <TD class="fromguide">whole/object/collection</TD><TD></TD><TD class="toguide">part/substance/member</TD><TD class="gloss"></TD>
                                                         </TR>
                                                         <TR>
-                                                            <TD class="from">bird</TD><TD class="rel"><IMG src="images/meronym_part.png" alt="Meronym"></TD><TD class="to">wing</TD><TD class="gloss">object-component</TD>
+                                                            <TD class="from">bird</TD><TD class="rel"><IMG src="images/part_meronym.png" alt="Meronym"></TD><TD class="to">wing</TD><TD class="gloss">object-component</TD>
                                                         </TR>
                                                         <TR>
-                                                            <TD class="from">face</TD><TD class="rel"><IMG src="images/meronym_part.png" alt="Meronym"></TD><TD class="to">mouth</TD><TD class="gloss">object-component</TD>
+                                                            <TD class="from">face</TD><TD class="rel"><IMG src="images/part_meronym.png" alt="Meronym"></TD><TD class="to">mouth</TD><TD class="gloss">object-component</TD>
                                                         </TR>
                                                         <TR>
-                                                            <TD class="from">body</TD><TD class="rel"><IMG src="images/meronym_part.png" alt="Meronym"></TD><TD class="to">arm</TD><TD class="gloss">object-component</TD>
+                                                            <TD class="from">body</TD><TD class="rel"><IMG src="images/part_meronym.png" alt="Meronym"></TD><TD class="to">arm</TD><TD class="gloss">object-component</TD>
                                                         </TR>
                                                         <TR>
-                                                            <TD class="from">door</TD><TD class="rel"><IMG src="images/meronym_part.png" alt="Meronym"></TD><TD class="to">handle</TD><TD class="gloss">object-component</TD>
+                                                            <TD class="from">door</TD><TD class="rel"><IMG src="images/part_meronym.png" alt="Meronym"></TD><TD class="to">handle</TD><TD class="gloss">object-component</TD>
                                                         </TR>
                                                         <TR>
-                                                            <TD class="from">tree</TD><TD class="rel"><IMG src="images/meronym_part.png" alt="Meronym"></TD><TD class="to">branch</TD><TD class="gloss">object-component</TD>
+                                                            <TD class="from">tree</TD><TD class="rel"><IMG src="images/part_meronym.png" alt="Meronym"></TD><TD class="to">branch</TD><TD class="gloss">object-component</TD>
                                                         </TR>
                                                         <TR>
-                                                            <TD class="from">forest</TD><TD class="rel"><IMG src="images/meronym_member.png" alt="Meronym"></TD><TD class="to">tree</TD><TD class="gloss">collection-member</TD>
+                                                            <TD class="from">forest</TD><TD class="rel"><IMG src="images/member_meronym.png" alt="Meronym"></TD><TD class="to">tree</TD><TD class="gloss">collection-member</TD>
                                                         </TR>
                                                         <TR>
-                                                            <TD class="from">air</TD><TD class="rel"><IMG src="images/meronym_substance.png" alt="Meronym"></TD><TD class="to">oxygen</TD><TD class="gloss">object-substance</TD>
+                                                            <TD class="from">air</TD><TD class="rel"><IMG src="images/substance_meronym.png" alt="Meronym"></TD><TD class="to">oxygen</TD><TD class="gloss">object-substance</TD>
                                                         </TR>
                                                         <TR>
-                                                            <TD class="from">olive oil</TD><TD class="rel"><IMG src="images/meronym_substance.png" alt="Meronym"></TD><TD class="to">olive</TD><TD class="gloss">object-substance</TD>
+                                                            <TD class="from">olive oil</TD><TD class="rel"><IMG src="images/substance_meronym.png" alt="Meronym"></TD><TD class="to">olive</TD><TD class="gloss">object-substance</TD>
                                                         </TR>
                                                         <TR>
                                                             <TD class="from">cake</TD><TD class="rel"><IMG src="images/meronym.png" alt="Meronym"></TD><TD class="to">slice</TD><TD class="gloss">mass-portion</TD>
@@ -839,7 +839,7 @@
                                     </TABLE>
                                 </TD>
                             </TR>
-                            <TR class="relation full-width" name="relation" id="antonym">
+                            <TR name="relation" class="relation full-width" id="antonym">
                                 <TD class="full-width">
                                     <TABLE class="full-width">
                                         <TR class="full-width">
@@ -875,7 +875,7 @@
                                                     <TR>
                                                         <TD>
                                                             <DIV class="inverse">
-                                                                inverse: <A href="antonym.html">antonym</A> <IMG class="otherimage" src="images/antonym.png">
+                                                                inverse:<A href="antonym.html">antonym</A><IMG class="otherimage" src="images/antonym.png">
                                                             </DIV>
                                                         </TD>
                                                     </TR>
@@ -883,7 +883,7 @@
                                                         <TD>
                                                             <DIV class="see">
                                                                 <DIV class="see">
-                                                                     (among adjectives) see: <A href="similar.html">similar</A> <IMG class="inline-image" src="images/similar.png" alt="similar">
+                                                                    (among adjectives)see:<A href="similar.html">similar</A><IMG class="inline-image" src="images/similar.png" alt="similar">
                                                                 </DIV>
                                                             </DIV>
                                                         </TD>
@@ -1054,7 +1054,7 @@
                                     </TABLE>
                                 </TD>
                             </TR>
-                            <TR class="relation full-width" name="relation" id="causes">
+                            <TR name="relation" class="relation full-width" id="causes">
                                 <TD class="full-width">
                                     <TABLE class="full-width">
                                         <TR class="full-width">
@@ -1075,7 +1075,7 @@
                                             <TD colspan="2">
                                                 <DIV class="logical">
                                                     <DIV class="def">
-                                                        <span>A verb <b>C</b> causes <b>R</b></span> iff
+                                                        <span>A verb <b>C</b> causes <b>R</b></span>iff
                                                     </DIV>
                                                     <DIV class="cond">
                                                         &rarr;<span><b>C</b> denotes the causation of the state or activity referred to by <b>R</b></span>
@@ -1093,7 +1093,7 @@
                                                     <TR>
                                                         <TD>
                                                             <DIV class="inverse">
-                                                                inverse: <A href="is caused by.html">is caused by</A> <IMG class="otherimage" src="images/is caused by.png">
+                                                                inverse:<A href="is caused by.html">is caused by</A><IMG class="otherimage" src="images/is caused by.png">
                                                             </DIV>
                                                         </TD>
                                                     </TR>
@@ -1101,7 +1101,7 @@
                                                         <TD>
                                                             <DIV class="see">
                                                                 <DIV class="see">
-                                                                      see: <A href="entails.html">entails</A> <IMG class="inline-image" src="images/entails.png" alt="entails">
+                                                                    see:<A href="entails.html">entails</A><IMG class="inline-image" src="images/entails.png" alt="entails">
                                                                 </DIV>
                                                             </DIV>
                                                         </TD>
@@ -1179,7 +1179,7 @@
                                     </TABLE>
                                 </TD>
                             </TR>
-                            <TR class="relation full-width" name="relation" id="is_caused_by">
+                            <TR name="relation" class="relation full-width" id="is_caused_by">
                                 <TD class="full-width">
                                     <TABLE class="full-width">
                                         <TR class="full-width">
@@ -1200,7 +1200,7 @@
                                             <TD colspan="2">
                                                 <DIV class="logical">
                                                     <DIV class="def">
-                                                        <span>A verb <b>R</b> is caused by <b>C</b></span> iff
+                                                        <span>A verb <b>R</b> is caused by <b>C</b></span>iff
                                                     </DIV>
                                                     <DIV class="cond">
                                                         &rarr;<span><b>C</b> denotes the causation of the state or activity referred to by <b>R</b></span>
@@ -1218,7 +1218,7 @@
                                                     <TR>
                                                         <TD>
                                                             <DIV class="inverse">
-                                                                inverse: <A href="causes.html">causes</A> <IMG class="otherimage" src="images/causes.png">
+                                                                inverse:<A href="causes.html">causes</A><IMG class="otherimage" src="images/causes.png">
                                                             </DIV>
                                                         </TD>
                                                     </TR>
@@ -1226,7 +1226,7 @@
                                                         <TD>
                                                             <DIV class="see">
                                                                 <DIV class="see">
-                                                                      see: <A href="is entailed by.html">is entailed by</A> <IMG class="inline-image" src="images/is entailed by.png" alt="is entailed by">
+                                                                    see:<A href="is entailed by.html">is entailed by</A><IMG class="inline-image" src="images/is entailed by.png" alt="is entailed by">
                                                                 </DIV>
                                                             </DIV>
                                                         </TD>
@@ -1304,7 +1304,7 @@
                                     </TABLE>
                                 </TD>
                             </TR>
-                            <TR class="relation full-width" name="relation" id="entails">
+                            <TR name="relation" class="relation full-width" id="entails">
                                 <TD class="full-width">
                                     <TABLE class="full-width">
                                         <TR class="full-width">
@@ -1325,7 +1325,7 @@
                                             <TD colspan="2">
                                                 <DIV class="logical">
                                                     <DIV class="def">
-                                                        <span>A verb <b>A</b> entails <b>E</b></span> iff
+                                                        <span>A verb <b>A</b> entails <b>E</b></span>iff
                                                     </DIV>
                                                     <DIV class="cond">
                                                         &rarr;<span><b>A</b> cannot be done unless <b>E</b> is, or has been, done</span>
@@ -1346,7 +1346,7 @@
                                                     <TR>
                                                         <TD>
                                                             <DIV class="inverse">
-                                                                inverse: <A href="is entailed by.html">is entailed by</A> <IMG class="otherimage" src="images/is entailed by.png">
+                                                                inverse:<A href="is entailed by.html">is entailed by</A><IMG class="otherimage" src="images/is entailed by.png">
                                                             </DIV>
                                                         </TD>
                                                     </TR>
@@ -1354,7 +1354,7 @@
                                                         <TD>
                                                             <DIV class="see">
                                                                 <DIV class="see">
-                                                                      see: <A href="causes.html">causes</A> <IMG class="inline-image" src="images/causes.png" alt="causes">
+                                                                    see:<A href="causes.html">causes</A><IMG class="inline-image" src="images/causes.png" alt="causes">
                                                                 </DIV>
                                                             </DIV>
                                                         </TD>
@@ -1474,7 +1474,7 @@
                                     </TABLE>
                                 </TD>
                             </TR>
-                            <TR class="relation full-width" name="relation" id="is_entailed_by">
+                            <TR name="relation" class="relation full-width" id="is_entailed_by">
                                 <TD class="full-width">
                                     <TABLE class="full-width">
                                         <TR class="full-width">
@@ -1495,7 +1495,7 @@
                                             <TD colspan="2">
                                                 <DIV class="logical">
                                                     <DIV class="def">
-                                                        <span>A verb <b>E</b> is entailed by<b>A</b></span> iff
+                                                        <span>A verb <b>E</b> is entailed by<b>A</b></span>iff
                                                     </DIV>
                                                     <DIV class="cond">
                                                         &rarr;<span><b>A</b> cannot be done unless <b>E</b> is, or has been, done</span>
@@ -1516,7 +1516,7 @@
                                                     <TR>
                                                         <TD>
                                                             <DIV class="inverse">
-                                                                inverse: <A href="entails.html">entails</A> <IMG class="otherimage" src="images/entails.png">
+                                                                inverse:<A href="entails.html">entails</A><IMG class="otherimage" src="images/entails.png">
                                                             </DIV>
                                                         </TD>
                                                     </TR>
@@ -1524,7 +1524,7 @@
                                                         <TD>
                                                             <DIV class="see">
                                                                 <DIV class="see">
-                                                                      see: <A href="is caused by.html">is caused by</A> <IMG class="inline-image" src="images/is caused by.png" alt="is caused by">
+                                                                    see:<A href="is caused by.html">is caused by</A><IMG class="inline-image" src="images/is caused by.png" alt="is caused by">
                                                                 </DIV>
                                                             </DIV>
                                                         </TD>
@@ -1644,7 +1644,7 @@
                                     </TABLE>
                                 </TD>
                             </TR>
-                            <TR class="relation full-width" name="relation" id="verb_group">
+                            <TR name="relation" class="relation full-width" id="verb_group">
                                 <TD class="full-width">
                                     <TABLE class="full-width">
                                         <TR class="full-width">
@@ -1675,7 +1675,7 @@
                                                     <TR>
                                                         <TD>
                                                             <DIV class="inverse">
-                                                                inverse: <A href="verb_group.html">verb_group</A> <IMG class="otherimage" src="images/verb_group.png">
+                                                                inverse:<A href="verb_group.html">verb_group</A><IMG class="otherimage" src="images/verb_group.png">
                                                             </DIV>
                                                         </TD>
                                                     </TR>
@@ -1748,7 +1748,7 @@
                                     </TABLE>
                                 </TD>
                             </TR>
-                            <TR class="relation full-width" name="relation" id="similar">
+                            <TR name="relation" class="relation full-width" id="similar">
                                 <TD class="full-width">
                                     <TABLE class="full-width">
                                         <TR class="full-width">
@@ -1778,7 +1778,7 @@
                                                     <TR>
                                                         <TD>
                                                             <DIV class="inverse">
-                                                                inverse: <A href="similar.html">similar</A> <IMG class="otherimage" src="images/similar.png">
+                                                                inverse:<A href="similar.html">similar</A><IMG class="otherimage" src="images/similar.png">
                                                             </DIV>
                                                         </TD>
                                                     </TR>
@@ -1905,7 +1905,7 @@
                                     </TABLE>
                                 </TD>
                             </TR>
-                            <TR class="relation full-width" name="relation" id="attribute">
+                            <TR name="relation" class="relation full-width" id="attribute">
                                 <TD class="full-width">
                                     <TABLE class="full-width">
                                         <TR class="full-width">
@@ -1935,7 +1935,7 @@
                                                     <TR>
                                                         <TD>
                                                             <DIV class="inverse">
-                                                                inverse: <A href="attribute.html">attribute</A> <IMG class="otherimage" src="images/attribute.png">
+                                                                inverse:<A href="attribute.html">attribute</A><IMG class="otherimage" src="images/attribute.png">
                                                             </DIV>
                                                         </TD>
                                                     </TR>
@@ -2080,7 +2080,7 @@
                                     </TABLE>
                                 </TD>
                             </TR>
-                            <TR class="relation full-width" name="relation" id="derivation">
+                            <TR name="relation" class="relation full-width" id="derivation">
                                 <TD class="full-width">
                                     <TABLE class="full-width">
                                         <TR class="full-width">
@@ -2110,7 +2110,7 @@
                                                     <TR>
                                                         <TD>
                                                             <DIV class="inverse">
-                                                                inverse: <A href="derivation.html">derivation</A> <IMG class="otherimage" src="images/derivation.png">
+                                                                inverse:<A href="derivation.html">derivation</A><IMG class="otherimage" src="images/derivation.png">
                                                             </DIV>
                                                         </TD>
                                                     </TR>
@@ -2195,7 +2195,7 @@
                                     </TABLE>
                                 </TD>
                             </TR>
-                            <TR class="relation full-width" name="relation" id="derivation_adj">
+                            <TR name="relation" class="relation full-width" id="derivation_adj">
                                 <TD class="full-width">
                                     <TABLE class="full-width">
                                         <TR class="full-width">
@@ -2281,7 +2281,7 @@
                                     </TABLE>
                                 </TD>
                             </TR>
-                            <TR class="relation full-width" name="relation" id="participle">
+                            <TR name="relation" class="relation full-width" id="participle">
                                 <TD class="full-width">
                                     <TABLE class="full-width">
                                         <TR class="full-width">
@@ -2373,7 +2373,7 @@
                                     </TABLE>
                                 </TD>
                             </TR>
-                            <TR class="relation full-width" name="relation" id="pertainym">
+                            <TR name="relation" class="relation full-width" id="pertainym">
                                 <TD class="full-width">
                                     <TABLE class="full-width">
                                         <TR class="full-width">
@@ -2519,7 +2519,7 @@
                                     </TABLE>
                                 </TD>
                             </TR>
-                            <TR class="relation full-width" name="relation" id="also">
+                            <TR name="relation" class="relation full-width" id="also">
                                 <TD class="full-width">
                                     <TABLE class="full-width">
                                         <TR class="full-width">
@@ -2549,7 +2549,7 @@
                                                     <TR>
                                                         <TD>
                                                             <DIV class="inverse">
-                                                                inverse: <A href="also.html">also</A> <IMG class="otherimage" src="images/also.png">
+                                                                inverse:<A href="also.html">also</A><IMG class="otherimage" src="images/also.png">
                                                             </DIV>
                                                         </TD>
                                                     </TR>
@@ -2667,7 +2667,7 @@
                                     </TABLE>
                                 </TD>
                             </TR>
-                            <TR class="relation full-width" name="relation" id="domain">
+                            <TR name="relation" class="relation full-width" id="domain">
                                 <TD class="full-width">
                                     <TABLE class="full-width">
                                         <TR class="full-width">
@@ -2697,7 +2697,7 @@
                                                     <TR>
                                                         <TD>
                                                             <DIV class="inverse">
-                                                                inverse: <A href="has_domain.html">has_domain</A> <IMG class="otherimage" src="images/has_domain.png">
+                                                                inverse:<A href="has_domain.html">has_domain</A><IMG class="otherimage" src="images/has_domain.png">
                                                             </DIV>
                                                         </TD>
                                                     </TR>
@@ -2720,43 +2720,43 @@
                                                             <TD class="fromguide">domain</TD><TD></TD><TD class="toguide">has domain</TD><TD class="gloss"></TD>
                                                         </TR>
                                                         <TR>
-                                                            <TD class="from">judaism</TD><TD class="rel"><IMG src="images/domain_topic.png" alt="Domain"></TD><TD class="to">mitzvah</TD><TD class="gloss">domain topic</TD>
+                                                            <TD class="from">judaism</TD><TD class="rel"><IMG src="images/topic_domain.png" alt="Domain"></TD><TD class="to">mitzvah</TD><TD class="gloss">domain topic</TD>
                                                         </TR>
                                                         <TR>
-                                                            <TD class="from">biology</TD><TD class="rel"><IMG src="images/domain_topic.png" alt="Domain"></TD><TD class="to">cell</TD><TD class="gloss">domain topic</TD>
+                                                            <TD class="from">biology</TD><TD class="rel"><IMG src="images/topic_domain.png" alt="Domain"></TD><TD class="to">cell</TD><TD class="gloss">domain topic</TD>
                                                         </TR>
                                                         <TR>
-                                                            <TD class="from">botany</TD><TD class="rel"><IMG src="images/domain_topic.png" alt="Domain"></TD><TD class="to">plant</TD><TD class="gloss">domain topic</TD>
+                                                            <TD class="from">botany</TD><TD class="rel"><IMG src="images/topic_domain.png" alt="Domain"></TD><TD class="to">plant</TD><TD class="gloss">domain topic</TD>
                                                         </TR>
                                                         <TR>
-                                                            <TD class="from">Britain</TD><TD class="rel"><IMG src="images/domain_region.png" alt="Domain"></TD><TD class="to">zebra crossing</TD><TD class="gloss">domain region</TD>
+                                                            <TD class="from">Britain</TD><TD class="rel"><IMG src="images/region_domain.png" alt="Domain"></TD><TD class="to">zebra crossing</TD><TD class="gloss">domain region</TD>
                                                         </TR>
                                                         <TR>
-                                                            <TD class="from">Britain</TD><TD class="rel"><IMG src="images/domain_region.png" alt="Domain"></TD><TD class="to">tramcar</TD><TD class="gloss">domain region</TD>
+                                                            <TD class="from">Britain</TD><TD class="rel"><IMG src="images/region_domain.png" alt="Domain"></TD><TD class="to">tramcar</TD><TD class="gloss">domain region</TD>
                                                         </TR>
                                                         <TR>
-                                                            <TD class="from">Britain</TD><TD class="rel"><IMG src="images/domain_region.png" alt="Domain"></TD><TD class="to">centre</TD><TD class="gloss">domain region</TD>
+                                                            <TD class="from">Britain</TD><TD class="rel"><IMG src="images/region_domain.png" alt="Domain"></TD><TD class="to">centre</TD><TD class="gloss">domain region</TD>
                                                         </TR>
                                                         <TR>
-                                                            <TD class="from">Australia</TD><TD class="rel"><IMG src="images/domain_region.png" alt="Domain"></TD><TD class="to">walkabout</TD><TD class="gloss">domain region</TD>
+                                                            <TD class="from">Australia</TD><TD class="rel"><IMG src="images/region_domain.png" alt="Domain"></TD><TD class="to">walkabout</TD><TD class="gloss">domain region</TD>
                                                         </TR>
                                                         <TR>
-                                                            <TD class="from">South Africa</TD><TD class="rel"><IMG src="images/domain_region.png" alt="Domain"></TD><TD class="to">trek</TD><TD class="gloss">domain region</TD>
+                                                            <TD class="from">South Africa</TD><TD class="rel"><IMG src="images/region_domain.png" alt="Domain"></TD><TD class="to">trek</TD><TD class="gloss">domain region</TD>
                                                         </TR>
                                                         <TR>
-                                                            <TD class="from">Scotland</TD><TD class="rel"><IMG src="images/domain_region.png" alt="Domain"></TD><TD class="to">curling</TD><TD class="gloss">domain region</TD>
+                                                            <TD class="from">Scotland</TD><TD class="rel"><IMG src="images/region_domain.png" alt="Domain"></TD><TD class="to">curling</TD><TD class="gloss">domain region</TD>
                                                         </TR>
                                                         <TR>
-                                                            <TD class="from">acronym</TD><TD class="rel"><IMG src="images/domain_usage.png" alt="Domain"></TD><TD class="to">snafu</TD>
+                                                            <TD class="from">acronym</TD><TD class="rel"><IMG src="images/usage_domain.png" alt="Domain"></TD><TD class="to">snafu</TD>
                                                         </TR>
                                                         <TR>
-                                                            <TD class="from">neutralization</TD><TD class="rel"><IMG src="images/domain_usage.png" alt="Domain"></TD><TD class="to">euphemism</TD>
+                                                            <TD class="from">neutralization</TD><TD class="rel"><IMG src="images/usage_domain.png" alt="Domain"></TD><TD class="to">euphemism</TD>
                                                         </TR>
                                                         <TR>
-                                                            <TD class="from">trademark</TD><TD class="rel"><IMG src="images/domain_usage.png" alt="Domain"></TD><TD class="to">Scrabble</TD>
+                                                            <TD class="from">trademark</TD><TD class="rel"><IMG src="images/usage_domain.png" alt="Domain"></TD><TD class="to">Scrabble</TD>
                                                         </TR>
                                                         <TR>
-                                                            <TD class="from">trademark</TD><TD class="rel"><IMG src="images/domain_usage.png" alt="Domain"></TD><TD class="to">Band Aid</TD>
+                                                            <TD class="from">trademark</TD><TD class="rel"><IMG src="images/usage_domain.png" alt="Domain"></TD><TD class="to">Band Aid</TD>
                                                         </TR>
                                                     </TABLE>
                                                 </DIV>
@@ -2860,7 +2860,7 @@
                                     </TABLE>
                                 </TD>
                             </TR>
-                            <TR class="relation full-width" name="relation" id="has_domain">
+                            <TR name="relation" class="relation full-width" id="has_domain">
                                 <TD class="full-width">
                                     <TABLE class="full-width">
                                         <TR class="full-width">
@@ -2890,7 +2890,7 @@
                                                     <TR>
                                                         <TD>
                                                             <DIV class="inverse">
-                                                                inverse: <A href="domain.html">domain</A> <IMG class="otherimage" src="images/domain.png">
+                                                                inverse:<A href="domain.html">domain</A><IMG class="otherimage" src="images/domain.png">
                                                             </DIV>
                                                         </TD>
                                                     </TR>
@@ -2913,46 +2913,46 @@
                                                             <TD class="fromguide">has domain</TD><TD></TD><TD class="toguide">domain</TD><TD class="gloss"></TD>
                                                         </TR>
                                                         <TR>
-                                                            <TD class="from">marinate</TD><TD class="rel"><IMG src="images/has_domain_topic.png" alt="Has domain"></TD><TD class="to">cooking</TD><TD class="gloss">domain topic</TD>
+                                                            <TD class="from">marinate</TD><TD class="rel"><IMG src="images/topic_has_domain.png" alt="Has domain"></TD><TD class="to">cooking</TD><TD class="gloss">domain topic</TD>
                                                         </TR>
                                                         <TR>
-                                                            <TD class="from">reduce</TD><TD class="rel"><IMG src="images/has_domain_topic.png" alt="Has domain"></TD><TD class="to">cooking</TD><TD class="gloss">domain topic</TD>
+                                                            <TD class="from">reduce</TD><TD class="rel"><IMG src="images/topic_has_domain.png" alt="Has domain"></TD><TD class="to">cooking</TD><TD class="gloss">domain topic</TD>
                                                         </TR>
                                                         <TR>
-                                                            <TD class="from">bake</TD><TD class="rel"><IMG src="images/has_domain_topic.png" alt="Has domain"></TD><TD class="to">cooking</TD><TD class="gloss">domain topic</TD>
+                                                            <TD class="from">bake</TD><TD class="rel"><IMG src="images/topic_has_domain.png" alt="Has domain"></TD><TD class="to">cooking</TD><TD class="gloss">domain topic</TD>
                                                         </TR>
                                                         <TR>
-                                                            <TD class="from">souse</TD><TD class="rel"><IMG src="images/has_domain_topic.png" alt="Has domain"></TD><TD class="to">cooking</TD><TD class="gloss">domain topic</TD>
+                                                            <TD class="from">souse</TD><TD class="rel"><IMG src="images/topic_has_domain.png" alt="Has domain"></TD><TD class="to">cooking</TD><TD class="gloss">domain topic</TD>
                                                         </TR>
                                                         <TR>
-                                                            <TD class="from">sing</TD><TD class="rel"><IMG src="images/has_domain_topic.png" alt="Has domain"></TD><TD class="to">music</TD><TD class="gloss">domain topic</TD>
+                                                            <TD class="from">sing</TD><TD class="rel"><IMG src="images/topic_has_domain.png" alt="Has domain"></TD><TD class="to">music</TD><TD class="gloss">domain topic</TD>
                                                         </TR>
                                                         <TR>
-                                                            <TD class="from">psalm</TD><TD class="rel"><IMG src="images/has_domain_topic.png" alt="Has domain"></TD><TD class="to">music</TD><TD class="gloss">domain topic</TD>
+                                                            <TD class="from">psalm</TD><TD class="rel"><IMG src="images/topic_has_domain.png" alt="Has domain"></TD><TD class="to">music</TD><TD class="gloss">domain topic</TD>
                                                         </TR>
                                                         <TR>
-                                                            <TD class="from">hymn</TD><TD class="rel"><IMG src="images/has_domain_topic.png" alt="Has domain"></TD><TD class="to">music</TD><TD class="gloss">domain topic</TD>
+                                                            <TD class="from">hymn</TD><TD class="rel"><IMG src="images/topic_has_domain.png" alt="Has domain"></TD><TD class="to">music</TD><TD class="gloss">domain topic</TD>
                                                         </TR>
                                                         <TR>
-                                                            <TD class="from">choir</TD><TD class="rel"><IMG src="images/has_domain_topic.png" alt="Has domain"></TD><TD class="to">music</TD><TD class="gloss">domain topic</TD>
+                                                            <TD class="from">choir</TD><TD class="rel"><IMG src="images/topic_has_domain.png" alt="Has domain"></TD><TD class="to">music</TD><TD class="gloss">domain topic</TD>
                                                         </TR>
                                                         <TR>
-                                                            <TD class="from">chili con carne</TD><TD class="rel"><IMG src="images/has_domain_region.png" alt="Has domain"></TD><TD class="to">Mexico</TD><TD class="gloss">domain region</TD>
+                                                            <TD class="from">chili con carne</TD><TD class="rel"><IMG src="images/region_has_domain.png" alt="Has domain"></TD><TD class="to">Mexico</TD><TD class="gloss">domain region</TD>
                                                         </TR>
                                                         <TR>
-                                                            <TD class="from">taco</TD><TD class="rel"><IMG src="images/has_domain_region.png" alt="Has domain"></TD><TD class="to">Mexico</TD><TD class="gloss">domain region</TD>
+                                                            <TD class="from">taco</TD><TD class="rel"><IMG src="images/region_has_domain.png" alt="Has domain"></TD><TD class="to">Mexico</TD><TD class="gloss">domain region</TD>
                                                         </TR>
                                                         <TR>
-                                                            <TD class="from">burrito</TD><TD class="rel"><IMG src="images/has_domain_region.png" alt="Has domain"></TD><TD class="to">Mexico</TD><TD class="gloss">domain region</TD>
+                                                            <TD class="from">burrito</TD><TD class="rel"><IMG src="images/region_has_domain.png" alt="Has domain"></TD><TD class="to">Mexico</TD><TD class="gloss">domain region</TD>
                                                         </TR>
                                                         <TR>
-                                                            <TD class="from">motel</TD><TD class="rel"><IMG src="images/has_domain_usage.png" alt="Has domain"></TD><TD class="to">portmanteau word</TD>
+                                                            <TD class="from">motel</TD><TD class="rel"><IMG src="images/usage_has_domain.png" alt="Has domain"></TD><TD class="to">portmanteau word</TD>
                                                         </TR>
                                                         <TR>
-                                                            <TD class="from">high jinx</TD><TD class="rel"><IMG src="images/has_domain_usage.png" alt="Has domain"></TD><TD class="to">plural</TD>
+                                                            <TD class="from">high jinx</TD><TD class="rel"><IMG src="images/usage_has_domain.png" alt="Has domain"></TD><TD class="to">plural</TD>
                                                         </TR>
                                                         <TR>
-                                                            <TD class="from">like clockwork</TD><TD class="rel"><IMG src="images/has_domain_usage.png" alt="Has domain"></TD><TD class="to">idiom</TD>
+                                                            <TD class="from">like clockwork</TD><TD class="rel"><IMG src="images/usage_has_domain.png" alt="Has domain"></TD><TD class="to">idiom</TD>
                                                         </TR>
                                                     </TABLE>
                                                 </DIV>
@@ -3053,7 +3053,7 @@
                                     </TABLE>
                                 </TD>
                             </TR>
-                            <TR class="relation full-width" name="relation" id="collocation">
+                            <TR name="relation" class="relation full-width" id="collocation">
                                 <TD class="full-width">
                                     <TABLE class="full-width">
                                         <TR class="full-width">
@@ -3083,7 +3083,7 @@
                                                     <TR>
                                                         <TD>
                                                             <DIV class="inverse">
-                                                                inverse: <A href="collocation.html">collocation</A> <IMG class="otherimage" src="images/collocation.png">
+                                                                inverse:<A href="collocation.html">collocation</A><IMG class="otherimage" src="images/collocation.png">
                                                             </DIV>
                                                         </TD>
                                                     </TR>
@@ -3156,7 +3156,7 @@
                                     </TABLE>
                                 </TD>
                             </TR>
-                            <TR class="relation full-width" name="relation" id="role_agent">
+                            <TR name="relation" class="relation full-width" id="role_agent">
                                 <TD class="full-width">
                                     <TABLE class="full-width">
                                         <TR class="full-width">
@@ -3231,7 +3231,7 @@
                                     </TABLE>
                                 </TD>
                             </TR>
-                            <TR class="relation full-width" name="relation" id="role_body_part">
+                            <TR name="relation" class="relation full-width" id="role_body_part">
                                 <TD class="full-width">
                                     <TABLE class="full-width">
                                         <TR class="full-width">
@@ -3306,7 +3306,7 @@
                                     </TABLE>
                                 </TD>
                             </TR>
-                            <TR class="relation full-width" name="relation" id="role_by_means_of">
+                            <TR name="relation" class="relation full-width" id="role_by_means_of">
                                 <TD class="full-width">
                                     <TABLE class="full-width">
                                         <TR class="full-width">
@@ -3381,7 +3381,7 @@
                                     </TABLE>
                                 </TD>
                             </TR>
-                            <TR class="relation full-width" name="relation" id="role_destination">
+                            <TR name="relation" class="relation full-width" id="role_destination">
                                 <TD class="full-width">
                                     <TABLE class="full-width">
                                         <TR class="full-width">
@@ -3456,7 +3456,7 @@
                                     </TABLE>
                                 </TD>
                             </TR>
-                            <TR class="relation full-width" name="relation" id="role_event">
+                            <TR name="relation" class="relation full-width" id="role_event">
                                 <TD class="full-width">
                                     <TABLE class="full-width">
                                         <TR class="full-width">
@@ -3530,7 +3530,7 @@
                                     </TABLE>
                                 </TD>
                             </TR>
-                            <TR class="relation full-width" name="relation" id="role_instrument">
+                            <TR name="relation" class="relation full-width" id="role_instrument">
                                 <TD class="full-width">
                                     <TABLE class="full-width">
                                         <TR class="full-width">
@@ -3605,7 +3605,7 @@
                                     </TABLE>
                                 </TD>
                             </TR>
-                            <TR class="relation full-width" name="relation" id="role_location">
+                            <TR name="relation" class="relation full-width" id="role_location">
                                 <TD class="full-width">
                                     <TABLE class="full-width">
                                         <TR class="full-width">
@@ -3680,7 +3680,7 @@
                                     </TABLE>
                                 </TD>
                             </TR>
-                            <TR class="relation full-width" name="relation" id="role_material">
+                            <TR name="relation" class="relation full-width" id="role_material">
                                 <TD class="full-width">
                                     <TABLE class="full-width">
                                         <TR class="full-width">
@@ -3755,7 +3755,7 @@
                                     </TABLE>
                                 </TD>
                             </TR>
-                            <TR class="relation full-width" name="relation" id="role_property">
+                            <TR name="relation" class="relation full-width" id="role_property">
                                 <TD class="full-width">
                                     <TABLE class="full-width">
                                         <TR class="full-width">
@@ -3830,7 +3830,7 @@
                                     </TABLE>
                                 </TD>
                             </TR>
-                            <TR class="relation full-width" name="relation" id="role_result">
+                            <TR name="relation" class="relation full-width" id="role_result">
                                 <TD class="full-width">
                                     <TABLE class="full-width">
                                         <TR class="full-width">
@@ -3905,7 +3905,7 @@
                                     </TABLE>
                                 </TD>
                             </TR>
-                            <TR class="relation full-width" name="relation" id="role_state">
+                            <TR name="relation" class="relation full-width" id="role_state">
                                 <TD class="full-width">
                                     <TABLE class="full-width">
                                         <TR class="full-width">
@@ -3980,7 +3980,7 @@
                                     </TABLE>
                                 </TD>
                             </TR>
-                            <TR class="relation full-width" name="relation" id="role_undergoer">
+                            <TR name="relation" class="relation full-width" id="role_undergoer">
                                 <TD class="full-width">
                                     <TABLE class="full-width">
                                         <TR class="full-width">
@@ -4055,7 +4055,7 @@
                                     </TABLE>
                                 </TD>
                             </TR>
-                            <TR class="relation full-width" name="relation" id="role_uses">
+                            <TR name="relation" class="relation full-width" id="role_uses">
                                 <TD class="full-width">
                                     <TABLE class="full-width">
                                         <TR class="full-width">
@@ -4130,7 +4130,7 @@
                                     </TABLE>
                                 </TD>
                             </TR>
-                            <TR class="relation full-width" name="relation" id="role_vehicle">
+                            <TR name="relation" class="relation full-width" id="role_vehicle">
                                 <TD class="full-width">
                                     <TABLE class="full-width">
                                         <TR class="full-width">
