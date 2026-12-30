@@ -11,10 +11,11 @@ trap on_err ERR
 
 #$1==:browser: :browserfn: :browservn: :browserwn: :browseroewn: :browsersn: or null
 
-function rungradle()
-{
+WARNINGS='--warning-mode all'
+
+function rungradle(){
         export JAVA_HOME=/mnt/data/devtools/jdk-17
-        ./gradlew "$@"
+        ./gradlew $WARNINGS "$@"
 }
 
 # start
