@@ -11,7 +11,7 @@ export verb="causes is_caused_by entails is_entailed_by verb_group"
 export adj="similar attribute"
 export deriv="derivation derivation_adj participle pertainym"
 export both="also"
-export domain="domain has_domain domain_topic has_domain_topic domain_region has_domain_region is_exemplified_by exemplifies"
+export domain="domain has_domain domain_topic has_domain_topic domain_region has_domain_region domain_usage has_domain_usage is_exemplified_by exemplifies"
 export role="role_agent role_body_part role_by_means_of role_destination role_event role_instrument role_location role_material role_property role_result role_state role_undergoer role_uses role_vehicle"
 export collocation="collocation"
 
