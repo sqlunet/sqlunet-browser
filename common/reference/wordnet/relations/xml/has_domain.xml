@@ -116,14 +116,17 @@
     <example scope="usage">
       <from>motel</from>
       <to>portmanteau word</to>
+      <gloss>domain usage</gloss>
     </example>
     <example scope="usage">
       <from>high jinx</from>
       <to>plural</to>
+      <gloss>domain usage</gloss>
     </example>
     <example scope="usage">
       <from>like clockwork</from>
       <to>idiom</to>
+      <gloss>domain usage</gloss>
     </example>
 
   </examples>

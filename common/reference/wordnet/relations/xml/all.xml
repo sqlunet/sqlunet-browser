@@ -1606,13 +1606,22 @@
   ~ Copyright (c) 2026. Bernard Bou
   -->
 
-<relation name="Domain" id="domain" type="both" inverse="has_domain" n="true" v="true" a="true" r="true" s="true">
+<relation
+    name="Domain"
+    a="true"
+    id="domain"
+    inverse="has_domain"
+    n="true"
+    r="true"
+    s="true"
+    type="both"
+    v="true">
 
-  <img src="domain.png"/>
+    <img src="domain.png" />
 
-  <description>
-    <span>Domain of synset.</span>
-    <!-- @formatter:off -->
+    <description>
+        <span>Domain of synset.</span>
+        <!-- @formatter:off -->
     <ul>
       <li>A concept which is a Topic, Region or Usage pointer of a given concept.</li>
       <li>A concept which is the scientific category pointer of a given concept.</li>
@@ -1626,100 +1635,104 @@
       <li><b>Is Exemplified By</b> is a relation between two concepts where Concept B is a type of Concept A, such as idiom, honorific or classifier. The name was changed from "Domain - USAGE".</li>
     </ul>
     <!-- @formatter:on -->
-  </description>
+    </description>
 
-  <phrases>
-    <phrase>
-      <span>is domain for</span>
-    </phrase>
-    <phrase scope="topic">
-      <span>categorizes</span>
-    </phrase>
-    <phrase scope="topic">
-      <span>categorizes</span>
-    </phrase>
-    <phrase scope="region">
-      <span>is a domain region of</span>
-    </phrase>
-    <phrase scope="usage">
-      <span>is exemplified by</span>
-    </phrase>
-  </phrases>
+    <phrases>
+        <phrase>
+            <span>is domain for</span>
+        </phrase>
+        <phrase scope="topic">
+            <span>categorizes</span>
+        </phrase>
+        <phrase scope="topic">
+            <span>categorizes</span>
+        </phrase>
+        <phrase scope="region">
+            <span>is a domain region of</span>
+        </phrase>
+        <phrase scope="usage">
+            <span>is exemplified by</span>
+        </phrase>
+    </phrases>
 
-  <guides>
-    <guide>
-      <from>domain</from>
-      <to>has domain</to>
-      <gloss/>
-    </guide>
-  </guides>
+    <guides>
+        <guide>
+            <from>domain</from>
+            <to>has domain</to>
+            <gloss />
+        </guide>
+    </guides>
 
-  <examples>
-    <example scope="topic">
-      <from>judaism</from>
-      <to>mitzvah</to>
-      <gloss>domain topic</gloss>
-    </example>
-    <example scope="topic">
-      <from>biology</from>
-      <to>cell</to>
-      <gloss>domain topic</gloss>
-    </example>
-    <example scope="topic">
-      <from>botany</from>
-      <to>plant</to>
-      <gloss>domain topic</gloss>
-    </example>
+    <examples>
+        <example scope="topic">
+            <from>judaism</from>
+            <to>mitzvah</to>
+            <gloss>domain topic</gloss>
+        </example>
+        <example scope="topic">
+            <from>biology</from>
+            <to>cell</to>
+            <gloss>domain topic</gloss>
+        </example>
+        <example scope="topic">
+            <from>botany</from>
+            <to>plant</to>
+            <gloss>domain topic</gloss>
+        </example>
 
-    <example scope="region">
-      <from>Britain</from>
-      <to>zebra crossing</to>
-      <gloss>domain region</gloss>
-    </example>
-    <example scope="region">
-      <from>Britain</from>
-      <to>tramcar</to>
-      <gloss>domain region</gloss>
-    </example>
-    <example scope="region">
-      <to>centre</to>
-      <from>Britain</from>
-      <gloss>domain region</gloss>
-    </example>
-    <example scope="region">
-      <from>Australia</from>
-      <to>walkabout</to>
-      <gloss>domain region</gloss>
-    </example>
-    <example scope="region">
-      <from>South Africa</from>
-      <to>trek</to>
-      <gloss>domain region</gloss>
-    </example>
-    <example scope="region">
-      <from>Scotland</from>
-      <to>curling</to>
-      <gloss>domain region</gloss>
-    </example>
+        <example scope="region">
+            <from>Britain</from>
+            <to>zebra crossing</to>
+            <gloss>domain region</gloss>
+        </example>
+        <example scope="region">
+            <from>Britain</from>
+            <to>tramcar</to>
+            <gloss>domain region</gloss>
+        </example>
+        <example scope="region">
+            <to>centre</to>
+            <from>Britain</from>
+            <gloss>domain region</gloss>
+        </example>
+        <example scope="region">
+            <from>Australia</from>
+            <to>walkabout</to>
+            <gloss>domain region</gloss>
+        </example>
+        <example scope="region">
+            <from>South Africa</from>
+            <to>trek</to>
+            <gloss>domain region</gloss>
+        </example>
+        <example scope="region">
+            <from>Scotland</from>
+            <to>curling</to>
+            <gloss>domain region</gloss>
+        </example>
 
-    <example scope="usage">
-      <from>acronym</from>
-      <to>snafu</to>
-    </example>
-    <example scope="usage">
-      <from>neutralization</from>
-      <to>euphemism</to>
-    </example>
-    <example scope="usage">
-      <from>trademark</from>
-      <to>Scrabble</to>
-    </example>
-    <example scope="usage">
-      <from>trademark</from>
-      <to>Band Aid</to>
-    </example>
+        <example scope="usage">
+            <from>acronym</from>
+            <to>snafu</to>
+            <gloss>domain usage</gloss>
+        </example>
+        <example scope="usage">
+            <from>neutralization</from>
+            <to>euphemism</to>
+            <gloss>domain usage</gloss>
+        </example>
+        <example scope="usage">
+            <from>trademark</from>
+            <to>Scrabble</to>
+            <gloss>domain usage</gloss>
+        </example>
+        <example scope="usage">
+            <from>trademark</from>
+            <to>Band Aid</to>
+            <gloss>domain usage</gloss>
+        </example>
 
-  </examples>
+    </examples>
 
 </relation>
 
@@ -1840,14 +1853,17 @@
     <example scope="usage">
       <from>motel</from>
       <to>portmanteau word</to>
+      <gloss>domain usage</gloss>
     </example>
     <example scope="usage">
       <from>high jinx</from>
       <to>plural</to>
+      <gloss>domain usage</gloss>
     </example>
     <example scope="usage">
       <from>like clockwork</from>
       <to>idiom</to>
+      <gloss>domain usage</gloss>
     </example>
 
   </examples>
