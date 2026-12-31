@@ -51,6 +51,8 @@ domain_region
 has_domain_region
 domain_term
 has_domain_term
+domain_usage
+has_domain_usage
 exemplifies
 is_exemplified_by"
 

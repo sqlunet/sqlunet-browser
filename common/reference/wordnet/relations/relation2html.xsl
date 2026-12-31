@@ -386,11 +386,11 @@
     <xsl:template match="guide">
         <TR>
             <!-- @formatter:off -->
-      <TD class="fromguide"><xsl:value-of select="./from/text()"/></TD>
-      <TD/>
-      <TD class="toguide"><xsl:value-of select="./to/text()"/></TD>
-      <xsl:apply-templates select="./gloss"/>
-      <!-- @formatter:on -->
+            <TD class="fromguide"><xsl:value-of select="./from/text()"/></TD>
+            <TD/>
+            <TD class="toguide"><xsl:value-of select="./to/text()"/></TD>
+            <xsl:apply-templates select="./gloss"/>
+            <!-- @formatter:on -->
         </TR>
     </xsl:template>
 
@@ -410,10 +410,10 @@
                 <xsl:for-each select="../../examples/example[@scope=$scope]">
                     <TR>
                         <!-- @formatter:off -->
-            <TD class='fromphrase'><xsl:value-of select="./from"/></TD>
-            <TD class='relphrase'><xsl:copy-of select="$relationphrase"/></TD>
-            <TD class='tophrase'><xsl:value-of select="./to"/></TD>
-            <!-- @formatter:on -->
+                        <TD class='fromphrase'><xsl:value-of select="./from"/></TD>
+                        <TD class='relphrase'><xsl:copy-of select="$relationphrase"/></TD>
+                        <TD class='tophrase'><xsl:value-of select="./to"/></TD>
+                        <!-- @formatter:on -->
                     </TR>
                 </xsl:for-each>
             </xsl:when>
@@ -444,12 +444,24 @@
     <xsl:template name="get-image">
         <xsl:param name="tag" />
         <xsl:param name="scope" />
-        <xsl:if test="$scope">
-            <xsl:value-of select="$scope" />
-            <xsl:text>_</xsl:text>
-        </xsl:if>
-        <xsl:value-of select="$tag" />
-        <xsl:text>.png</xsl:text>
+        <xsl:choose>
+            <xsl:when test="$scope = ''">
+                <xsl:value-of select="$tag" />
+                <xsl:text>.png</xsl:text>
+            </xsl:when>
+            <xsl:when test="contains('|region|topic|usage|', concat('|', $scope, '|'))">
+                <xsl:value-of select="$tag" />
+                <xsl:text>_</xsl:text>
+                <xsl:value-of select="$scope" />
+                <xsl:text>.png</xsl:text>
+            </xsl:when>
+            <xsl:otherwise> <!-- instance, substance, part, member -->
+                <xsl:value-of select="$scope" />
+                <xsl:text>_</xsl:text>
+                <xsl:value-of select="$tag" />
+                <xsl:text>.png</xsl:text>
+            </xsl:otherwise>
+        </xsl:choose>
     </xsl:template>
 
     <xsl:template name="make-image">
