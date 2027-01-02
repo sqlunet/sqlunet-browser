@@ -456,7 +456,7 @@
                 <xsl:text>.png</xsl:text>
             </xsl:when>
             <xsl:when test="contains('|substance|part|member|', concat('|', $scope, '|'))">
-                <xsl:value-of select="substring($tag,0,4)"/>
+                <xsl:value-of select="substring($tag,1,4)"/>
                 <xsl:text>_</xsl:text>
                 <xsl:value-of select="$scope" />
                 <xsl:text>.png</xsl:text>
