@@ -21,12 +21,12 @@ enum class RelationReference(
     HYPONYM("hyponym"), // 1
     HYPERNYM_INSTANCE("instance hypernym"), // 2
     HYPONYM_INSTANCE("instance hyponym"), // 3
-    HOLONYM_MEMBER("member holonym"), // 4
-    HOLONYM_SUBSTANCE("substance holonym"), // 5
-    HOLONYM_PART("part holonym"), // 6
-    MERONYM_MEMBER("member meronym"), // 7
-    MERONYM_SUBSTANCE("substance meronym"), // 8
-    MERONYM_PART("part meronym"), // 9
+    HOLONYM_MEMBER("holo member"), // 4
+    HOLONYM_SUBSTANCE("holo substance"), // 5
+    HOLONYM_PART("holo part"), // 6
+    MERONYM_MEMBER("mero member"), // 7
+    MERONYM_SUBSTANCE("mero substance"), // 8
+    MERONYM_PART("mero part"), // 9
 
     ENTAILS("entails"), // 10
     CAUSES("causes"), // 11

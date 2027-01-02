@@ -230,7 +230,7 @@
 
 	<!-- semantic -->
 	<xsl:template
-		match="wn:hypernym|wn:hyponym|wn:instance_hypernym|wn:instance_hyponym|wn:part_meronym|wn:part_holonym|wn:substance_meronym|wn:substance_holonym|wn:member_meronym|wn:member_holonym|wn:entails|wn:is_entailed_by|wn:causes|wn:is_caused_by|wn:similar|wn:attribute">
+		match="wn:hypernym|wn:hyponym|wn:instance_hypernym|wn:instance_hyponym|wn:mero_part|wn:holo_part|wn:mero_substance|wn:holo_substance|wn:mero_member|wn:holo_member|wn:entails|wn:is_entailed_by|wn:causes|wn:is_caused_by|wn:similar|wn:attribute">
 		<xsl:call-template name="_relation">
 			<xsl:with-param name="type" select="name()" />
 			<xsl:with-param name="relationclass" select="'[sem]'" />

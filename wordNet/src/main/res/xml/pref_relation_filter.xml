@@ -38,43 +38,43 @@
 			app:persist="true" />
 
 		<org.sqlunet.preference.BitAggregatePreference
-			android:key="pref_member_holonym"
-			android:title="@string/pref_title_holonym_member"
+			android:key="pref_holo_member"
+			android:title="@string/pref_title_holo_member"
 			app:aggregateKey="pref_relation_filter"
 			app:index="4"
 			app:icon="@drawable/holo_member"
 			app:persist="true" />
 		<org.sqlunet.preference.BitAggregatePreference
-			android:key="pref_substance_holonym"
-			android:title="@string/pref_title_holonym_substance"
+			android:key="pref_holo_substance"
+			android:title="@string/pref_title_holo_substance"
 			app:aggregateKey="pref_relation_filter"
 			app:index="5"
 			app:icon="@drawable/holo_substance"
 			app:persist="true" />
 		<org.sqlunet.preference.BitAggregatePreference
-			android:key="pref_part_holonym"
-			android:title="@string/pref_title_holonym_part"
+			android:key="pref_holo_part"
+			android:title="@string/pref_title_holo_part"
 			app:aggregateKey="pref_relation_filter"
 			app:index="6"
 			app:icon="@drawable/holo_part"
 			app:persist="true" />
 		<org.sqlunet.preference.BitAggregatePreference
-			android:key="pref_member_meronym"
-			android:title="@string/pref_title_meronym_member"
+			android:key="pref_mero_member"
+			android:title="@string/pref_title_mero_member"
 			app:aggregateKey="pref_relation_filter"
 			app:index="7"
 			app:icon="@drawable/mero_member"
 			app:persist="true" />
 		<org.sqlunet.preference.BitAggregatePreference
-			android:key="pref_substance_meronym"
-			android:title="@string/pref_title_meronym_substance"
+			android:key="pref_mero_substance"
+			android:title="@string/pref_title_mero_substance"
 			app:aggregateKey="pref_relation_filter"
 			app:index="8"
-			app:icon="@drawable/mer_substance"
+			app:icon="@drawable/mero_substance"
 			app:persist="true" />
 		<org.sqlunet.preference.BitAggregatePreference
-			android:key="pref_part_meronym"
-			android:title="@string/pref_title_meronym_part"
+			android:key="pref_mero_part"
+			android:title="@string/pref_title_mero_part"
 			app:aggregateKey="pref_relation_filter"
 			app:index="9"
 			app:icon="@drawable/mero_part"

@@ -75,12 +75,12 @@
 			<xs:enumeration value='hyponym' />
 			<xs:enumeration value='instance hypernym' />
 			<xs:enumeration value='instance hyponym' />
-			<xs:enumeration value='part holonym' />
-			<xs:enumeration value='part meronym' />
-			<xs:enumeration value='member holonym' />
-			<xs:enumeration value='member meronym' />
-			<xs:enumeration value='substance holonym' />
-			<xs:enumeration value='substance meronym' />
+			<xs:enumeration value='holo part' />
+			<xs:enumeration value='mero part' />
+			<xs:enumeration value='holo member' />
+			<xs:enumeration value='mero member' />
+			<xs:enumeration value='holo substance' />
+			<xs:enumeration value='mero substance' />
 			<xs:enumeration value='entails' />
 			<xs:enumeration value='is entailed by' />
 			<xs:enumeration value='causes' />
@@ -97,8 +97,8 @@
 			<xs:enumeration value='has domain topic' />
 			<xs:enumeration value='domain region' />
 			<xs:enumeration value='has domain region' />
+            <xs:enumeration value='is exemplified by' />
 			<xs:enumeration value='exemplifies' />
-			<xs:enumeration value='is exemplified by' />
 			<xs:enumeration value='domain' />
 			<xs:enumeration value='member' />
 			<xs:enumeration value='other' />
@@ -224,19 +224,19 @@
 
 	<xs:element name='instance_hyponym' type="semrelationType" />
 
-	<xs:element name='member_holonym' type="semrelationType" />
+	<xs:element name='holo_member' type="semrelationType" />
 
-	<xs:element name='substance_holonym' type="semrelationType" />
+	<xs:element name='holo_substance' type="semrelationType" />
 
-	<xs:element name='part_holonym' type="semrelationType" />
+	<xs:element name='holo_part' type="semrelationType" />
 
 	<xs:element name='holonym' type="semrelationType" />
 
-	<xs:element name='member_meronym' type="semrelationType" />
+	<xs:element name='mero_member' type="semrelationType" />
 
-	<xs:element name='substance_meronym' type="semrelationType" />
+	<xs:element name='mero_substance' type="semrelationType" />
 
-	<xs:element name='part_meronym' type="semrelationType" />
+	<xs:element name='mero_part' type="semrelationType" />
 
 	<xs:element name='meronym' type="semrelationType" />
 
@@ -285,12 +285,12 @@
 				<xs:element minOccurs='0' ref='hyponym' />
 				<xs:element minOccurs='0' ref='instance_hypernym' />
 				<xs:element minOccurs='0' ref='instance_hyponym' />
-				<xs:element minOccurs='0' ref='part_holonym' />
-				<xs:element minOccurs='0' ref='part_meronym' />
-				<xs:element minOccurs='0' ref='member_holonym' />
-				<xs:element minOccurs='0' ref='member_meronym' />
-				<xs:element minOccurs='0' ref='substance_holonym' />
-				<xs:element minOccurs='0' ref='substance_meronym' />
+				<xs:element minOccurs='0' ref='holo_part' />
+				<xs:element minOccurs='0' ref='mero_part' />
+				<xs:element minOccurs='0' ref='holo_member' />
+				<xs:element minOccurs='0' ref='mero_member' />
+				<xs:element minOccurs='0' ref='holo_substance' />
+				<xs:element minOccurs='0' ref='holo_substance' />
 				<xs:element minOccurs='0' ref='entails' />
 				<xs:element minOccurs='0' ref='is_entailed_by' />
 				<xs:element minOccurs='0' ref='causes' />

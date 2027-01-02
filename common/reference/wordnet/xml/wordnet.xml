@@ -66,12 +66,12 @@
 			<item>instance hypernym</item>
 			<item>hyponym</item>
 			<item>instance hyponym</item>
-			<item>member holonym</item>
-			<item>substance holonym</item>
-			<item>part holonym</item>
-			<item>member meronym</item>
-			<item>substance meronym</item>
-			<item>part meronym</item>
+			<item>holo member</item>
+			<item>holo substance</item>
+			<item>holo part</item>
+			<item>mero member</item>
+			<item>mero substance</item>
+			<item>mero part</item>
 			<item>attribute</item>
 			<item>pertainym</item>
 			<item>derivation</item>
