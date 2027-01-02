@@ -455,7 +455,13 @@
                 <xsl:value-of select="$scope" />
                 <xsl:text>.png</xsl:text>
             </xsl:when>
-            <xsl:otherwise> <!-- instance, substance, part, member -->
+            <xsl:when test="contains('|substance|part|member|', concat('|', $scope, '|'))">
+                <xsl:value-of select="substring($tag,0,4)"/>
+                <xsl:text>_</xsl:text>
+                <xsl:value-of select="$scope" />
+                <xsl:text>.png</xsl:text>
+            </xsl:when>
+            <xsl:otherwise> <!-- instance -->
                 <xsl:value-of select="$scope" />
                 <xsl:text>_</xsl:text>
                 <xsl:value-of select="$tag" />

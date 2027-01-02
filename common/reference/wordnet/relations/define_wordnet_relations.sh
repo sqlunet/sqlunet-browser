@@ -6,7 +6,7 @@
 
 # WORDNET RELATIONS
 
-export core="hypernym hyponym instance_hypernym instance_hyponym troponym holonym meronym member_holonym member_meronym part_holonym part_meronym substance_holonym substance_meronym antonym"
+export core="hypernym hyponym instance_hypernym instance_hyponym troponym holonym meronym holo_member mero_member holo_part mero_part holo_substance mero_substance antonym"
 export verb="causes is_caused_by entails is_entailed_by verb_group"
 export adj="similar attribute"
 export deriv="derivation derivation_adj participle pertainym"
