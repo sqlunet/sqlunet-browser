@@ -14,12 +14,12 @@ instance_hypernym
 instance_hyponym
 holonym
 meronym
-part_holonym
-part_meronym
-member_holonym
-member_meronym
-substance_holonym
-substance_meronym
+mero_part
+mero_member
+mero_substance
+holo_part
+holo_member
+holo_substance
 causes
 is_caused_by
 entails
@@ -53,8 +53,8 @@ domain_term
 has_domain_term
 domain_usage
 has_domain_usage
-exemplifies
-is_exemplified_by"
+is_exemplified_by
+exemplifies"
 
 [role]="
 state
